@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>瞄店｜电商订单排查</title>
+<style>
+@page { size: A4; margin:0 }
+* { box-sizing:border-box }
+:root { --ink:#142941; --blue:#2156af; --text:#2d4056; --muted:#50647b; --line:#cbd6e5 }
+body,h1,h2,p,figure,figcaption { margin:0 }
+body { font:10.5pt/1.57 "Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+       -webkit-print-color-adjust:exact; print-color-adjust:exact; color:var(--text); background:white }
+main { width:210mm; margin:0 auto; padding:11mm 14mm 10mm }
+a { color:var(--blue); text-decoration:none }
+header { display:flex; align-items:center; justify-content:space-between; border-bottom:1.6pt solid var(--ink); padding-bottom:3.5mm }
+h1,h2,b { color:var(--ink) }
+h1 { display:flex; align-items:center; line-height:1.22; font-size:22pt; font-weight:720; letter-spacing:-.02em }
+h1 img { height:9.4mm; margin-right:2mm }
+h1 span { font-size:18pt; margin-left:4mm; padding-left:4mm; border-left:1pt solid #92a6bf; font-weight:600 }
+header p { margin-top:2.2mm; font-size:11pt }
+.site { display:flex; align-items:center; text-align:right; line-height:1.5; font-size:9pt }
+.site strong { font-size:10pt; display:block }
+.site img { display:block; width:24mm; height:24mm; margin:-1mm -2mm -1mm 1mm }
+h2 { font-size:13.5pt; margin:5.7mm 0 2.1mm; line-height:1.4; font-weight:700 }
+.main-copy { text-wrap:pretty }
+figcaption { font-size:9.3pt; color:var(--muted); margin:1.7mm 0 1.5mm }
+.row { display:grid; align-items:center; grid-template-columns:56mm 1fr 20mm; gap:2.5mm }
+.row+.row { margin-top:2.2mm }
+.row b { font-weight:650; display:block; line-height:1.35 }
+.row small { display:block; font-size:9.2pt; color:var(--muted) }
+.row i { display:block; background:#a0b4c9; height:4.6mm }
+.row strong { font-size:13pt; color:var(--ink); text-align:right }
+.row strong small { font-size:9pt; color:inherit; display:inline }
+.row.last i { background:#3065bd }
+.row.last strong { color:var(--blue) }
+.result { margin:2.4mm 0 .8mm; font-size:11.5pt; line-height:1.5; color:var(--blue); font-weight:700 }
+.limit { font-size:9.7pt; color:var(--muted) }
+.screen { margin-top:2.7mm; padding:2.5mm 3.5mm; border:1px solid var(--line); display:block }
+.screen img { width:100%; display:block; height:auto }
+.example { margin-top:1.9mm; line-height:1.58; font-size:9.9pt }
+footer { margin-top:3mm; padding-top:2.5mm; font-size:8.7pt; border-top:1px solid var(--line); display:flex; align-items:flex-start; justify-content:space-between; gap:2mm; color:var(--muted) }
+footer a { color:var(--muted); text-decoration:underline; text-underline-offset:2px }
+footer .goto { white-space:nowrap; font-weight:600; color:var(--blue) }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1><img alt="" src="../src/mark.svg">瞄店<span>电商订单排查</span></h1>
+      <p>给电商运营做的查单工具，帮忙找出可能收到差评的订单。</p>
+    </div>
+    <a class="site" href="https://v123-tech.github.io/olist-merchant-operations-dashboard/">
+      <span><strong>打开瞄店 ↗</strong>点击或扫码</span><img alt="网站二维码" src="qr.svg">
+    </a>
+  </header>
+  <section>
+    <h2>订单太多，先查哪一单？</h2>
+    <p class="main-copy">2018 年 3 月 19 日早上，有 817 单还在路上。每单查 5 分钟，2 小时最多只能查 <b>24 单</b>。<br>这时，应该先查快到期的，还是运输最久的？</p>
+  </section>
+  <section>
+    <h2>哪种方法能找到更多风险订单？</h2>
+    <p>我用 99,441 笔历史订单模拟了 24 周。每周按两种顺序各选 24 单，再看买家后来的评价。<br>买家在签收前给过 <b>1–2 星</b>，就算一笔风险订单。</p>
+    <figure>
+      <figcaption>两种方法各查 576 单，下面是找到的风险订单数。</figcaption>
+      <div class="row">
+        <div><b>先查快到期的</b><small>离承诺送达日最近</small></div>
+        <div><i style="width:86.6412%"></i></div><strong>227 <small>单</small></strong>
+      </div>
+      <div class="row last">
+        <div><b>先查运输最久的</b><small>交给物流后，在路上最久</small></div>
+        <div><i style="width:100%"></i></div><strong>262 <small>单</small></strong>
+      </div>
+    </figure>
+    <p class="result">同样查 576 单，先查运输最久的，多找到 35 笔风险订单。</p>
+    <p class="limit">假如每次问物流还要占用 3 分钟，反而少找到 5 单。这是历史模拟，无法判断能减少多少差评。</p>
+  </section>
+  <section>
+    <h2>选出订单后，先找商家还是物流？</h2>
+    <p>点「试着查一单」，看发货和运输情况，模拟分派给跟进人，再看结果。也可以导出清单。</p>
+    <a class="screen" href="https://v123-tech.github.io/olist-merchant-operations-dashboard/#orders/1"><img alt="3 月 19 日的排查清单和订单 0319-330 的跟进建议" src="orders.png"></a>
+    <p class="example"><b>订单 0319-330</b>　商家按时发了货。同一路线过去约四分之三的订单在 23 天内送到。<br>这单已经运了 37.5 天，我会先问物流，包裹到哪儿了？</p>
+  </section>
+  <footer>
+    <div>数据来自 <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist / Kaggle</a>，经整理和改编，沿用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>。个人项目，人工与 AI 协作完成。</div>
+    <a class="goto" href="https://github.com/v123-tech/olist-merchant-operations-dashboard">项目源码 ↗</a>
+  </footer>
+</main>
+</body>
+</html>
