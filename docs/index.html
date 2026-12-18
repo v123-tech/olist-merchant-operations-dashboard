@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-Yk0soktiOxzNO24iT10ZKhkxrEwURjb7pSZsmylJtLY='; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-a+/FLK2A6vIS2OBtKg9SgzleNTu+GKlzSaZhB0Ytmhc='; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="电商订单太多，先查快到期的，还是运输最久的？我用 99,441 笔历史订单试了两种顺序。你也可以选一周，看看当时该先查哪 24 单。">
+  <meta name="description" content="电商订单太多，先查快到期的，还是运输最久的？用 99,441 笔历史订单比较两种顺序，也可以导入自己的订单，按可用时间排好清单、记录跟进。">
   <title>瞄店｜电商订单排查</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTMgMTAgMTkgMmwxNiA4djE4bC0xNiA5LTE2LTlaIiBmaWxsPSIjMjQ1OWIxIi8+CiAgPHBhdGggZD0ibTMgMTAgMTYgOCAxNi04TTE5IDE4djE4IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi42Ii8+CiAgPHBhdGggZD0ibTExIDYgMTYgOHY3IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxjaXJjbGUgY3g9IjI4IiBjeT0iMjUiIHI9IjciIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSIjMjQ1OWIxIi8+CiAgPHBhdGggZD0ibTMzIDMwIDUgNiIgc3Ryb2tlPSIjMjQ1OWIxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iNCIvPgo8L3N2Zz4K">
   <style>:root{
@@ -312,6 +312,262 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
   .intro .question{font-size:15px}
 }
 @media(forced-colors:active){.bar i{background:CanvasText}.orderline.selected{outline:2px solid Highlight}}
+
+/* The preview uses the same ranking as the historical order list. */
+.intro{grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);gap:6%;padding:42px 0}
+.intro h1{font-size:clamp(30px,3.5vw,43px)}
+.budget-line,.home-actions,.date-tools,.preview-sort{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.budget-line{margin:14px 0 24px;font-size:17px;color:var(--text);gap:6px 10px}
+.budget-line select{color:var(--blue);font-weight:600;padding:5px 32px 5px 12px}
+.budget-line b{color:var(--ink)}
+.home-actions a.secondary{min-height:46px;font-size:16px}
+.home-actions a.secondary:hover{text-decoration:none}
+.preview-sort,.work-tabs{display:flex;gap:24px;border-bottom:1px solid var(--line)}
+.preview-sort button,.work-tabs button{position:relative;font-size:16px;padding:6px 0 12px;color:var(--text)}
+.preview-sort button[aria-pressed=true],.work-tabs button[aria-pressed=true]{color:var(--blue);font-weight:650}
+.preview-sort button[aria-pressed=true]::after,.work-tabs button[aria-pressed=true]::after{content:"";height:3px;bottom:-1px;background:currentColor;left:0;right:0;position:absolute}
+.preview-sort button:hover,.work-tabs button:hover{color:var(--blue)}
+.preview-row{color:var(--muted);display:grid;grid-template-columns:1fr 1fr 1fr 1em;align-items:center;gap:6px;min-height:38px;padding:0 9px;font-size:14px}
+a.preview-row{color:var(--text);border-bottom:1px solid var(--line);min-height:47px;font-size:16px}
+a.preview-row b{font-weight:550;color:var(--blue)}
+a.preview-row span:last-child{font-size:23px;line-height:1;color:var(--muted);text-align:right}
+a.preview-row:hover,a.preview-row:focus-visible{background:var(--tint);text-decoration:none}
+.date-tools{gap:10px 24px}
+#mine{padding:35px 0 46px}
+#mine h1{font-size:32px}
+#mine h2{font-size:22px}
+#mine h3{font-size:17px}
+#mine p{font-size:15px}
+#mine textarea,#mine input:not([type=checkbox]){background:white;font:inherit;color:var(--ink);border:1px solid #acbccb;border-radius:4px;min-width:0;max-width:100%;margin:0;padding:7px 10px;line-height:1.55}
+#mine textarea{display:block;resize:vertical;width:100%;font-size:15px;tab-size:11}
+#mine select,#mine input:not([type=checkbox]){min-height:41px;font-size:15px}
+#mine input[type=checkbox]{accent-color:var(--blue)}
+#mine button:disabled{color:var(--muted);background:white;border-color:var(--line)}
+#mine ::placeholder{color:#627487;opacity:1}
+#mine textarea:focus-visible{outline:3px solid #3368ca;outline-offset:2px}
+#mine textarea,#mine p,#mine h2,#mine dd,#mine button span:first-child{overflow-wrap:anywhere}
+.intro-work,.files,.pick-row,.asof-label,.work-tools,.time-inputs,.work-filter,.work-search,.work-owner,.remind{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.intro-work,.work-filter,.work-owner{justify-content:space-between}
+#mine .intro-work p{font-size:17px;margin-top:10px}
+.intro-work{margin-bottom:30px}
+.intro-work h1 small{font-weight:500;font-size:15px;color:var(--muted);margin-left:16px}
+.import-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:44px;padding:28px 0 10px;border-top:1px solid var(--line)}
+.import-source{border-right:1px solid var(--line);padding-right:44px;font-size:15px}
+.import-source .asof-label{font-size:16px}
+#mine #asof{min-height:42px;max-width:100%}
+.pick-row{margin:22px 0 24px;gap:22px}
+#mine #sheet-paste{margin:10px 0 16px}
+#mine #import-error,#mine #draft-error,.danger,#mine button.danger,.problem{color:#9a3f0c;white-space:pre-line}
+#import-error:not(:empty),#draft-error:not(:empty){margin-top:10px}
+#mine .sheet-tips h2{font-size:20px}
+.sheet-tips table{font-size:15px;margin:16px 0 18px;white-space:nowrap;border-spacing:0;width:100%;text-align:left}
+.sheet-tips tr>*{padding:9px 8px;border-bottom:1px solid var(--line)}
+.sheet-tips th{font-weight:550;background:var(--tint)}
+#mine .sheet-tips details p{font-size:14px;margin-bottom:10px}
+#mine details{font-size:15px}
+.override{display:block;font-size:14px}
+.privacy{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:17px;margin-top:14px}
+#mine .privacy p{color:var(--muted);font-size:14px;flex:1}
+.privacy svg{width:118px;height:auto}
+.remind{padding:12px 16px;margin:14px 0;font-size:15px;background:var(--tint)}
+.working{margin-bottom:8px}
+.files{gap:13px}
+.files button.subtle{margin-right:6px;font-size:15px;min-height:40px}
+#mine .work-count,#mine .save-notice{display:inline;color:var(--muted);font-size:14px}
+#mine .save-notice{margin-left:9px}
+#mine .intro-work .private-line{font-size:14px;color:var(--muted);margin-top:5px}
+.priority-tag{font-size:12px;color:var(--warm);margin-left:4px;font-weight:600}
+#mine #difference p{color:var(--muted);font-size:14px;padding:4px 0}
+#difference details{margin:0}
+#difference summary{padding:4px 0;font-size:14px}
+.diff-grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:8px 0 14px}
+#mine .diff-grid h3{font-size:15px}
+.diff-grid button{display:grid;align-items:center;grid-template-columns:1fr 1fr 1fr;gap:5px;text-align:left;border-bottom:1px solid var(--line);width:100%;font-size:14px;min-height:40px;padding:6px 0}
+.diff-grid button:hover{background:var(--tint)}
+.diff-grid b{color:var(--blue);overflow-wrap:anywhere}
+.diff-grid span:last-child{text-align:right}
+.work-tools{margin:14px 0 6px;padding:14px 20px;background:var(--tint);gap:15px 26px;font-size:15px}
+.time-inputs,.time-inputs label,.work-owner label{display:flex;gap:8px;align-items:center}
+.time-inputs{gap:20px}
+#mine input[type=number]{width:82px}
+#work-size{font-size:16px;color:var(--blue-dark);font-weight:600;margin-left:auto}
+#mine #late-count{font-size:14px;color:var(--muted)}
+.work-filter{margin:14px 0 16px}
+.work-tabs{gap:28px}
+.work-tabs button{padding:9px 0 10px}
+#mine input[type=search]{width:205px}
+.work-search{gap:8px}
+.problem{padding:10px 0;font-size:15px}
+.my-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:32px}
+.my-grid ol{padding:0;list-style:none}
+.work-line{display:grid;align-items:center;width:100%;text-align:left;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.16fr) minmax(0,.82fr);min-height:56px;padding:12px;gap:6px;border-bottom:1px solid var(--line);font-size:15px}
+.work-line span:first-child{font-weight:550}
+.work-line span:last-child{text-align:right}
+.work-line.col-head{background:#f3f5f8;color:var(--muted);min-height:42px;font-size:14px;padding-block:9px;border:0}
+.work-line[aria-pressed=true]{color:var(--blue-dark);background:#eaf2ff;box-shadow:inset 3px 0 var(--blue)}
+.work-line[aria-pressed=true] span:first-child{font-weight:680}
+@media(hover:hover){.work-line[aria-pressed=false]:hover{background:var(--tint)}}
+.work-detail{padding:0 0 6px 28px;border-left:1px solid var(--line)}
+.work-detail h3{margin-bottom:5px}
+.work-detail dl{display:grid;grid-template-columns:auto 1fr;gap:3px 18px;font-size:15px;padding:10px 0 12px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.work-detail dt,.note-label span{color:var(--muted)}
+#mine .work-detail p{line-height:1.72}
+.work-owner{font-size:15px;margin:14px 0 10px}
+.work-owner .subtle,.exchange button{min-height:38px}
+#mine .recorded{margin-top:15px}
+#mine .draft{font-size:13px;color:var(--muted);margin-top:6px}
+.exchange{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.exchange .subtle{margin-top:10px}
+.note-label{display:block;font-size:15px;margin-bottom:5px}
+.note-label span{margin-left:4px;font-size:13px}
+.work-detail .primary{margin-top:14px}
+.work-note{border-top:1px solid var(--line);margin-top:24px;padding-top:14px}
+#mine .work-note p{font-size:14px;color:var(--muted)}
+.work-note details p+p{margin-top:8px}
+.no-match{padding:32px 0 40px;outline:none}
+.no-match p{margin:8px 0 14px}
+.no-match button+button{margin-left:15px}
+
+#difference .pagination{margin:-6px 0 10px}
+@media(min-width:851px) and (max-height:839px){
+  #mine{padding-top:20px}
+  #mine .working{margin-bottom:4px}
+  #mine .work-tools{margin:10px 0 4px;padding-block:9px}
+  .work-filter{margin:8px 0 10px}
+  .work-line{min-height:49px;padding-block:8px}
+  .work-detail dl{margin-bottom:10px;padding-block:6px 9px}
+  .work-owner{margin:10px 0 6px}
+  .work-detail .primary{margin-top:9px}
+  #mine .work-detail p{line-height:1.6}
+  #mine #remark{padding-block:5px}
+}
+@media (min-width:921px) and (max-height:810px){
+  .intro{padding:30px 0}
+  .intro h1{font-size:39px}
+  .budget-line{margin:12px 0 18px}
+  a.preview-row{min-height:43px}
+}
+@media(max-width:1000px){
+  .intro{gap:4%;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  .intro h1{font-size:34px}
+  .budget-line{font-size:16px}
+  .preview-sort button,a.preview-row{font-size:15px}
+  .intro a.primary,.home-actions a.secondary{font-size:15px;min-width:0}
+  .import-layout{gap:22px;grid-template-columns:1.06fr 1fr}
+  .import-source{padding-right:22px}
+  .my-grid{gap:20px;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr)}
+  .work-detail{padding-left:20px}
+  .work-tools{gap:12px;padding:12px}
+  .time-inputs{gap:12px}
+  #mine input[type=number]{width:74px}
+  .work-line{font-size:14px}
+  .sheet-tips table{font-size:14px}
+}
+@media(max-width:850px){
+  .intro{padding:32px 0;gap:22px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .intro h1{font-size:29px}
+  .intro p{font-size:15px}
+  .budget-line{font-size:15px;gap:4px}
+  .budget-line select{padding-left:6px;padding-right:23px;background-position:right 6px center}
+  .preview-sort{gap:15px}
+  .preview-sort button{font-size:15px}
+  .preview-row{padding:0 2px}
+  .home-actions{gap:8px}
+  .home-actions .primary,.home-actions .secondary{padding:8px 12px}
+  .date-tools{gap:8px 14px}
+  .date-tools label{font-size:14px}
+  #orders h1{font-size:27px}
+  .my-grid{display:block}
+  .work-detail{padding:14px 16px 18px;background:var(--tint);border:0}
+  .work-detail h2{display:none}
+  .work-detail dl{padding-top:0}
+  #mine .work-count{max-width:100%}
+  #mine h1{font-size:28px}
+  .import-layout{display:block;padding:22px 0 0}
+  .import-source{border:0;padding:0 0 22px}
+  .sheet-tips{padding:20px 0 0;border-top:1px solid var(--line)}
+  #mine .intro-work p{font-size:16px}
+  .work-tabs{gap:18px}
+  .work-tabs button{font-size:15px}
+  .work-search{margin-left:auto}
+  .work-line{min-height:49px}
+  .work-line,.work-filter{scroll-margin-top:7px}
+  .files{gap:10px}
+  .working .primary,.working .secondary{padding:7px 12px}
+  .work-tools{display:grid;grid-template-columns:auto 1fr}
+  #work-size{font-size:15px}
+}
+@media(max-width:700px){
+  .intro{display:block;padding:23px 0 19px}
+  .intro h1{font-size:clamp(25px,7.2vw,32px)}
+  .intro p{font-size:16px}
+  .home-actions a.secondary,.intro a.primary{min-height:43px;font-size:15px}
+  .home-actions{gap:12px}
+  .budget-line{gap:4px 6px;margin:10px 0 16px}
+  .preview{margin-top:18px}
+  .preview-sort button{padding-bottom:9px}
+  .preview-sort{gap:24px}
+  .preview-row{font-size:13px;padding:0 6px;min-height:32px}
+  a.preview-row{min-height:41px;font-size:14px}
+  #sample-rows a:nth-child(3){display:none}
+  .date-tools{gap:10px}
+  .date-tools label{font-size:0}
+  #orders h1,#mine h1{font-size:25px}
+  #orders .heading-row{gap:10px}
+  #mine{padding:22px 0 32px}
+  #mine .intro-work p{font-size:15px}
+  #mine .intro-work{margin-bottom:18px}
+  #mine .working{margin-bottom:6px;gap:8px}
+  .sheet-tips table{font-size:13px}
+  .sheet-tips tr>*{padding:8px 5px}
+  .asof-label{gap:6px}
+  .pick-row{margin:16px 0}
+  #mine .import-source{font-size:14px}
+  .privacy svg{width:90px}
+  .files{gap:10px}
+  .files button.subtle{font-size:14px;margin-right:0}
+  .files button.primary,.files button.secondary{padding:7px 9px;font-size:14px;min-height:38px}
+  #mine .work-count,#mine .save-notice{font-size:13px;display:block;margin-left:0}
+  .diff-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .diff-grid button,#difference summary{font-size:13px}
+  .priority-tag{display:block;margin:0}
+  .work-tools{display:flex;gap:8px 10px;margin-top:12px;font-size:14px}
+  .time-inputs{width:100%;justify-content:space-between;gap:3px;max-width:370px}
+  .time-inputs label{gap:4px}
+  #mine input[type=number]{width:62px;padding:6px}
+  #mine .work-tools input,#mine .work-tools select{font-size:15px;min-height:38px}
+  #work-size{font-size:14px}
+  .work-filter{gap:6px;margin:10px 0}
+  .work-tabs{width:100%;gap:22px;flex-wrap:wrap;row-gap:0}
+  .work-search{width:100%;margin:4px 0 0}
+  #mine input[type=search]{width:100%;min-height:36px;flex:1;padding:5px 10px}
+  .work-line{font-size:13px;padding:10px 5px;grid-template-columns:minmax(0,1.12fr) minmax(0,.94fr) minmax(0,1.2fr) minmax(0,.82fr);gap:3px}
+  .work-line.col-head{font-size:13px;min-height:36px;padding:7px 5px}
+  .work-detail{padding:13px}
+  #mine .work-detail p,.work-detail dl{font-size:14px}
+  .work-detail dl{margin-bottom:10px;padding-bottom:9px}
+  #mine h3{font-size:16px}
+  .work-note{margin-top:10px}
+  .work-note p,#mine #late-count{font-size:13px}
+  .work-owner{margin-top:10px}
+  .my-grid li:has(.work-detail) .work-line{min-height:42px}
+}
+@media(max-width:374px){
+  .home-actions{gap:8px}
+  .home-actions a.primary,.home-actions a.secondary{font-size:14px;gap:8px;padding:7px 10px}
+  .budget-line,.budget-line select{font-size:14px}
+  .budget-line{gap:3px}
+  .intro p{font-size:15px}
+  .sheet-tips table{font-size:12px}
+  .sheet-tips tr>*{padding:8px 3px}
+  .work-line{font-size:12px}
+  .time-inputs{flex-wrap:wrap;justify-content:flex-start;gap:8px}
+  #mine input[type=number]{padding:5px 3px;width:53px}
+  .work-tools{font-size:13px;padding:10px 6px}
+  .work-tabs{gap:14px}
+  .work-tabs button{font-size:14px}
+  .privacy svg{display:none}
+}
 </style>
 </head>
 <body>
@@ -328,7 +584,8 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
 <strong>瞄店</strong><span>电商订单排查</span></a>
     <nav aria-label="主要页面">
       <a href="#home" aria-current="page">首页</a>
-      <a href="#orders">排查订单</a>
+      <a href="#orders">历史订单</a>
+      <a href="#mine">我的清单</a>
       <a href="#findings">更多发现</a>
     </nav>
     <a class="pdf-link" href="miaodian.pdf" target="_blank" rel="noopener" aria-label="查看一页项目介绍 PDF（新窗口）">项目介绍 <span>PDF</span><svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5"/></svg></a>
@@ -339,12 +596,22 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
     <div class="intro">
       <div>
         <h1>订单太多，先查哪一单？</h1>
-        <p>假如你是电商运营，周一有 <b>817 单</b>还在路上。哪些可能收到差评？</p>
-        <p>只有 2 小时，每单查 5 分钟，最多查 <b>24 单</b>。</p>
-        <p class="question">先查快到期的，还是运输最久的？</p>
-        <a class="primary" href="#orders" id="try">试着查一单 <span aria-hidden="true">→</span></a>
+        <p>周一有 <b>817 单</b>在路上，哪些可能收到差评？</p>
+        <div class="budget-line"><label for="budget">每周有</label><select id="budget" aria-label="每周可用时间" disabled><option>2 小时</option></select><span>每单查 5 分钟，能查 <b id="can-check">24 单</b></span></div>
+        <div class="home-actions" hidden>
+          <a class="primary" href="#orders" id="try">试着查一单 <span aria-hidden="true">→</span></a>
+          <a class="secondary" href="#mine" id="use-own">导入自己的订单</a>
+        </div>
       </div>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 192" fill="none" aria-hidden="true">
+      <section class="preview" hidden aria-label="第一周的订单">
+        <div class="preview-sort" role="group" aria-label="切换排查顺序">
+          <button data-preview="age" aria-pressed="true">先查运输最久的</button>
+          <button data-preview="due" aria-pressed="false">先查快到期的</button>
+        </div>
+        <div class="preview-row" aria-hidden="true"><span>订单号</span><span>已运输</span><span>离到期</span></div>
+        <div id="sample-rows"></div>
+      </section>
+      <noscript><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 192" fill="none" aria-hidden="true">
   <!-- Parcel, route and van. All coordinates are local to this drawing. -->
   <g stroke-linecap="round" stroke-linejoin="round">
     <path d="M30 162h316M17 162h5m328 0h8" stroke="#889db4" stroke-width="1.8"/>
@@ -381,20 +648,20 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
     </g>
   </g>
 </svg>
-
+</noscript>
     </div>
     <section class="comparison" aria-labelledby="answer">
-      <h2 id="answer">先查运输最久的，<em>多找到 35 笔</em>风险订单</h2>
-      <p>我用 99,441 笔历史订单模拟了 24 周。每周按两种顺序各选 24 单，再看买家后来的评价。<br>买家在签收前给过 <span class="keep">1–2 星</span>，就算风险订单。</p>
+      <h2 id="answer">先查运输最久的，<em>多找到 <span id="more">35</span> 笔</em>风险订单</h2>
+      <p>我用 99,441 笔历史订单模拟了 24 周。每周按两种顺序各选 <b id="per-week">24</b> 单，再看买家后来的评价。<br>买家给 <span class="keep">1–2 星</span> 时还没有签收记录，就算风险订单。</p>
       <figure>
-        <figcaption>两种方法各查 576 单，找到了多少笔风险订单？</figcaption>
+        <figcaption>两种方法各查 <span id="all-count">576</span> 单，找到了多少笔风险订单？</figcaption>
         <div class="comparison-row">
           <div><b>先查快到期的</b><small>离承诺送达日最近</small></div>
-          <div class="bar"><i style="width:86.6412%" aria-hidden="true"></i><strong>227 <small>单</small></strong></div>
+          <div class="bar"><i style="width:86.6412%" aria-hidden="true"></i><strong><span id="due-count">227</span> <small>单</small></strong></div>
         </div>
         <div class="comparison-row longest">
           <div><b>先查运输最久的</b><small>交给物流后，在路上最久</small></div>
-          <div class="bar"><i style="width:100%" aria-hidden="true"></i><strong>262 <small>单</small></strong></div>
+          <div class="bar"><i style="width:100%" aria-hidden="true"></i><strong><span id="age-count">262</span> <small>单</small></strong></div>
         </div>
       </figure>
       <div class="conclusion">
@@ -402,9 +669,10 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
         <a href="#findings">如果还要联系物流，结果会变吗？<span aria-hidden="true"> →</span></a>
       </div>
     </section>
-    <noscript>请在浏览器中允许 JavaScript，才能切换订单和查看每周的结果。</noscript>
+    <noscript>请在浏览器中允许 JavaScript，才能查单、调整时间和导入表格。</noscript>
   </article>
   <article hidden id="orders"></article>
+  <article hidden id="mine"></article>
   <article hidden id="findings"></article>
 </main>
 <footer>
@@ -415,6 +683,44 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
   </div>
 </footer>
 <p role="status" class="sr-only" id="status"></p>
+<template id="van"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 192" fill="none" aria-hidden="true">
+  <!-- Parcel, route and van. All coordinates are local to this drawing. -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 162h316M17 162h5m328 0h8" stroke="#889db4" stroke-width="1.8"/>
+    <g stroke="#ccdaeb" stroke-width="1.5">
+      <path d="M88 153V90h29v-9h29v72m-48-54v7m9-7v7m-9 7v7m9-7v7m22-25v7m8-7v7M280 151V88l26-19 25 19v63m-38-45V96h7v10m11 0V96h7v10m-19 16h14v28"/>
+      <path d="M54 82c-10-10 4-18 14-11 3-20 32-20 36 0 13-3 17 11 8 11H54Zm207-29h32m9 0h8m-62 6h28M38 153v-31m-9 11c-11-24 13-29 17-6 1 14-9 17-17 6z"/>
+    </g>
+    <path d="M102 111C68 61 161 10 197 42s-42 48-19 5C193 19 262 21 300 41" stroke="#5b84c9" stroke-width="2.4" stroke-dasharray="5 7"/>
+    <path d="M320 32c0 10-14 25-14 25s-14-15-14-25a14 14 0 0 1 28 0Z" fill="#2a61c1" stroke="#193f73" stroke-width="2"/>
+    <circle cx="306" cy="32" r="5" fill="white"/>
+    <path d="M44 159h283" stroke="#e2eaf4" stroke-width="5"/>
+    <g stroke="#193c6b" stroke-width="2.5">
+      <path d="M111 147V74q0-5 5-5h111q5 0 5 5v73Z" fill="#f3f7ff"/>
+      <path d="M111 135h121v12H111z" fill="#3468b8"/>
+      <path d="M232 147V84h34q5 0 9 5l20 29 10 3q4 2 4 7v19Z" fill="#3976cc"/>
+      <path d="M243 93h24l16 24h-40z" fill="#e3f0ff"/>
+      <path d="M248 115l14-20m-4 20 11-15" stroke="white" stroke-width="3"/>
+      <path d="M243 124h8m40-9h8v-10m0 0h-2" stroke-width="3"/>
+      <path d="M309 129h-6q-5 0-5 5h11" fill="#ffd28c" stroke-width="1.6"/>
+      <path d="M104 141h210v8H104z" fill="#a8c7f1"/>
+      <circle cx="157" cy="148" r="14" fill="#193c6b"/><circle cx="157" cy="148" r="6" fill="#edf3fa"/>
+      <circle cx="273" cy="148" r="14" fill="#193c6b"/><circle cx="273" cy="148" r="6" fill="#edf3fa"/>
+      <path d="M135 90h17m-24 9h18m-10 9h11" stroke="#8aacdb"/>
+      <circle cx="180" cy="99" r="16" stroke-width="4" stroke="#2459b1"/>
+      <path d="m192 111 12 12" stroke-width="6" stroke="#2459b1"/>
+      <path d="m173 99 5 5 9-11" stroke="#2459b1" stroke-width="3"/>
+      <path d="M53 162v-52h63v52Z" fill="#f4d099"/>
+      <path d="M79 111h11v18l-5-3-6 3Z" fill="#fffbec" stroke="none"/>
+      <path d="M59 145h17v10H59Z" fill="white" stroke-width="1.5"/>
+      <path d="M63 148v4m4-4v4m4-4v4" stroke-width="1.5"/>
+      <path d="M100 162v-35h39v35Z" fill="#ffdfaf"/>
+      <path d="M116 128h8v13l-4-2-4 2Z" fill="#fffcf2" stroke="none"/>
+      <path d="M129 154v-7m-3 3 3-3 3 3" stroke-width="1.5"/>
+    </g>
+  </g>
+</svg>
+</template>
 <script>'use strict';
 (()=>{
 /** Two order lists, one time limit. Results are read only after picking. */
@@ -450,25 +756,28 @@ function suggest(x) {
   return x.due<=64 ? 'care' : 'watch';
 }
 
-function select(list, extra) {
+function select(list, extra, budget=120) {
   let minutes=0;
   const chosen=[];
   for (const order of list) {
     const cost = 5+(suggest(order)==='logistics' ? extra : 0);
-    if (minutes+cost>120) break;
+    if (minutes+cost>budget) break;
     minutes+=cost;
     chosen.push(order);
   }
   return {chosen,minutes};
 }
 
-function simulate(weeks, extra=0) {
+const capacities=[6,12,18,24];
+const budgetText=cap=>cap%12===0?cap/12+' 小时':cap*5+' 分钟';
+function simulate(weeks, extra=0, cap=24) {
+  if (!capacities.includes(cap)) throw new RangeError('排查时间应为 30、60、90 或 120 分钟');
   if (!Number.isInteger(extra) || extra<0 || extra>5) throw new RangeError('请选 0 到 5 分钟');
   const sums={age:{count:0,hits:0},due:{count:0,hits:0}};
   const weekly=weeks.map(w=>{
     const result={};
     for (const key of Object.keys(METHODS)) {
-      const {chosen,minutes}=select(w.lists[key],extra);
+      const {chosen,minutes}=select(w.lists[key],extra,cap*5);
       const hits=chosen.filter(x=>w.outcomes.get(x.id).risk).length;
       result[key]={count:chosen.length,hits,minutes};
       sums[key].count+=chosen.length;
@@ -495,12 +804,12 @@ function readable(number) {
     '先查运输最久的，'+(number>0?'多':'少')+'找到 '+Math.abs(number)+' 单。';
 }
 
-function orderSheet(week, key, tasks, reveal) {
+function orderSheet(week, key, tasks, reveal, cap=24) {
   const header=['排查日期','排查顺序','排名','订单代号','已运输（小时）','离到期（小时）',
     '商家按时交给物流','建议先找','模拟分派'];
   if (reveal) header.push('是否发现签收前低分','后续记录');
   header.push('数据来源与改编');
-  const rows = week.lists[key].map((x,i)=>{
+  const rows = week.lists[key].slice(0,cap).map((x,i)=>{
     const row=[week.date,'先查'+METHODS[key]+'的',i+1,'单 '+x.code,x.age,x.due,
       x.delay>0?'否':'是',TEAMS[suggest(x)],TEAMS[tasks.get(x.code)]||'待处理'];
     if (reveal) {
@@ -512,6 +821,241 @@ function orderSheet(week, key, tasks, reveal) {
   });
   const cell = x => '"'+String(x).replace(/"/g,'""')+'"';
   return '\uFEFF'+[header,...rows].map(fields=>fields.map(cell).join(',')).join('\r\n')+'\r\n';
+}
+
+/** Private worksheet. Calendar values are taken as wall time in one shared time zone. */
+const MAX_ORDERS = 5000;
+const MAX_BYTES = 8*1024*1024;
+const hour=3600000;
+const day=24*hour;
+const idLike=/^[\p{L}\p{N}][\p{L}\p{N}./_: ()-]{0,63}$/u;
+const control=/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u202a-\u202e\u2066-\u2069]/;
+const two=n=>String(n).padStart(2,'0');
+const heads={
+  id:['订单号','订单编号','订单代号','订单ID','order_id','运单号','订单号码','单号'],
+  sent:['交给物流时间','交给物流的时间','交运时间','发货时间','物流揽收时间','揽收时间','发货日期','order_delivered_carrier_date'],
+  promised:['承诺送达日','承诺送达日期','承诺送达时间','预计送达时间','预计送达日','预计送达日期','order_estimated_delivery_date'],
+  deadline:['发货截止时间','发货期限','最晚发货时间','发货截止日期','shipping_limit_date'],
+  typical:['通常运输天数','常见运输天数','参考天数','运输参考天数'],
+  receipt:['签收时间','签收日期','实际签收时间','实际送达时间','order_delivered_customer_date'],
+  asOf:['排查时间'], minutes:['可用分钟'], cost:['每单分钟'], method:['排查顺序'],
+  assigned:['跟进方'], note:['跟进备注'], handled:['已查'], priority:['优先处理'], source:['来源标记'],example:['示例来源']
+};
+const workTeams=['物流','商家','客服','暂时观察'];
+const planKeys=['运输最久','快到期'];
+const normalizeHeader=s=>s.trim().replace(/\s+/g,'').replace(/[(（]选填[)）]$/,'').toLowerCase();
+function clockText(value,dateOnly=false) {
+  const d=new Date(value);
+  const calendar=d.getUTCFullYear()+'-'+two(d.getUTCMonth()+1)+'-'+two(d.getUTCDate());
+  if (dateOnly) return calendar;
+  return calendar+' '+two(d.getUTCHours())+':'+two(d.getUTCMinutes())+(d.getUTCSeconds()?':'+two(d.getUTCSeconds()):'');
+}
+function wallTime(text, field='时间',endDate=false) {
+  const m=/^(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})日?(?:[ T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/.exec(text.trim());
+  if(!m)throw Error(field+'请写成 2026-04-10 或 2026-04-10 08:30。');
+  const [y,month,d,h,min,s]=m.slice(1).map(v=>Number(v||0));
+  const value=Date.UTC(y,month-1,d,h,min,s);
+  const result=new Date(value);
+  if (y<1900||y>2200||month<1||month>12||d<1||h>23||min>59||s>59||result.getUTCDate()!==d)
+    throw Error(field+'无效，请检查年月日和时分。');
+  return value+(endDate&&m[4]===undefined?day-1000:0);
+}
+
+function splitSheet(text) {
+  if(typeof text!=='string'||!text.trim())throw Error('先选择 CSV，或粘贴带列名的表格。');
+  if (text.length>MAX_BYTES)throw Error('表格太大。请分成每份 5,000 行以内，文件不超过 8 MB。');
+  text=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/^\s*\n/,'');
+  if (control.test(text)||text.includes('\uFFFD'))throw Error('有无法识别的字符。请另存为 CSV UTF-8，或从 Excel 里复制粘贴。');
+  const first=text.slice(0,Math.min(4096,(text+'\n').indexOf('\n')));
+  const sep=first.includes('\t')?'\t':first.includes(',')?',':first.includes('，')?'，':';';
+  let quoted=false,closed=false,cell='',line=1,start=1,row=[];
+  const entries=[];
+  for(let i=0;i<=text.length;i++){
+    const c=i===text.length?'\n':text[i];
+    if(cell.length>4096)throw Error('第 '+start+' 行有一格过长。请只保留排查需要的几列。');
+    if(quoted){
+      if(c==='"'){
+        if(text[i+1]==='"'){cell+='"';i++;}
+        else {quoted=false;closed=true;}
+      }else{cell+=c;if(c==='\n')line++;}
+      continue;
+    }
+    if(c===sep||c==='\n'){
+      row.push(cell.trim());
+      if (row.length>60)throw Error('列数超过 60，请先保留需要的列。');
+      cell='';closed=false;
+      if(c==='\n'){
+        if(row.some(Boolean))entries.push({row,line:start});
+        if(entries.length>MAX_ORDERS+1)throw Error('一次最多处理 5,000 单，请分批导入。');
+        row=[];line++;start=line;
+      }
+    }else if(c==='"'&&!cell&&!closed)quoted=true;
+    else if(closed&&c.trim())throw Error('第 '+line+' 行的引号没有配对，请从表格重新复制这一行。');
+    else if(!closed)cell+=c;
+  }
+  if(quoted)throw Error('第 '+start+' 行起有未闭合的双引号。');
+  if(!entries.length)throw Error('表格是空的。请保留第一行的列名。');
+  return entries;
+}
+
+function validBudget(minutes,cost) {
+  if (!Number.isInteger(minutes)||minutes<1||minutes>720)throw Error('可用时间请填 1 至 720 之间的整数。');
+  if (!Number.isInteger(cost)||cost<1||cost>120)throw Error('每单用时请填 1 至 120 之间的整数。');
+  if(minutes<cost)throw Error('时间不够查一单，请增加可用时间或减少每单用时。');
+  return Math.floor(minutes/cost);
+}
+
+const getValue=(row,columns,k)=>row[columns[k]]??'';
+const stripQuote=s=>s.startsWith("'")?s.slice(1):s;
+function cleanNote(s){
+  if(control.test(s))throw Error('备注里有无法显示的字符，请只填文字和数字。');
+  const note=s.replace(/[\r\n\t]+/g,' ').trim();
+  if(note.length>140)throw Error('跟进备注最多 140 字。');
+  return note;
+}
+const isFlag=(s,k)=>{
+  if(!s||s==='否')return false;
+  if(s==='是')return true;
+  throw Error(k+'请填“是”或“否”。');
+};
+
+function readSheet(text, fallback,override=false) {
+  const [header,...entries]=splitSheet(text);
+  const columns={};
+  const allowed=new Map(Object.entries(heads).flatMap(([k,fields])=>fields.map(f=>[normalizeHeader(f),k])));
+  header.row.forEach((field,i)=>{
+    const k=allowed.get(normalizeHeader(field));
+    if(!k)return;
+    if (Object.hasOwn(columns,k))throw Error('“'+heads[k][0]+'”有两列，请只保留一列。');
+    columns[k]=i;
+  });
+  const missing=['id','sent','promised'].filter(k=>!Object.hasOwn(columns,k));
+  if(missing.length)throw Error('缺少列名「'+missing.map(k=>heads[k][0]).join('」「')+'」。请带上表头一起复制。');
+  if(!entries.length)throw Error('表里只有列名。请再加一行订单。');
+  const read=k=>getValue(entries[0].row,columns,k);
+  const asOf=wallTime(!override&&read('asOf')?read('asOf'):fallback,'排查时间');
+  const minutes=Number(read('minutes')||120),cost=Number(read('cost')||5);
+  validBudget(minutes,cost);
+  const key=read('method')||'运输最久';
+  if(!planKeys.includes(key))throw Error('排查顺序只支持“运输最久”或“快到期”。');
+  const restore=read('source')==='瞄店进度'||read('source')==='瞄店清单';
+  const example=restore&&!!read('example');
+  const settings=['minutes','cost','method','source','example'];
+  if(!override)settings.push('asOf');
+  const codes=new Map(),orders=[],errors=[];
+  let received=0,unshipped=0;
+  for(const {row,line} of entries){
+    const val=k=>getValue(row,columns,k);
+    try{
+      if(row.length!==header.row.length)throw Error('这一行的列数和表头不同，请检查分隔符和空单元格。');
+      for(const k of settings)if(val(k)!==read(k))throw Error(heads[k][0]+'和第一笔不一致，请分批导入。');
+      const code=stripQuote(val('id'));
+      if(!idLike.test(code))throw Error('订单号需以文字或数字开头，最长 64 字。请用代号替换个人信息和特殊符号。');
+      if(codes.has(code))throw Error('订单号与第 '+codes.get(code)+' 行重复，请先合成一笔。');
+      codes.set(code,line);
+      const receipt=val('receipt')?wallTime(val('receipt'),'签收时间'):null;
+      const sent=val('sent')?wallTime(val('sent'),'交给物流时间'):null;
+      if(receipt!==null&&sent!==null&&receipt<sent)throw Error('签收时间早于交给物流时间，请核对。');
+      if(receipt!==null&&receipt<=asOf){received++;continue;}
+      if(sent===null||sent>asOf){unshipped++;continue;}
+      if(!val('promised'))throw Error('承诺送达日没有填。');
+      const end=Math.floor(wallTime(val('promised'),'承诺送达日')/day)*day+day;
+      const limit=val('deadline')?wallTime(val('deadline'),'发货截止时间',true):null;
+      const typical=val('typical')?Number(val('typical')):null;
+      if(typical!==null&&(!/^\d+(?:\.\d+)?$/.test(val('typical'))||typical<=0||typical>3650))
+        throw Error('通常运输天数请填正数，如 3.5。没有参照可留空。');
+      const handled=restore&&isFlag(val('handled'),'已查');
+      const priority=restore&&isFlag(val('priority'),'优先处理');
+      const team=restore?val('assigned'):'';
+      const note=restore?cleanNote(stripQuote(val('note'))):'';
+      if((handled&&!team)||(team&&!workTeams.includes(team)))throw Error('跟进方请选物流、商家、客服或暂时观察。');
+      const age=(asOf-sent)/hour,due=(end-asOf)/hour;
+      orders.push({code,sent,end,limit,receipt,typical,age,due,handled,priority,team,note,seq:orders.length});
+    }catch(e){errors.push('第 '+line+' 行，'+e.message);}
+  }
+  if(errors.length)throw Error(errors.slice(0,3).join('\n')+(errors.length>3?'\n还有 '+(errors.length-3)+' 行，请一并检查。':''));
+  if (!orders.length)throw Error('没有可查的在途订单。已签收 '+received+' 单，尚未交运 '+unshipped+' 单。请检查排查时间。');
+  const plan={orders,minutes,cost,key,asOf,received,unshipped,restored:restore,example};
+  if(orders.filter(x=>x.handled||x.priority).length>validBudget(minutes,cost))throw Error('已查或优先的订单超过可查数量，请核对表格里的可用分钟。');
+  return plan;
+}
+
+function firstContact(x) {
+  if(x.limit!==null&&x.sent>x.limit) return ['商家','实际交运比发货期限晚。先和商家核对发货凭证和揽收时间。'];
+  if(x.due<=0) return ['物流','已经过了承诺送达日，还没有签收记录。先查包裹位置，确认有没有漏记签收。'];
+  if(x.typical!==null&&x.age>x.typical*24) return ['物流','已超过通常的 '+x.typical+' 天。先查最近的物流记录，确认包裹到哪儿了。'];
+  if(x.due<=48)return ['客服','两天内就要到期。先核实预计送达时间，再决定是否需要提醒买家。'];
+  return ['暂时观察',x.typical===null?'还没到期，也没有常见运输天数作参照。可以临近到期再看。':'还没超过通常的运输时间。可以临近到期再看。'];
+}
+
+/** Always retain completed work. A manual pin uses an existing place. */
+function makePlan(plan){
+  const {orders,minutes,cost,key}=plan;
+  const slots=validBudget(minutes,cost);
+  if(!planKeys.includes(key))throw Error('未知排查顺序。');
+  const compare=(a,b)=>{
+    const fixed=x=>x.handled||x.priority;
+    if(fixed(a)!==fixed(b))return Number(fixed(b))-Number(fixed(a));
+    if (a.priority!==b.priority)return Number(b.priority)-Number(a.priority);
+    const late=Number(b.due<=0)-Number(a.due<=0);
+    const age=b.age-a.age,due=a.due-b.due;
+    return late||(key==='快到期'?due||age:age||due)||a.seq-b.seq;
+  };
+  const ranked=[...orders].sort(compare);
+  const done=orders.filter(x=>x.handled);
+  if(ranked.slice(slots).some(x=>x.handled||x.priority))throw Error('已查和手动优先的订单需要更多时间。请先取消优先，或增加可用时间。');
+  const active=ranked.slice(0,slots);
+  const pending=active.filter(x=>!x.handled);
+  const late=orders.filter(x=>x.due<=0).length;
+  const missed=late-active.filter(x=>x.due<=0).length;
+  return {slots,active,pending,done,rest:ranked.slice(slots),late,missed};
+}
+
+/** Compare two plans at the same budget with identical completed and pinned orders. */
+function comparePlans(plan,current=makePlan(plan)){
+  const other=planKeys.find(k=>k!==plan.key);
+  const alternate=makePlan({...plan,key:other});
+  const stayed=new Set(current.active),next=new Set(alternate.active);
+  const leaving=current.pending.filter(x=>!next.has(x));
+  const joining=alternate.pending.filter(x=>!stayed.has(x));
+  return {other,leaving,joining,common:current.active.length-leaving.length};
+}
+
+const csvWork=value=>'"'+String(value).replaceAll('"','""')+'"';
+const escapeSheet=s=>/^(?:['=+@\-\t\r\n＝＋－＠]|0\d|\d{15}|\d+[-/.]\d+|\d+[Ee][+-]?\d+$)/.test(s)?"'"+s:s;
+// Use only the values available on the first Monday. The demo has no outcomes.
+function samplePlan(week){
+  const asOf=wallTime(week.date+' 08:00');
+  const union=new Map([...week.lists.age,...week.lists.due].map(x=>[x.id,x]));
+  const lines=[...union.values()].map(x=>{
+    const sent=asOf-x.age*hour;
+    return [x.code,clockText(sent),clockText(asOf+x.due*hour-day,true),clockText(sent-x.delay*hour),
+      +(x.p75/24).toFixed(2)].join(',');
+  });
+  const data='订单号,交给物流时间,承诺送达日,发货截止时间,通常运输天数\n'+lines.join('\n');
+  return {...readSheet(data,clockText(asOf)),example:true};
+}
+
+function exportWork(plan,mode='all') {
+  const active=mode==='template'?[]:makePlan(plan).active;
+  const ranks=new Map(active.map((x,i)=>[x,i+1]));
+  const {asOf,minutes,cost,key}=plan;
+  if(!['all','active','template'].includes(mode))throw Error('未知导出选项。');
+  const fields=['订单号','交给物流时间','承诺送达日','发货截止时间','通常运输天数','签收时间'];
+  const template=mode==='template';
+  // Put action and notes first in the file intended for the colleague.
+  const columns=mode==='active'?[0,11,12,13,2,1,15,16,14,10,3,4,5,6,7,8,9,17]:null;
+  const sheetLine=row=>(columns?[...columns.map(i=>row[i]),...row.slice(columns.length)]:row).map(csvWork).join(',');
+  if(!template)fields.push('排查时间','可用分钟','每单分钟','排查顺序','优先处理','已查','跟进方','跟进备注','本次排位','建议先找','原因','来源标记');
+  if(plan.example)fields.push('示例来源');
+  const input=mode==='active'?active:plan.orders;
+  const rows=input.map(x=>{
+    const row=[escapeSheet(x.code),clockText(x.sent),clockText(x.end-day,true),x.limit===null?'':clockText(x.limit),x.typical??'',mode==='all'&&x.receipt!=null?clockText(x.receipt):''];
+    if(!template)row.push(clockText(asOf),minutes,cost,key,x.priority?'是':'否',x.handled?'是':'否',x.team,escapeSheet(x.note),ranks.get(x)||'',...firstContact(x),mode==='all'?'瞄店进度':'瞄店清单');
+    if(plan.example)row.push('瞄店按整小时还原 · Olist / Kaggle https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce · CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/');
+    return sheetLine(row);
+  });
+  return '\uFEFF'+[sheetLine(fields),...rows].join('\r\n')+'\r\n';
 }
 
 const places = {
@@ -529,9 +1073,11 @@ const advice = {
 };
 const pageSize=6;
 const desk={week:0,key:'age',position:0,show:false,peek:false};
+const demo={key:'age',cap:24};
 const tasks=new Map();
 const mobile=matchMedia('(max-width: 850px)');
-function resetDesk(week=0,key='age') {
+function resetDesk(week=0,key='age',cap=demo.cap) {
+  setDemo(cap,key);
   Object.assign(desk,{week,key,position:0,show:false,peek:false});
 }
 function selectedOrder() {
@@ -575,7 +1121,7 @@ function detail(w,x) {
 }
 
 function currentTable(w) {
-  const {position,key,show}=desk, list=w.lists[key];
+  const {position,key,show}=desk, list=w.lists[key].slice(0,demo.cap);
   const active=list[position], offset=position-position%pageSize;
   const page=offset/pageSize;
   const rows=list.slice(offset,offset+pageSize).map((x,i)=>{
@@ -588,7 +1134,7 @@ function currentTable(w) {
       <span class="${risk?'risk':!show&&team?'handled':'quiet'}">${status}</span>
     </button>${chosen&&mobile.matches?detail(w,x):''}</li>`;
   }).join('');
-  return `<section class="order-list" aria-label="本周选出的 24 单">
+  return `<section class="order-list" aria-label="本周选出的 ${demo.cap} 单">
     <div class="orderline heading"><span>订单号</span><span>已运输</span><span>离到期</span><span>${show?'签收前低分':'交给谁'}</span></div>
     <ol start="${offset+1}">${rows}</ol>
     <div class="pagination">
@@ -596,22 +1142,25 @@ function currentTable(w) {
       <div><button class="subtle" data-act="prev" ${page===0?'disabled':''}>上一页</button>
       <button class="subtle" data-act="next" ${offset+pageSize>=list.length?'disabled':''}>下一页</button></div>
     </div>
-    <button class="subtle export" data-act="export">导出这 24 单${show?'及结果':''}（CSV）</button>
+    <button class="subtle export" data-act="export">导出这 ${demo.cap} 单${show?'及结果':''}（CSV）</button>
   </section>${mobile.matches?'':detail(w,active)}`;
 }
 
 function drawDesk() {
   const {key,week,show}=desk, w=db.weeks[week], both=totals.weekly[week];
-  const picked=w.lists[key];
+  const picked=w.lists[key].slice(0,demo.cap);
   const handled=picked.filter(x=>tasks.has(x.code)).length;
   const options=db.weeks.map(o=>`<option value="${o.index}"${o.index===week?' selected':''}>2018 年 ${dateText(o.date)}</option>`).join('');
   $('#orders').innerHTML=`
     <div class="heading-row">
-      <h1>排查订单</h1>
-      <label class="dates">选一个周一 <select id="week">${options}</select></label>
+      <h1>排查历史订单</h1>
+      <div class="date-tools">
+        <label class="dates">周一 <select id="week">${options}</select></label>
+        <label class="dates">可用时间 <select id="desk-budget">${budgetOptions()}</select></label>
+      </div>
     </div>
     <p class="desk-lead">${show?`这周先查运输最久的，找到了 <b>${both.age.hits}</b> 笔风险订单。先查快到期的，找到了 <b>${both.due.hits}</b> 笔。`:
-      `早上 8 点，从 ${w.n} 单里选出 24 单。点开订单，看看该找谁跟进。`}</p>
+      `早上 8 点，每单查 5 分钟，从 ${w.n} 单里选出 ${demo.cap} 单。点开订单，看看该找谁跟进。`}</p>
     <div class="toolstrip">
       <div class="switch" role="group" aria-label="排查顺序">
         ${Object.entries(METHODS).map(([k,label])=>`<button data-act="order" data-choice="${k}" aria-pressed="${k===key}">先查${label}的</button>`).join('')}
@@ -642,7 +1191,7 @@ function deskAction(action,el) {
   }
   if (action!=='export') desk.peek=false;
   if (action==='order') {
-    desk.key=el.dataset.choice;
+    desk.key=demo.key=el.dataset.choice;
     desk.position=0;
     syncDesk();
     refreshList('.switch [aria-pressed="true"]');
@@ -670,24 +1219,534 @@ function deskAction(action,el) {
     announce('已撤销');
   } else if (action==='export') {
     const w=db.weeks[desk.week];
-    const csv=orderSheet(w,desk.key,tasks,desk.show);
-    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-    const a=document.createElement('a');
-    a.download='瞄店-'+w.date+'-'+METHODS[desk.key]+(desk.show?'-含结果':'')+'.csv';
-    a.href=url;
-    document.body.append(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    const csv=orderSheet(w,desk.key,tasks,desk.show,demo.cap);
+    saveCSV(csv,'瞄店-'+w.date+'-'+METHODS[desk.key]+'-'+demo.cap+'单'+(desk.show?'-含结果':'')+'.csv');
   }
+}
+
+function budgetOptions(){
+  return capacities.map(n=>`<option value="${n}"${n===demo.cap?' selected':''}>${budgetText(n)}</option>`).join('');
+}
+function setDemo(cap,key=demo.key) {
+  if(!capacities.includes(cap)||!Object.hasOwn(METHODS,key))return;
+  Object.assign(demo,{cap,key});
+  totals=simulate(db.weeks,0,cap);
+}
+function drawHome() {
+  const {cap,key}=demo;
+  $('#budget').innerHTML=budgetOptions();
+  $('#budget').disabled=false;
+  $('.home-actions').hidden=$('.preview').hidden=false;
+  $('#can-check').textContent=cap+' 单';
+  $('#per-week').textContent=cap;
+  $('#all-count').textContent=totals.age.count;
+  $('#more').textContent=totals.gap;
+  for (const k of Object.keys(METHODS)) {
+    const count=$('#'+k+'-count');
+    count.textContent=totals[k].hits;
+    count.closest('.bar').querySelector('i').style.width=100*totals[k].hits/Math.max(totals.age.hits,totals.due.hits)+'%';
+    $('[data-preview="'+k+'"]').setAttribute('aria-pressed',String(k===key));
+  }
+  const open='#orders/1'+(key==='due'?'/due':'')+(cap===24?'':'/'+cap);
+  $('#try').href=open;
+  $('#sample-rows').innerHTML=db.weeks[0].lists[key].slice(0,3).map((x,i)=>
+    `<a href="${open}/p${i+1}" class="preview-row" data-open="${i}" aria-label="查看第 ${i+1} 单 ${x.code}，已运输 ${duration(x.age)}，离到期 ${x.due} 小时">
+      <b>${x.code}</b><span>${duration(x.age)}</span><span>${x.due} 小时</span><span aria-hidden="true">›</span>
+    </a>`).join('');
+}
+function saveCSV(content,name) {
+  const url=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');
+  a.download=name;
+  a.href=url;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+/* No order is kept outside this open page. A new import replaces it only after validation. */
+let work=null, fileTurn=0;
+const safeHtml=value=>String(value).replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+})[c]);
+const localClock=()=>{
+  const d=new Date();
+  return clockText(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours(),d.getMinutes()));
+};
+const workTag=x=>x.handled?'已查':x.priority?'优先':work.result.active.includes(x)?'待查':'未选';
+const dueText=x=>x.due===0?'已到期':x.due<0?'超 '+periodLeft(-x.due):'余 '+periodLeft(x.due);
+const periodLeft=h=>h>=1&&h<=216?Math.floor(h)+' 小时':spanTime(h);
+function spanTime(h){
+  if(h>=24)return duration(h);
+  if(h>=1)return Math.floor(h)+' 小时';
+  if(h<=0)return '刚交运';
+  return h<1/60?'不足1分钟':Math.floor(h*60)+' 分钟';
+}
+function focusWork(selector,scroll='') {
+  const el=$('#mine '+selector);
+  if(!el)return;
+  el.focus({preventScroll:true});
+  if(scroll==='top'&&!$('#mine').hidden)window.scrollTo(0,0);
+  if(scroll==='near'&&!$('#mine').hidden)el.scrollIntoView({block:'nearest'});
+}
+function drawImport(){
+  fileTurn++;
+  const now=localClock();
+  const demoTime=wallTime(now);
+  $('#mine').innerHTML=`
+    <div class="intro-work">
+      <div>
+        <h1 tabindex="-1">把自己的订单排个先后</h1>
+        <p>导入订单，按可用时间排查，记下跟进情况。</p>
+        <p class="private-line">表格只在本页处理，不上传。请用订单代号，去掉姓名、地址和电话。</p>
+      </div>
+      ${work?'<button class="subtle" data-work="return">← 返回原清单</button>':'<button class="secondary" data-work="sample">用示例试一次 →</button>'}
+    </div>
+    ${work?'<p class="remind">新表导入成功后会替换当前清单。<button class="subtle" data-work="save">先下载当前进度</button></p>':''}
+    <div class="import-layout">
+      <section class="import-source" aria-label="导入订单">
+        <label class="asof-label">排查时间 <input id="asof" type="datetime-local" autocomplete="off" value="${now.replace(' ','T')}"></label>
+        <div class="pick-row">
+          <button class="primary" data-work="choose">选择 CSV 文件</button>
+          <input type="file" id="sheet-file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" hidden>
+          <button class="subtle" data-work="template">下载空白模板</button>
+        </div>
+        <label for="sheet-paste">也可以从 Excel 复制，连同第一行列名一起粘贴</label>
+        <textarea id="sheet-paste" spellcheck="false" rows="5" autocomplete="off" placeholder="订单号&#9;交给物流时间&#9;承诺送达日"></textarea>
+        <button class="secondary" data-work="paste">生成清单</button>
+        <p id="import-error" role="alert" tabindex="-1"></p>
+      </section>
+      <section class="sheet-tips">
+        <h2>至少需要这三列</h2>
+        <table><thead><tr><th scope="col">订单号</th><th scope="col">交给物流时间</th><th scope="col">承诺送达日</th></tr></thead>
+          <tbody><tr><td>A102</td><td>${clockText(demoTime-4*day)}</td><td>${clockText(demoTime+day,true)}</td></tr></tbody>
+        </table>
+        <p>一单一行。只排已经交给物流、还没签收的订单。表里没有签收时间，就按还没签收处理。</p>
+        <details><summary>还能填什么？怎么接着上次查？</summary>
+          <p>可以补充发货截止时间、通常运输天数、签收时间。时间用同一时区，承诺送达日按当天结束算。发货截止时间只填日期，也按当天结束算。</p>
+          <p>进度文件直接用上面的“选择 CSV 文件”打开，沿用表内的排查时间和上次的设置。交接表只有上一次选中的订单。</p>
+          <label class="override"><input type="checkbox" id="start-now"> 忽略表里的排查时间，改用本页设置</label>
+        </details>
+        <div class="privacy"><p>一次最多 5,000 单、8 MB。<br>只填写物流排查需要的几列即可。</p>${$('#van').innerHTML}</div>
+      </section>
+    </div>`;
+}
+function importError(message){
+  $('#import-error').textContent=message;
+  focusWork('#import-error','near');
+}
+function loadSheet(text){
+  if(new TextEncoder().encode(text).length>MAX_BYTES)return importError('表格超过 8 MB，请分批导入。');
+  try {
+    const plan=readSheet(text,$('#asof').value,$('#start-now').checked);
+    openWork(plan);
+  } catch(e) {importError(e.message);}
+}
+async function loadFile(file){
+  if(!file)return;
+  const token=++fileTurn;
+  $('#sheet-file').value='';
+  if(file.size>MAX_BYTES)return importError('文件超过 8 MB，请分批导入。');
+  if(!/\.(?:csv|tsv|txt)$/i.test(file.name))return importError('请另存为 CSV 或复制单元格粘贴。');
+  $('#import-error').textContent='正在读取表格…';
+  try {
+    const data=await file.arrayBuffer();
+    if(token!==fileTurn)return;
+    let text;
+    try {text=new TextDecoder('utf-8',{fatal:true}).decode(data);}
+    catch {text=new TextDecoder('gb18030',{fatal:true}).decode(data);}
+    loadSheet(text);
+  } catch {
+    if (token===fileTurn)importError('没能读取文件，请另存为 CSV UTF-8 或直接粘贴表格。');
+  }
+}
+function openWork(plan){
+  const result=makePlan(plan);
+  fileTurn++;
+  work={plan,result,tab:'pending',query:'',selected:null,editing:false,settingsOK:true};
+  drawWork();
+  focusWork('h1','top');
+  announce('已排好 '+result.active.length+' 单，还有 '+result.pending.length+' 单待查。');
+}
+function drawWork(){
+  const {plan}=work;
+  const {example,asOf,minutes,cost,key,orders,received,unshipped,restored}=plan;
+  $('#mine').innerHTML=`
+    <div class="intro-work working">
+      <h1 tabindex="-1">我的清单${example?'<small>练习示例</small>':''}</h1>
+      <div class="files">
+        <button class="subtle" data-work="replace">换表</button>
+        <button class="subtle" data-work="clear">清空</button>
+        <button class="secondary" data-work="save">下载进度</button>
+        <button class="primary" data-work="hand">导出交接表</button>
+      </div>
+    </div>
+    <div id="clear-area" class="remind" hidden>
+      <span>清空后，这一页的订单和备注都找不回来了。</span>
+      <button class="subtle" data-work="cancel">取消</button>
+      <button class="subtle danger" data-work="confirmed">确认清空</button>
+    </div>
+    <p class="work-count">${restored?'已读入上次的记录 · ':''}${clockText(asOf)}　${num(orders.length)} 单在途${received||unshipped?'，已略过 '+received+' 单已签收、'+unshipped+' 单未交运':''}${example?'　取自当天两份历史清单，按整小时还原时间。':''}</p>
+    <p class="save-notice">刷新会清空。要接着查，请先下载进度。</p>
+    <div class="work-tools">
+      <div class="time-inputs">
+        <label>可用 <input type="number" id="minutes" inputmode="numeric" min="1" max="720" value="${minutes}" autocomplete="off"> 分钟</label>
+        <label>每单 <input type="number" id="cost" inputmode="numeric" min="1" max="120" value="${cost}" autocomplete="off"> 分钟</label>
+      </div>
+      <label><span class="sr-only">排查顺序</span><select id="work-sort">${planKeys.map(k=>`<option value="${k}"${k===key?' selected':''}>先查${k}的</option>`).join('')}</select></label>
+      <span id="work-size" role="status"></span>
+    </div>
+    <div class="problem" hidden><span role="alert" id="budget-error"></span> <button class="subtle" data-work="reset">恢复上次设置</button></div>
+    <div id="work-board">
+      <p id="late-count"></p>
+      <div id="difference"></div>
+      <div class="work-filter">
+        <div class="work-tabs" role="group" aria-label="选择一组订单"></div>
+        <div class="work-search">
+          <label for="lookup" class="sr-only">在全部订单中查找</label>
+          <input type="search" id="lookup" placeholder="搜索全部订单号" autocomplete="off" spellcheck="false" maxlength="64" value="${safeHtml(work.query)}">
+          <button hidden data-work="reset-search" class="subtle">清除</button>
+        </div>
+      </div>
+      <div id="plan-rows"></div>
+    </div>
+    <div class="work-note">
+      <p>进度文件里有全部在途订单，下次导入可以接着查。交接表只包含本次选中的订单。</p>
+      <details><summary>怎么排的？</summary>
+        <p>已查和手动优先的订单都占用时间。剩下的名额先给已过期的订单，再给其他订单。各组按你选的顺序排。运输时长相同，先查更早到期的。到期时间相同，先查运输更久的。两项都一样，按原表顺序排。</p>
+        <p>超过发货期限才交运，建议先问商家。其他订单如果已过期，或超过你填的通常运输天数，建议先问物流。剩下的订单，两天内到期的先请客服核实，其他先观察。这里只给出核查方向，不判定谁负责，也不会自动联系任何人。</p>
+        <p>这张表只用你提供的信息。排查时间固定，表里没填的进展需要自己核实。${plan.example?'练习示例只含第一周两份清单里的订单，没有后来的评价。':''}</p>
+      </details>
+    </div>`;
+  renderBoard();
+}
+
+
+function workDetail(x){
+  const [suggested,reason]=firstContact(x);
+  const inQueue=work.result.active.includes(x);
+  const other=work.result.pending.filter(r=>!r.priority).at(-1);
+  const change=x.handled&&!work.editing;
+  const title=suggested==='暂时观察'?'可以先观察':'建议先找'+suggested;
+  const reminder=(x.note||x.team)&&!x.handled?'<p class="draft">还没标为已查，备注会随进度保存。</p>':'';
+  const pin=`<button class="subtle" data-work="pin">${x.priority?'取消优先':'优先查这单'}</button>`;
+  const entry=`
+      <div class="work-owner">
+        <label>交给谁 <select id="team">${workTeams.map(t=>`<option${t===(x.team||suggested)?' selected':''}>${t}</option>`).join('')}</select></label>
+        ${!x.handled?pin:''}
+      </div>
+      <label class="note-label" for="remark">跟进备注 <span>选填</span></label>
+      <textarea id="remark" autocomplete="off" spellcheck="false" rows="2" placeholder="比如：物流说下午回电，三点再查" maxlength="140">${safeHtml(x.note)}</textarea>
+      <p id="draft-error" role="alert"></p>
+      ${reminder}
+      <button class="primary" data-work="record">${x.handled?'改好了':!work.query&&work.result.pending.length>1?'记下，查下一单 →':'记下这单'}</button>`;
+  const finished=`
+      <p class="recorded"><b>已查 · ${safeHtml(x.team)}</b></p>
+      <p class="saved-note">${safeHtml(x.note)||'没有备注'}</p>
+      <div class="work-owner">
+        <button class="subtle" data-work="edit">修改记录</button>
+        <button class="subtle" data-work="undo">退回待查</button>
+      </div>`;
+  const waiting=other?`<p>名额已满。优先查这一单，会把 <b>${safeHtml(other.code)}</b> 移到未选。</p>${pin}`:
+    '<p>名额已被已查或手动优先的订单占满。请增加可用时间，或先取消其他订单的优先。</p>';
+  return `<section class="work-detail" aria-label="这单怎么跟进">
+      <h2 tabindex="-1">${safeHtml(x.code)}</h2>
+      <dl><dt>交给物流</dt><dd>${clockText(x.sent)}</dd>
+        ${x.limit===null?'':`<dt>发货截止</dt><dd>${clockText(x.limit)}</dd>`}
+        <dt>承诺送达</dt><dd>${clockText(x.end-day,true)}${x.due<=0?' · 已过期':''}</dd></dl>
+      <h3>${title}</h3><p>${reason}</p>
+      ${!inQueue?`<div class="exchange">${waiting}</div>`:change?finished:entry}
+    </section>`;
+}
+function workList(){
+  if(work.query){
+    const key=work.query.trim().toLowerCase();
+    return [...work.result.active,...work.result.rest].filter(x=>x.code.toLowerCase().includes(key));
+  }
+  return work.result[work.tab];
+}
+function emptyList(){
+  if(work.query)return '<h2>没找到这个订单号</h2><p>试试只输订单号的后几位。已签收和未交运的订单不在清单里。</p><button class="subtle" data-work="reset-search">显示本次清单</button>';
+  if(work.tab==='pending'){
+    const {done,rest}=work.result;
+    const tip=rest.length?'还有 '+num(rest.length)+' 单未选。可以增加可用时间，或把本次记录交给同事。':'所有在途订单都已查过，可以导出交接表了。';
+    return `<h2>本次 ${done.length} 单都查完了</h2><p>${tip}</p>
+      <button class="secondary" data-work="hand">导出交接表</button>
+      <button class="subtle" data-work="tab" data-tab="done">查看记录</button>`;
+  }
+  return work.tab==='rest'?'<h2>所有订单都排进来了</h2>':'<h2>还没有查过的订单</h2><button class="subtle" data-work="tab" data-tab="pending">去查第一单 →</button>';
+}
+
+
+function renderRows(){
+  const list=workList();
+  const box=$('#plan-rows');
+  if(!list.length){
+    work.selected=null;
+    box.innerHTML='<div class="no-match" tabindex="-1">'+emptyList()+'</div>';
+    return;
+  }
+  let pos=list.indexOf(work.selected);
+  if(pos<0){
+    pos=0;
+    work.selected=list[0];
+    work.editing=false;
+  }
+  const start=pos-pos%pageSize;
+  const rows=list.slice(start,start+pageSize).map(x=>{
+    const current=work.selected===x;
+    const label=work.query?workTag(x):x.handled?x.team:firstContact(x)[0];
+    return `<li><button class="work-line" data-work="row" data-seq="${x.seq}" aria-pressed="${current}">
+      <span>${safeHtml(x.code)}${x.priority&&!work.query&&!x.handled?'<small class="priority-tag">优先</small>':''}</span><span>${spanTime(x.age)}</span>
+      <span class="${x.due<=0?'danger':''}">${dueText(x)}</span>
+      <span>${safeHtml(label)}</span>
+    </button>${current&&mobile.matches?workDetail(x):''}</li>`;
+  }).join('');
+  box.innerHTML=`<div class="my-grid">
+    <section aria-label="清单">
+      <div class="work-line col-head"><span>订单号</span><span>已运输</span><span>离到期</span><span>${work.query?'状态':work.tab==='done'?'已记录':'先找谁'}</span></div>
+      <ol start="${start+1}">${rows}</ol>
+      <div class="pagination">
+        <span>第 ${start+1}–${Math.min(start+pageSize,list.length)} 单，共 ${num(list.length)} 单</span>
+        ${list.length>pageSize?`<div>
+        <button class="subtle" data-work="back" ${start?'':'disabled'}>上一页</button>
+        <button class="subtle" data-work="forward" ${start+pageSize>=list.length?'disabled':''}>下一页</button>
+        </div>`:''}
+      </div>
+    </section>
+    ${mobile.matches?'':workDetail(work.selected)}
+  </div>`;
+}
+function orderDiff(){
+  const {plan,result}=work;
+  const {other,leaving,joining,common}=comparePlans(plan,result);
+  if(!leaving.length) return '<p>换成先查'+other+'的，选中的订单相同。</p>';
+  const range=(work.diffPage||0)*3;
+  const rows=(label,items)=>`<section><h3>${label}</h3>
+    ${items.slice(range,range+3).map(x=>`<button data-work="inspect" data-seq="${x.seq}"><b>${safeHtml(x.code)}</b><span>已运 ${spanTime(x.age)}</span><span>${dueText(x)}</span></button>`).join('')}
+    </section>`;
+  return `<details>
+    <summary>改成先查${other}的，会换掉哪 ${leaving.length} 单？</summary>
+    <p>两份清单都选中 ${common} 单。已查和手动优先的保留。</p>
+    <div class="diff-grid">${rows('会移出',leaving)}${rows('会加入',joining)}</div>
+    ${leaving.length>3?`<div class="pagination">
+      <span>各看第 ${range+1}–${Math.min(range+3,leaving.length)} 单，共 ${leaving.length} 单</span>
+      <div><button class="subtle" data-work="earlier" ${range===0?'disabled':''}>上一组</button>
+      <button class="subtle" data-work="later" ${range+3>=leaving.length?'disabled':''}>下一组</button></div>
+    </div>`:''}
+    <button class="secondary" data-work="swap">改成先查${other}的</button>
+  </details>`;
+}
+function renderBoard(){
+  const {plan,result,query,tab}=work;
+  const {active,pending,rest,done,late,missed,slots}=result;
+  $('#work-size').textContent='已查 '+done.length+' / '+active.length+' 单'+(slots>active.length?'，还剩 '+(plan.minutes-active.length*plan.cost)+' 分钟':'');
+  $('#late-count').innerHTML=late?
+    `已过期 ${late} 单，除手动优先外先查这些。${missed?`<button class="subtle danger" data-work="tab" data-tab="rest">其中 ${missed} 单还没排进来 →</button>`:''}`:
+    '';
+  $('#late-count').hidden=!late;
+  work.diffPage=0;
+  $('#difference').innerHTML=orderDiff();
+  const tabs=[['pending','待查',pending],['done','已查',done],['rest','未选',rest]];
+  $('.work-tabs').innerHTML=tabs.map(([k,label,items])=>`<button data-work="tab" data-tab="${k}" aria-pressed="${!query&&tab===k}">${label} ${num(items.length)}</button>`).join('');
+  if($('#lookup').value!==query)$('#lookup').value=query;
+  $('.work-search [data-work="reset-search"]').hidden=!query;
+  renderRows();
+}
+function adaptWork(){
+  if(work&&$('#plan-rows'))renderRows();
+}
+function refreshWork(scroll=true){
+  work.editing=false;
+  work.result=makePlan(work.plan);
+  renderBoard();
+  if(scroll){
+    focusWork(work.selected?'.work-line[aria-pressed=true]':'.no-match');
+    const target=mobile.matches&&work.selected?$('.work-line[aria-pressed=true]'):$('.work-filter');
+    const r=target.getBoundingClientRect();
+    if(mobile.matches||r.top<0||r.top>innerHeight*.42)target.scrollIntoView({block:'start'});
+  }
+}
+function changeSettings(reset=false){
+  const {plan}=work;
+  const minutes=$('#minutes'),cost=$('#cost'),sort=$('#work-sort');
+  if(reset){
+    minutes.value=plan.minutes;
+    cost.value=plan.cost;
+    sort.value=plan.key;
+  }
+  const next={...plan,minutes:Number(minutes.value),cost:Number(cost.value),key:sort.value};
+  let error='';
+  try {makePlan(next);} catch(e) {error=e.message;}
+  work.settingsOK=!error;
+  $('.problem').hidden=!error;
+  $('#budget-error').textContent=error;
+  $('#work-board').inert=!!error;
+  $('#work-board').hidden=!!error;
+  for(const b of document.querySelectorAll('.working [data-work="hand"],.working [data-work="save"]'))b.disabled=!!error;
+  if(error){
+    $('#work-size').textContent='';
+    return;
+  }
+  work.plan=next;
+  work.tab='pending';
+  work.query='';
+  work.selected=null;
+  refreshWork(false);
+}
+
+
+function switchTab(tab){
+  work.tab=tab;
+  work.query='';
+  work.selected=null;
+  refreshWork(false);
+  focusWork('.work-tabs [aria-pressed=true]','near');
+}
+function workAction(el){
+  const op=el.dataset.work;
+  if(op==='choose')return $('#sheet-file').click();
+  if(op==='template')return saveCSV(exportWork({orders:[]},'template'),'瞄店-订单模板.csv');
+  if(op==='sample')return openWork(samplePlan(db.weeks[0]));
+  if(op==='paste'){fileTurn++;return loadSheet($('#sheet-paste').value);}
+  if(!work)return;
+  if(op==='save'||op==='hand'){
+    const all=op==='save';
+    saveCSV(exportWork(work.plan,all?'all':'active'),
+      '瞄店-'+clockText(work.plan.asOf,true)+(all?'-全部进度':'-本次交接')+'.csv');
+    announce(all?'请保存这份进度文件，下次可以导入继续查。':'交接表里有本次选中的 '+work.result.active.length+' 单。');
+    return;
+  }
+  if(op==='replace'){drawImport();return focusWork('h1','top');}
+  if(op==='return'){fileTurn++;work.settingsOK=true;drawWork();return focusWork('h1','top');}
+  if(op==='clear'||op==='cancel'){
+    $('#clear-area').hidden=op==='cancel';
+    return focusWork(op==='clear'?'[data-work="cancel"]':'[data-work="clear"]','near');
+  }
+  if(op==='confirmed'){
+    work=null;
+    drawImport();
+    focusWork('h1','top');
+    announce('本页的清单和备注已清空。');
+    return;
+  }
+  if(op==='reset') {changeSettings(true);return focusWork('#minutes');}
+  if(!work.settingsOK)return;
+  if(op==='earlier'||op==='later'){
+    work.diffPage+=op==='later'?1:-1;
+    $('#difference').innerHTML=orderDiff();
+    $('#difference details').open=true;
+    const k=$('#difference [data-work="'+op+'"]').disabled?(op==='later'?'earlier':'later'):op;
+    focusWork('#difference [data-work="'+k+'"]','near');
+    announce($('.diff-grid').textContent);
+    return;
+  }
+  if(op==='inspect'){
+    work.selected=work.plan.orders[+el.dataset.seq];
+    work.query='';
+    work.tab=work.result.pending.includes(work.selected)?'pending':'rest';
+    return refreshWork();
+  }
+  if(op==='swap'){
+    $('#work-sort').value=planKeys.find(k=>k!==work.plan.key);
+    changeSettings();
+    focusWork('#work-sort','near');
+    announce('已改为先查'+work.plan.key+'的。');
+    return;
+  }
+  if(op==='tab')return switchTab(el.dataset.tab);
+  if(op==='reset-search'){switchTab(work.tab);return focusWork('#lookup');}
+  const x=work.selected;
+  if(!x)return;
+  if(op==='row'||op==='back'||op==='forward'){
+    if(op==='row')work.selected=work.plan.orders[Number(el.dataset.seq)];
+    else {
+      const list=workList();
+      const start=Math.floor(list.indexOf(x)/pageSize)*pageSize;
+      work.selected=list[start+(op==='back'?-pageSize:pageSize)];
+    }
+    return refreshWork();
+  }
+  if(op==='pin'){
+    if(x.handled)return;
+    const wasPinned=x.priority;
+    x.priority=!x.priority;
+    try {work.result=makePlan(work.plan);}
+    catch(e){x.priority=wasPinned;announce(e.message);return;}
+    work.tab=work.result.pending.includes(x)?'pending':'rest';
+    work.query='';
+    refreshWork();
+    announce(x.code+(wasPinned?' 已取消优先':' 已放入待查清单'));
+  }
+  if(op==='edit'){
+    work.editing=true;
+    renderRows();
+    return focusWork('#team','near');
+  }
+  if(op==='record'){
+    if(!work.result.active.includes(x))return;
+    try{x.note=cleanNote($('#remark').value);}
+    catch(e){$('#draft-error').textContent=e.message;return focusWork('#remark');}
+    const wasDone=x.handled;
+    const pos=work.result.pending.indexOf(x);
+    x.team=$('#team').value;
+    x.handled=true;
+    if(!wasDone&&!work.query){
+      work.selected=work.result.pending[pos+1]||work.result.pending.find(r=>!r.handled)||null;
+      work.tab='pending';
+    }
+    refreshWork();
+    announce(x.code+' 已记录为'+x.team+'，还剩 '+work.result.pending.length+' 单。');
+  }
+  if(op==='undo'){
+    x.handled=false;
+    work.query='';
+    work.tab='pending';
+    refreshWork();
+    announce(x.code+' 已退回待查，保留原有备注。');
+  }
+}
+function bindWork(){
+  const mine=$('#mine');
+  mine.addEventListener('click',e=>{
+    const el=e.target.closest('button[data-work]');
+    if(el&&!el.disabled)workAction(el);
+  });
+  mine.addEventListener('change',e=>{
+    const {id,files,value}=e.target;
+    if(id==='sheet-file')loadFile(files?.[0]);
+    if(id==='work-sort')changeSettings();
+    if(id==='team'&&work?.selected)work.selected.team=value;
+  });
+  mine.addEventListener('input',e=>{
+    const {id,value}=e.target;
+    if(!work)return;
+    if(id==='minutes'||id==='cost')changeSettings();
+    if(id==='lookup'){
+      work.query=value;
+      work.selected=null;
+      work.editing=false;
+      renderBoard();
+      announce(workList().length+' 单');
+    }
+    if(id==='remark'&&work.selected){
+      try{
+        work.selected.note=cleanNote(value);
+        $('#draft-error').textContent='';
+      }catch(err){$('#draft-error').textContent=err.message;}
+    }
+  });
 }
 
 function weeklyTable() {
   const weeks = totals.weekly.map((r,i) => {
     const d=db.weeks[i];
-    return `<tr><th scope="row"><a href="#orders/${i+1}" aria-label="查看 ${dateText(d.date)}的订单">${dateText(d.date)}</a></th>
+    return `<tr><th scope="row"><a href="#orders/${i+1}${demo.cap===24?'':'/'+demo.cap}" aria-label="查看 ${dateText(d.date)}的订单">${dateText(d.date)}</a></th>
       <td>${d.n}</td><td>${r.due.hits}</td><td>${r.age.hits}</td></tr>`;
   }).join('');
   return `<table class="weekly">
-    <caption>点日期查看当周清单。后两列是各查 24 单找到的风险订单数。</caption>
+    <caption>点日期查看当周清单。后两列是各查 ${demo.cap} 单找到的风险订单数。</caption>
     <thead><tr><th scope="col">2018 年</th><th scope="col">可选订单</th><th scope="col">快到期</th><th scope="col">运输最久</th></tr></thead>
     <tbody>${weeks}</tbody>
     <tfoot><tr><th scope="row">合计</th><td>${num(pool)}</td><td>${totals.due.hits}</td><td>${totals.age.hits}</td></tr></tfoot>
@@ -695,7 +1754,7 @@ function weeklyTable() {
 }
 let extra=3;
 function timeTable() {
-  const r=simulate(db.weeks,extra);
+  const r=simulate(db.weeks,extra,demo.cap);
   const row = key => `<tr><th scope="row">先查${METHODS[key]}的</th><td>${r[key].count} 单</td><td>${r[key].hits} 单</td></tr>`;
   return `<table aria-label="改变联系物流的时间后，24 周累计结果">
     <thead><tr><th scope="col">排查顺序</th><th scope="col">24 周共查了</th><th scope="col">其中风险订单</th></tr></thead>
@@ -706,22 +1765,28 @@ function timeTable() {
 function drawFindings() {
   const ahead=totals.weekly.slice(0,12).reduce((s,r)=>s+r.age.hits-r.due.hits,0);
   const distribution=db.weeks.reduce((n,w)=>{
-    for (const x of w.lists.age) if(w.outcomes.get(x.id).risk && x.dueRank>24) n[0]++;
-    for (const x of w.lists.due) if(w.outcomes.get(x.id).risk && x.ageRank>24) n[1]++;
+    for (const x of w.lists.age.slice(0,demo.cap)) if(w.outcomes.get(x.id).risk && x.dueRank>demo.cap) n[0]++;
+    for (const x of w.lists.due.slice(0,demo.cap)) if(w.outcomes.get(x.id).risk && x.ageRank>demo.cap) n[1]++;
     return n;
   },[0,0]);
   const need=Object.fromEntries(Object.keys(METHODS).map(key=>[key,
-    db.weeks.flatMap(w=>w.lists[key]).filter(x=>suggest(x)==='logistics').length]));
+    db.weeks.flatMap(w=>w.lists[key].slice(0,demo.cap)).filter(x=>suggest(x)==='logistics').length]));
+  const signed=Object.fromEntries(Object.keys(METHODS).map(key=>[key,
+    db.weeks.reduce((n,w)=>n+w.lists[key].slice(0,demo.cap).filter(x=>{
+      const y=w.outcomes.get(x.id);
+      return y.risk&&y.receipt>=0;
+    }).length,0)]));
   const share=(100*db.onTime/db.comparable).toFixed(1);
   $('#findings').innerHTML=`
     <h1>如果还要联系物流呢？</h1>
-    <p class="story-start">每周还是 2 小时，查一单用 5 分钟。遇到运输太久的订单，还得留时间找物流核实。</p>
+    <p class="story-start">查一单用 5 分钟。遇到运输太久的订单，还得留时间找物流核实。</p>
     <div class="try-time">
-      <label for="extra">每次联系物流要多花</label>
+      <label for="finding-budget">每周有</label><select id="finding-budget">${budgetOptions()}</select>
+      <label for="extra">每次联系物流多花</label>
       <select id="extra">${Array.from({length:6},(_,i)=>`<option value="${i}"${i===extra?' selected':''}>${i} 分钟${i===0?'（只查订单）':''}</option>`).join('')}</select>
     </div>
     <div id="time" aria-live="polite" aria-atomic="true">${timeTable()}</div>
-    <p>只算查单时间，两种方法各能查 576 单。先查运输最久的，有 ${need.age} 单建议问物流，比另一份清单多 ${need.age-need.due} 单。如果同一个人还要跟进，留给查单的时间就更少了。</p>
+    <p>只算查单时间，两种方法各能查 ${totals.age.count} 单。先查运输最久的，有 ${need.age} 单建议问物流，比另一份清单多 ${need.age-need.due} 单。如果同一个人还要跟进，留给查单的时间就更少了。</p>
     <details><summary>哪些订单需要联系物流？</summary>
       <p>如果商家按时发货，而这单的运输时间已经超过约四分之三的同类订单，就假设需要问物流。其他订单仍按 5 分钟算。</p>
       <p>每周按顺序查，时间不够查下一单就停。表里是 24 周的合计。用时是假设，和你在清单里的模拟分派无关。</p>
@@ -729,12 +1794,21 @@ function drawFindings() {
     <section>
       <h2>送晚了，一定是商家发晚了吗？</h2>
       <p>在全部历史订单里，我找出了 ${num(db.comparable)} 笔能核对发货时间的晚到订单。<b>其中 ${num(db.onTime)} 笔（${share}%）按时交给了物流。</b></p>
-      <p>比如 <a href="#orders/1">订单 0319-330</a>，商家按时发了货，但包裹已经运了 37.5 天。我会先找物流查包裹到哪儿了。</p>
+      <p>比如 <a href="#orders/1${demo.cap===24?'':'/'+demo.cap}">订单 0319-330</a>，商家按时发了货，但包裹已经运了 37.5 天。我会先找物流查包裹到哪儿了。</p>
     </section>
     <section>
       <h2>多找到 ${totals.gap} 单，就该换顺序吗？</h2>
       <p>换成先查运输最久的，能找到原来没选中的 ${distribution[0]} 笔风险订单，也会漏掉原来找得到的 ${distribution[1]} 笔。两边相减，才是首页的 ${totals.gap} 单。</p>
-      <p>前 12 周多找到 ${ahead} 单，后 12 周只多找到 ${totals.gap-ahead} 单。<b>我会再拿几周的新订单试试，记下每单到底要查多久，再决定用哪一种。</b></p>
+      <p>前 12 周，${readable(ahead)}后 12 周，${readable(totals.gap-ahead)}<b>我会再拿几周的新订单试试，记下每单到底要查多久，再决定用哪一种。</b></p>
+      <details><summary>多找到的主要是哪类订单？</summary>
+        <p>我把两份清单选好，再看签收记录。查到承诺送达日结束后两周，找到的风险订单里，有些仍然没有签收记录。</p>
+        <table class="receipts">
+          <thead><tr><th scope="col">截至两周后</th><th scope="col">快到期</th><th scope="col">运输最久</th></tr></thead>
+          <tbody><tr><th scope="row">有签收记录</th><td>${signed.due}</td><td>${signed.age}</td></tr>
+          <tr><th scope="row">没签收记录</th><td>${totals.due.hits-signed.due}</td><td>${totals.age.hits-signed.age}</td></tr></tbody>
+        </table>
+        <p>差别主要出在没有签收记录的这一组。如果只看截至那时有签收记录的，先查快到期的反而多找到 ${signed.due-signed.age} 单。没记录的订单可能后来才签收，也可能一直没补录。不能据此认定包裹丢了。</p>
+      </details>
       <details><summary>逐周看看两种方法的结果</summary>${weeklyTable()}</details>
       <details><summary>买家没签收，怎么就能评价了？</summary>
         <p>按 <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener noreferrer">Olist 的说明</a>，到了预计送达日，买家也可能收到问卷。我把晚到订单的评价时间和签收时间对了一遍。${num(db.low)} 单的最新有效评价是低分，其中 ${num(db.before)} 单在签收前就给了低分。</p>
@@ -750,45 +1824,61 @@ function drawFindings() {
     </section>`;
 }
 
+let db, pool, totals;
 const $ = selector => document.querySelector(selector);
 function announce(message) { $('#status').textContent=message; }
 
-// Permalinks share the list, never the result or the visitor's choices.
+// Permalinks retain only public history, never private orders or follow-up choices.
 function syncDesk() {
-  const hash='#orders/'+(desk.week+1)+(desk.key==='due'?'/due':'');
+  const hash='#orders/'+(desk.week+1)+(desk.key==='due'?'/due':'')+(demo.cap===24?'':'/'+demo.cap);
   if (location.hash===hash) return;
-  try { history.replaceState(null,'',hash); } catch { /* Restricted file viewers can still use the list. */ }
+  try { history.replaceState(null,'',hash); } catch { /* Some local file viewers restrict it. */ }
 }
 
 function route(first=false) {
   const hash=location.hash.slice(1);
-  const toWeek=/^orders\/([1-9]|1\d|2[0-4])(\/due)?$/.exec(hash);
-  const view=hash==='orders'||toWeek?'orders':hash==='findings'||hash==='method'?'findings':'home';
-  if (toWeek) resetDesk(Number(toWeek[1])-1,toWeek[2]?'due':'age');
+  const toWeek=/^orders\/([1-9]|1\d|2[0-4])(\/due)?(?:\/(6|12|18))?(?:\/p([123]))?$/.exec(hash);
+  const view=hash==='orders'||toWeek?'orders':hash==='mine'?'mine':
+    hash==='findings'||hash==='method'?'findings':'home';
+  if (toWeek) {
+    resetDesk(Number(toWeek[1])-1,toWeek[2]?'due':'age',Number(toWeek[3]||24));
+    desk.position=Number(toWeek[4]||1)-1;
+  }
+  if (view==='home') drawHome();
   if (view==='findings') drawFindings();
   if (view==='orders') { drawDesk(); syncDesk(); }
+  if (view==='mine'&&!$('#mine').children.length) drawImport();
   for (const article of document.querySelectorAll('main>article')) article.hidden=article.id!==view;
   for (const link of document.querySelectorAll('nav a')) {
     if (link.hash==='#'+view) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
-  document.title={home:'瞄店｜电商订单排查',orders:'排查订单 · 瞄店',findings:'更多发现 · 瞄店'}[view];
+  document.title={home:'瞄店｜电商订单排查',orders:'历史订单 · 瞄店',mine:'我的清单 · 瞄店',findings:'更多发现 · 瞄店'}[view];
   if (!first) $('#content').focus({preventScroll:true});
   if (hash==='method') {
     $('#method').open=true;
     $('#method summary').focus({preventScroll:true});
     $('#method').scrollIntoView();
-  } else if (!first || hash) window.scrollTo(0,0);
+  } else if (toWeek?.[4]&&mobile.matches) $('.orderline.selected').scrollIntoView({block:'start'});
+  else if (!first || hash) window.scrollTo(0,0);
 }
 
 function start(payload) {
   db=decode(payload);
   pool=db.weeks.reduce((sum,w)=>sum+w.n,0);
-  totals=simulate(db.weeks);
+  setDemo(24);
+  bindWork();
   document.addEventListener('click',ev=>{
     if (ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey) return;
     const el=ev.target.closest('button[data-act]');
     if (el && !el.disabled) return deskAction(el.dataset.act,el);
+    const sort=ev.target.closest('[data-preview]');
+    if (sort) {
+      resetDesk(0,sort.dataset.preview);
+      drawHome();
+      announce('先查'+METHODS[demo.key]+'的，第一单是 '+selectedOrder().code);
+      return;
+    }
     const link=ev.target.closest('a[href^="#"]');
     if (!link) return;
     if (link.hash==='#content') {
@@ -796,28 +1886,40 @@ function start(payload) {
       $('#content').focus();
       return;
     }
-    if (link.id==='try') resetDesk();
     if (link.hash===location.hash) {
       ev.preventDefault();
       route();
     }
   });
   document.addEventListener('change',ev=>{
-    if (ev.target.id==='week') {
-      resetDesk(+ev.target.value,desk.key);
+    const {id,value}=ev.target;
+    if (id==='week'||id==='desk-budget') {
+      resetDesk(id==='week'?+value:desk.week,desk.key,id==='week'?demo.cap:+value);
       syncDesk();
-      refreshList('#week');
+      refreshList('#'+id);
       announce($('.desk-lead').textContent);
-    } else if (ev.target.id==='extra') {
-      extra=+ev.target.value;
+    } else if (id==='budget'||id==='finding-budget') {
+      resetDesk(id==='budget'?0:desk.week,demo.key,+value);
+      if (id==='budget') {
+        drawHome();
+        announce('每周能查 '+demo.cap+' 单。'+$('#answer').textContent);
+      } else {
+        drawFindings();
+        $('#finding-budget').focus({preventScroll:true});
+        announce($('#time').textContent);
+      }
+    } else if (id==='extra') {
+      extra=+value;
       $('#time').innerHTML=timeTable();
     }
   });
-  mobile.addEventListener('change',()=>{ if(!$('#orders').hidden) drawDesk(); });
+  mobile.addEventListener('change',()=>{
+    if(!$('#orders').hidden) drawDesk();
+    adaptWork();
+  });
   window.addEventListener('hashchange',()=>route());
   route(true);
 }
-let db, pool, totals;
 
 start({"weeks":[{"date":"2018-03-19","n":817,"cases":[[46,1,25,22,40,612,-129,0,1150,411,27,11],[77,0,25,12,64,661,-69,0,220,392,5,102],[92,3,25,17,40,490,-54,0,986,311,89,21],[100,0,25,22,112,632,-287,0,1150,411,21,451],[121,10,17,18,40,492,-67,0,272,406,76,17],[126,3,25,23,40,630,-118,0,775,397,23,9],[147,3,25,23,40,658,-61,0,775,397,8,1],[189,5,25,18,40,490,-78,0,2723,385,90,22],[196,4,25,4,40,491,-69,0,746,477,82,19],[217,4,25,1,64,633,-66,0,94,647,19,104],[226,12,25,5,40,639,-41,0,349,457,14,4],[268,5,12,5,40,491,-7,1,441,457,83,20],[285,2,25,18,40,558,-156,0,2723,385,65,16],[307,0,10,25,40,559,-228,0,833,245,62,15],[310,3,17,18,64,660,-69,0,272,406,6,103],[330,3,25,13,64,900,-120,0,228,552,1,100],[348,5,25,9,88,644,-157,0,186,507,11,274],[382,0,25,23,40,562,-121,0,775,397,52,13],[387,1,25,15,40,643,-48,0,394,435,12,3],[395,0,25,22,40,625,-25,0,1150,411,24,10],[432,0,25,26,40,632,-41,0,60,383,20,7],[456,5,25,13,88,634,-130,0,228,552,17,275],[470,0,25,4,112,641,1,0,746,477,13,449],[512,1,25,5,40,631,-41,0,349,457,22,8],[516,2,15,5,40,560,-77,1,441,457,58,14],[517,0,25,14,40,492,22,0,102,522,77,18],[519,2,17,18,40,605,-163,0,272,406,36,12],[584,2,25,18,40,485,-43,0,2723,385,108,24],[585,4,25,9,184,656,-66,0,186,507,10,632],[586,8,16,18,40,633,-163,1,4032,362,18,6],[639,1,18,22,112,635,-160,0,71,384,16,450],[640,0,25,18,40,657,-7,0,2723,385,9,2],[663,2,17,18,112,660,-189,0,272,406,7,448],[668,0,10,13,64,753,-73,1,315,579,2,101],[690,5,25,13,88,669,-73,0,228,552,4,273],[698,0,25,22,40,636,-133,0,1150,411,15,5],[709,0,25,22,88,734,26,0,1150,411,3,272],[752,3,25,23,40,490,-40,0,775,397,91,23]],"results":[[-1,33,1,0],[104,-1,1,1],[-1,12,1,0],[155,398,1,0],[134,-1,1,1],[76,247,1,0],[-1,63,1,0],[-1,-1,1,1],[154,-1,1,1],[99,184,1,0],[73,255,1,0],[-1,35,1,0],[99,104,1,0],[-1,256,1,0],[99,-1,1,1],[140,205,1,0],[183,250,1,0],[88,110,1,0],[-1,126,1,0],[-1,56,1,0],[-1,16,1,0],[-1,13,1,0],[-1,64,1,0],[74,375,1,0],[179,-1,1,1],[-1,2,1,0],[80,174,1,0],[181,-1,1,1],[-1,33,1,0],[77,-1,1,0],[159,446,1,0],[-1,7,1,0],[171,-1,1,1],[-1,228,0,0],[-1,40,1,0],[-1,182,1,0],[-1,29,1,0],[79,351,1,0]]},{"date":"2018-03-26","n":525,"cases":[[8,1,25,22,40,612,-116,0,1162,433,28,12],[11,0,10,1,64,661,-68,1,132,639,7,111],[54,0,10,18,88,653,-62,0,370,335,14,235],[72,2,25,4,40,560,-134,0,768,478,62,24],[77,4,25,5,40,658,-71,0,352,457,11,4],[93,4,25,4,40,612,-125,0,768,478,29,13],[119,1,25,4,40,565,-119,0,768,478,53,20],[143,3,25,11,40,568,-97,0,158,363,48,19],[151,1,25,5,88,637,-170,0,352,457,19,236],[165,0,25,13,64,900,-104,0,232,574,3,109],[173,0,25,15,88,727,-160,0,404,434,6,233],[196,9,25,18,40,565,-160,0,2815,389,54,21],[208,0,25,13,184,903,-3,0,232,574,2,383],[221,2,17,10,40,589,21,0,252,305,35,15],[226,0,25,5,64,825,-5,0,352,457,5,110],[232,3,25,22,64,632,-66,0,1162,433,24,114],[297,8,25,22,88,660,-185,0,1162,433,9,234],[309,1,23,10,40,586,-114,0,140,354,41,18],[318,4,25,22,64,656,-57,0,1162,433,12,112],[322,3,25,23,40,564,-137,0,814,408,56,22],[329,5,25,15,88,922,13,0,404,434,1,232],[340,4,25,15,184,641,-48,0,404,434,16,384],[350,5,17,4,40,653,-45,0,54,485,13,5],[378,2,25,12,40,635,-64,0,228,407,21,9],[401,8,25,9,40,636,-135,0,190,507,20,8],[412,0,25,22,40,659,-66,0,1162,433,10,3],[417,4,25,5,88,634,-134,0,352,457,22,237],[424,4,25,5,40,631,-119,0,352,457,26,11],[426,1,18,4,40,563,-169,1,1093,456,60,23],[429,9,25,22,40,588,-124,0,1162,433,38,16],[444,2,25,4,40,660,-80,0,768,478,8,2],[454,4,25,19,40,610,-26,0,113,477,30,14],[487,4,25,5,40,827,-158,0,352,457,4,1],[505,1,25,15,40,587,-121,0,404,434,40,17],[507,5,25,22,40,633,-45,0,1162,433,23,10],[514,1,25,11,40,651,-184,0,158,363,15,6],[517,2,25,5,64,639,-49,0,352,457,17,113],[520,0,25,4,40,638,-30,0,768,478,18,7]],"results":[[-1,60,1,0],[-1,86,1,0],[-1,10,1,0],[-1,-1,1,1],[-1,13,1,0],[-1,15,1,0],[-1,30,1,0],[122,201,1,0],[-1,172,1,0],[-1,58,1,0],[-1,422,1,0],[-1,6,1,0],[-1,-1,1,1],[-1,32,1,0],[-1,179,0,0],[98,-1,1,1],[125,-1,1,1],[-1,16,1,0],[111,253,1,0],[116,204,1,0],[346,-1,1,1],[-1,29,1,0],[-1,-1,1,1],[87,226,1,0],[224,-1,1,1],[74,201,1,0],[-1,9,1,0],[-1,57,1,0],[78,-1,1,1],[78,225,1,0],[-1,52,1,0],[105,274,1,0],[-1,62,1,0],[-1,-1,0,1],[-1,38,1,0],[199,-1,1,1],[151,206,1,0],[-1,-1,1,1]]},{"date":"2018-04-02","n":600,"cases":[[3,2,25,18,64,658,-71,0,2880,408,17,103],[15,4,25,15,40,566,-76,0,426,434,74,22],[36,0,25,13,88,751,12,0,241,596,4,183],[42,0,25,12,40,612,-129,0,245,429,39,13],[88,3,25,13,112,656,-70,0,241,596,20,325],[104,3,25,4,40,629,-60,0,811,481,36,11],[115,3,25,18,184,657,-52,0,2880,408,18,455],[126,0,17,13,64,753,-108,1,332,602,3,100],[130,3,25,13,40,777,-16,0,241,596,2,2],[144,5,25,22,40,656,-77,0,1210,454,19,8],[145,3,25,22,40,736,-131,0,1210,454,5,3],[151,0,25,18,88,659,-74,0,2880,408,13,185],[158,1,15,22,88,660,-88,1,1804,415,11,184],[168,8,25,13,64,638,-10,0,241,596,23,104],[200,2,25,5,40,580,-7,0,355,482,71,21],[219,2,25,13,64,659,-63,0,241,596,12,102],[230,0,25,18,40,658,-95,0,2880,408,15,6],[257,3,25,4,40,584,-121,0,811,481,66,19],[258,0,17,18,40,610,-114,0,313,429,46,15],[267,5,22,13,112,654,-67,1,332,602,22,327],[290,4,25,13,112,656,-65,0,241,596,21,326],[299,0,25,8,40,614,-143,0,544,401,38,12],[325,0,10,18,64,661,-54,0,385,335,10,101],[328,2,10,18,184,730,-134,0,385,335,8,454],[333,1,25,5,40,589,-94,0,355,482,57,16],[338,0,23,10,40,732,-122,0,141,354,6,4],[345,1,25,22,40,582,-10,0,1210,454,69,20],[348,0,25,13,112,730,-132,0,241,596,7,324],[371,0,25,19,40,611,-116,0,115,477,41,14],[376,0,25,18,88,637,-124,0,2880,408,24,187],[385,4,25,18,40,658,-69,0,2880,408,16,7],[398,0,17,18,40,589,-105,0,313,429,58,17],[428,2,6,18,40,587,-122,1,4292,382,61,18],[451,4,25,18,40,727,-122,0,2880,408,9,5],[479,0,25,18,88,659,-151,0,2880,408,14,186],[516,1,18,20,40,828,-68,1,86,483,1,1],[523,4,25,18,40,563,-222,0,2880,408,80,23],[542,4,25,4,40,633,-41,0,811,481,29,9],[553,8,25,22,40,632,-196,0,1210,454,32,10],[572,2,25,22,40,557,-97,0,1210,454,87,24]],"results":[[109,252,1,0],[-1,-1,1,1],[269,-1,1,1],[-1,278,1,0],[-1,35,1,0],[67,-1,1,1],[269,348,1,0],[101,112,1,0],[76,-1,1,0],[-1,-1,1,0],[-1,86,1,0],[163,-1,1,1],[-1,36,1,0],[-1,299,1,0],[-1,12,1,0],[149,-1,1,1],[75,-1,1,1],[-1,63,1,0],[-1,34,1,0],[182,227,1,0],[187,372,1,0],[105,276,1,0],[-1,39,1,0],[268,-1,1,0],[75,176,1,0],[-1,37,1,0],[-1,280,1,0],[-1,29,1,0],[-1,33,1,0],[249,388,1,0],[-1,54,1,0],[98,229,1,0],[-1,-1,0,1],[98,203,1,0],[266,-1,1,1],[-1,11,1,0],[128,252,1,0],[72,112,1,0],[-1,179,1,0],[99,184,1,0]]},{"date":"2018-04-09","n":502,"cases":[[2,2,6,22,40,588,-125,1,1842,428,66,20],[24,5,25,11,40,587,-111,0,175,382,67,21],[26,0,25,18,112,661,-64,0,2904,429,24,262],[28,4,25,18,40,825,-66,0,2904,429,5,1],[46,2,25,22,40,609,-159,0,1230,458,58,18],[47,0,17,18,40,804,-133,0,333,456,6,2],[49,12,25,13,40,775,-111,0,246,602,13,5],[97,4,25,18,40,729,-125,0,2904,429,20,7],[107,2,25,22,40,655,-152,0,1230,458,36,15],[117,2,17,18,40,803,-164,0,333,456,8,3],[126,3,17,4,40,655,-59,0,55,472,37,16],[131,4,25,18,88,730,-130,0,2904,429,19,152],[145,0,25,16,64,973,-33,0,127,510,1,74],[154,0,25,18,64,736,-124,0,2904,429,16,77],[204,0,25,4,88,804,-163,0,817,502,7,148],[210,5,25,5,40,659,-93,0,355,503,26,9],[237,0,25,2,184,731,46,2,34198,328,17,393],[238,0,25,18,40,656,-25,0,2904,429,32,13],[260,0,25,4,40,589,-130,0,817,502,63,19],[266,0,25,22,40,776,-300,0,1230,458,12,4],[275,0,25,21,112,920,-134,2,34198,328,2,260],[282,5,25,10,40,565,-160,0,2786,294,81,24],[293,4,25,18,88,662,-74,0,2904,429,23,153],[313,4,25,1,40,656,-60,0,98,694,33,14],[320,2,25,2,88,917,-92,2,34198,328,3,147],[323,9,25,13,88,754,-119,0,246,602,15,151],[326,5,25,4,40,570,-118,0,817,502,79,23],[329,0,25,21,112,902,-92,2,34198,328,4,261],[362,1,23,16,40,658,-63,1,176,504,28,11],[377,3,25,18,184,710,-442,0,2904,429,22,394],[391,2,25,18,40,725,-120,0,2904,429,21,8],[419,5,25,22,40,632,-125,0,1230,458,49,17],[434,2,25,18,40,730,-116,0,2904,429,18,6],[454,4,25,13,40,657,-70,0,246,602,29,12],[462,6,25,13,40,659,-73,0,246,602,27,10],[463,4,25,18,64,798,-23,0,2904,429,10,75],[464,0,25,14,88,801,-63,0,115,523,9,149],[469,5,25,13,88,777,-133,0,246,602,11,150],[474,1,23,10,64,759,-102,0,140,359,14,76],[479,1,25,5,40,587,-98,0,355,503,68,22]],"results":[[151,-1,1,1],[-1,11,1,0],[-1,61,1,0],[-1,178,1,0],[74,-1,1,1],[77,86,1,0],[75,177,1,0],[109,276,1,0],[185,256,1,0],[116,183,1,0],[-1,175,1,0],[-1,209,1,0],[-1,16,1,0],[128,-1,1,1],[-1,56,1,0],[-1,229,1,0],[219,493,1,0],[74,198,1,0],[-1,112,1,0],[76,220,1,0],[-1,10,1,0],[74,105,1,0],[117,276,1,0],[75,220,1,0],[-1,110,1,0],[137,202,1,0],[97,-1,1,1],[182,-1,1,1],[-1,30,1,0],[-1,56,1,0],[123,200,1,0],[220,230,1,0],[76,251,1,0],[77,374,1,0],[-1,-1,1,1],[103,275,1,0],[-1,36,1,0],[-1,-1,1,1],[-1,13,1,0],[-1,-1,1,1]]},{"date":"2018-04-16","n":381,"cases":[[2,0,25,18,40,806,-51,0,2844,437,7,5],[15,1,25,9,40,612,-177,0,185,549,41,19],[34,3,25,17,88,802,-52,0,1116,335,9,133],[46,5,25,18,40,659,-56,0,2844,437,24,13],[93,0,25,2,184,733,-58,2,34428,333,15,291],[100,4,25,18,40,826,-76,0,2844,437,6,4],[112,1,17,18,88,775,-131,0,346,481,11,134],[130,2,10,13,40,637,15,1,333,624,33,15],[138,2,25,14,40,633,-126,0,119,524,37,16],[148,2,25,18,40,731,-121,0,2844,437,19,10],[156,2,25,15,40,657,-146,0,434,458,27,14],[162,5,25,18,40,660,-214,0,2844,437,22,11],[168,0,25,18,64,787,-143,0,2844,437,10,57],[169,2,25,21,40,1141,-178,2,34428,333,2,1],[188,0,25,18,88,803,-237,0,2844,437,8,132],[196,0,25,18,40,758,-125,0,2844,437,12,6],[200,0,17,18,88,732,-129,0,346,481,18,136],[203,2,25,18,40,616,5,0,2844,437,39,17],[245,0,25,18,40,757,-120,0,2844,437,13,7],[249,0,25,18,40,827,-193,0,2844,437,5,3],[271,0,25,13,40,904,-156,0,241,622,3,2],[274,3,23,18,40,613,-111,0,148,432,40,18],[290,8,25,19,40,585,-181,0,117,480,58,21],[298,2,25,12,40,560,-64,0,247,437,69,24],[305,5,25,21,184,1163,-256,2,34428,333,1,290],[312,0,25,18,88,731,-134,0,2844,437,20,137],[318,1,23,12,40,732,-118,1,345,457,16,8],[323,2,25,18,88,755,-123,0,2844,437,14,135],[325,1,25,13,40,660,-55,0,241,622,23,12],[330,1,25,18,40,732,-122,0,2844,437,17,9],[331,1,25,12,40,562,-149,0,247,437,68,23],[349,1,23,18,40,589,-121,0,148,432,49,20],[351,0,18,10,88,902,-274,0,221,327,4,131],[363,1,25,13,64,726,-131,0,241,622,21,58],[365,4,25,4,40,581,12,0,830,505,61,22]],"results":[[74,325,1,0],[-1,-1,1,0],[212,-1,1,0],[100,-1,1,0],[-1,7,1,0],[250,-1,1,1],[-1,100,1,0],[100,348,1,0],[-1,106,1,0],[76,-1,1,0],[123,243,1,0],[83,153,1,0],[-1,108,1,0],[116,-1,1,0],[199,-1,1,0],[-1,56,1,0],[195,347,1,0],[77,109,1,0],[-1,13,1,0],[127,-1,1,0],[120,-1,1,0],[-1,348,1,0],[-1,223,1,0],[-1,16,1,0],[375,-1,1,0],[-1,112,1,0],[-1,-1,1,1],[132,208,1,0],[229,294,1,0],[-1,87,1,0],[124,-1,1,0],[-1,28,1,0],[-1,-1,1,0],[100,294,1,0],[73,85,1,0]]},{"date":"2018-04-23","n":225,"cases":[[18,0,17,18,40,755,-110,0,347,493,9,2],[19,1,25,18,40,781,-161,0,2811,459,5,1],[25,4,25,18,64,656,-53,0,2811,459,16,40],[31,0,17,18,184,619,-107,0,347,493,22,177],[32,0,25,13,64,781,-287,0,249,623,6,38],[38,2,25,26,40,443,-7,0,69,538,95,23],[42,3,25,15,40,588,-113,0,433,462,29,8],[51,4,25,5,40,491,-62,0,346,534,45,13],[53,2,25,18,88,756,-94,0,2811,459,7,70],[66,2,25,13,112,660,-68,0,249,623,11,124],[67,2,17,13,64,827,-87,1,343,638,3,37],[68,0,7,4,40,446,-17,1,1149,482,80,20],[73,6,25,18,40,632,-16,0,2811,459,20,5],[89,2,25,2,184,826,-54,2,34999,335,4,176],[91,0,25,18,112,650,-60,0,2811,459,17,126],[92,2,25,5,40,446,-46,0,346,534,81,21],[94,4,25,13,40,657,-69,0,249,623,14,4],[101,0,25,13,112,612,-118,0,249,623,24,127],[107,3,18,20,88,634,-122,1,93,506,19,72],[110,0,22,18,40,631,-292,0,74,353,21,6],[112,2,25,18,64,657,-65,0,2811,459,15,39],[116,8,25,16,40,486,-163,0,120,553,55,15],[147,4,25,22,40,593,-116,0,1278,482,28,7],[148,3,25,18,112,756,-116,0,2811,459,8,123],[159,0,25,18,88,613,-43,0,2811,459,23,73],[164,2,25,4,40,443,-127,0,831,508,96,24],[167,2,25,12,40,583,-114,0,252,456,38,10],[168,3,8,22,184,970,-135,1,1899,451,2,175],[171,4,25,18,88,732,-87,0,2811,459,10,71],[173,2,25,5,40,464,-16,0,346,534,72,17],[181,5,25,18,112,658,-68,0,2811,459,13,125],[184,3,25,7,40,464,-136,0,544,376,73,18],[186,0,25,4,40,466,-123,0,831,508,70,16],[194,5,25,11,40,461,-42,0,186,413,78,19],[195,2,25,4,40,490,-86,0,831,508,48,14],[200,1,23,21,88,1095,-99,2,34999,335,1,69],[203,0,25,4,40,445,-130,0,831,508,83,22],[206,4,25,19,64,638,-46,0,119,488,18,41],[212,4,25,14,40,658,-69,0,117,524,12,3],[221,4,18,17,40,585,-135,0,73,319,35,9],[222,3,25,5,40,493,-86,0,346,534,43,12],[223,2,25,4,40,499,-29,0,831,508,40,11]],"results":[[-1,-1,1,0],[75,-1,1,0],[118,-1,1,0],[255,-1,1,1],[151,-1,1,0],[-1,36,1,0],[77,273,1,0],[-1,5,1,0],[116,232,1,0],[195,-1,1,1],[92,-1,1,1],[-1,32,1,0],[-1,282,1,0],[-1,243,1,0],[155,247,1,0],[-1,-1,0,1],[-1,36,1,0],[230,-1,1,0],[224,-1,1,1],[100,-1,1,1],[148,372,1,0],[107,-1,1,1],[-1,6,1,0],[-1,62,1,0],[116,126,1,0],[-1,12,1,0],[-1,-1,1,0],[223,-1,1,0],[-1,10,1,0],[-1,57,1,0],[-1,34,1,0],[-1,13,1,0],[-1,130,1,0],[76,-1,1,1],[72,148,1,0],[137,-1,1,0],[-1,106,1,0],[-1,85,1,0],[-1,9,1,0],[-1,56,1,0],[245,-1,1,1],[-1,86,1,0]]},{"date":"2018-04-30","n":131,"cases":[[3,4,25,13,88,825,-64,0,252,627,4,33],[4,0,25,25,64,403,-134,0,11644,169,84,24],[7,1,25,4,64,662,-93,0,853,519,12,5],[10,4,25,20,184,610,-107,0,68,508,23,93],[12,8,15,16,64,418,-23,1,172,520,78,21],[13,0,25,18,64,1283,-132,0,2882,476,1,1],[20,12,25,23,64,631,-135,0,932,473,17,7],[21,0,10,18,112,758,-119,0,386,350,8,53],[25,0,17,22,112,776,-118,0,220,356,7,52],[26,0,25,18,112,660,-52,0,2882,476,15,55],[30,1,25,18,184,614,-145,0,2882,476,19,92],[31,0,25,25,64,445,-132,0,11644,169,66,20],[34,2,25,13,64,607,-109,0,252,627,24,9],[37,1,23,13,112,751,-80,1,343,652,10,54],[38,4,25,5,64,563,-116,0,356,549,36,12],[42,3,25,14,64,493,-64,0,116,524,45,15],[43,2,25,8,64,416,15,0,575,431,80,22],[45,4,25,1,88,662,-172,0,98,694,13,35],[47,0,25,18,112,660,-75,0,2882,476,16,56],[50,2,25,14,64,558,-131,0,116,524,38,13],[52,0,25,18,184,804,-66,0,2882,476,6,90],[57,3,25,18,64,660,-51,0,2882,476,14,6],[73,2,25,15,64,491,-55,0,441,477,46,16],[87,0,25,5,64,607,-132,0,356,549,25,10],[94,4,25,8,64,464,-17,0,575,431,62,19],[97,2,25,18,64,565,-119,0,2882,476,34,11],[101,4,25,19,88,752,-122,0,118,498,9,34],[105,0,25,18,64,899,-90,0,2882,476,2,2],[106,2,25,7,64,809,-58,0,562,388,5,4],[107,0,25,14,112,613,-134,0,116,524,21,58],[108,2,25,18,88,612,-114,0,2882,476,22,36],[109,0,25,10,64,414,-115,0,2931,315,83,23],[112,3,25,13,64,828,5,0,252,627,3,3],[113,0,25,18,64,487,-62,0,2882,476,50,17],[120,2,25,13,64,613,-114,0,252,627,20,8],[123,0,25,18,112,631,-66,0,2882,476,18,57],[128,2,25,5,64,465,-68,0,356,549,59,18],[130,2,10,18,184,664,-46,0,386,350,11,91],[131,1,25,5,64,494,-75,0,356,549,42,14]],"results":[[171,388,1,0],[-1,398,1,0],[-1,10,1,0],[-1,128,1,0],[-1,107,1,0],[-1,-1,1,0],[156,180,1,0],[187,274,1,0],[-1,-1,1,0],[222,295,1,0],[246,-1,1,0],[-1,64,1,0],[219,256,1,0],[245,348,1,0],[-1,207,1,0],[127,-1,1,0],[-1,55,1,0],[-1,179,1,0],[140,193,1,0],[-1,-1,1,0],[-1,77,1,0],[101,279,1,0],[-1,-1,0,0],[97,-1,1,1],[-1,8,1,0],[-1,57,1,0],[-1,59,1,0],[156,-1,1,0],[92,197,1,0],[-1,58,1,0],[-1,84,1,0],[-1,86,1,0],[-1,343,0,0],[-1,57,0,0],[97,-1,1,0],[178,-1,1,1],[105,255,1,0],[267,-1,1,0],[185,227,1,0]]},{"date":"2018-05-07","n":158,"cases":[[3,2,25,18,88,656,-64,0,2960,481,12,44],[9,4,25,18,64,611,-125,0,2960,481,23,28],[15,2,25,18,64,630,-36,0,2960,481,20,26],[17,2,18,18,40,416,-109,0,349,96,85,14],[19,2,25,25,40,300,-71,0,11827,169,95,15],[23,0,25,18,112,639,-53,0,2960,481,16,69],[30,3,25,13,112,657,-66,0,249,638,11,67],[33,1,25,25,40,91,-27,0,11827,169,134,20],[37,8,25,18,40,493,-67,0,2960,481,42,7],[42,2,25,18,40,803,-148,0,2960,481,6,1],[43,2,25,13,64,949,-120,0,249,638,2,22],[47,1,25,13,88,1328,-63,0,249,638,1,41],[51,0,25,5,40,583,-105,0,361,554,32,4],[55,2,25,18,64,823,-47,0,2960,481,5,24],[64,0,25,18,40,564,-110,0,2960,481,36,6],[65,2,25,5,40,568,-79,0,361,554,34,5],[70,0,25,25,40,64,53,0,11827,169,147,21],[71,5,25,13,88,635,-48,0,249,638,19,45],[73,2,25,4,64,612,-131,0,864,512,22,27],[76,3,25,18,112,726,-112,0,2960,481,7,66],[78,0,25,4,40,489,-68,0,864,512,46,10],[80,0,25,9,40,446,-45,0,188,579,62,13],[87,0,25,18,64,926,-111,0,2960,481,3,23],[92,7,25,15,40,660,-68,0,446,474,8,2],[93,2,25,25,40,113,-3,0,11827,169,130,19],[97,0,17,25,40,493,-67,0,1234,278,43,8],[99,2,25,5,184,637,-46,0,361,554,17,113],[106,0,25,25,40,160,-43,0,11827,169,123,18],[110,1,25,13,184,637,-69,0,249,638,18,114],[111,0,25,24,64,655,-55,0,71,522,13,25],[116,1,25,1,88,659,-68,0,97,690,9,42],[117,2,10,12,40,469,-8,1,359,476,54,11],[118,3,23,14,112,655,-39,1,191,529,14,68],[121,2,25,7,40,460,-42,0,583,404,61,12],[127,8,25,25,40,297,-29,0,11827,169,96,16],[128,0,25,10,40,615,-114,0,3003,319,21,3],[133,0,25,2,184,922,-117,1,50,843,4,111],[135,0,25,18,184,643,96,0,2960,481,15,112],[139,0,23,25,40,490,3,0,464,331,45,9],[147,2,25,25,40,297,111,0,11827,169,97,17],[148,7,25,22,88,658,-72,0,1349,502,10,43],[151,12,25,22,112,607,-115,0,1349,502,24,70]],"results":[[169,182,1,0],[-1,-1,0,0],[-1,60,0,0],[-1,-1,1,0],[-1,64,1,0],[-1,10,1,0],[-1,79,1,0],[-1,83,1,0],[-1,12,1,0],[-1,346,1,0],[98,196,1,0],[-1,101,1,0],[-1,10,1,0],[134,225,1,0],[-1,348,0,0],[-1,62,1,0],[-1,33,1,0],[-1,-1,1,0],[-1,12,1,0],[-1,175,1,0],[-1,32,0,0],[-1,109,1,0],[115,-1,1,0],[69,78,1,0],[-1,5,1,0],[-1,105,1,0],[-1,66,1,0],[-1,2,1,0],[-1,13,1,0],[-1,12,1,0],[-1,31,1,0],[-1,84,1,0],[202,-1,1,1],[-1,14,1,0],[171,-1,1,0],[-1,58,1,0],[-1,61,1,0],[314,376,1,0],[-1,-1,0,0],[-1,11,1,0],[181,-1,1,0],[-1,11,1,0]]},{"date":"2018-05-14","n":210,"cases":[[2,1,25,14,112,655,-69,0,125,527,15,98],[3,5,25,14,40,638,-52,0,125,527,16,7],[6,5,25,13,40,803,-128,0,252,643,5,2],[9,5,25,0,184,754,-94,2,37045,339,11,146],[11,0,25,18,112,609,19,0,2930,487,24,99],[16,2,18,2,64,943,-18,1,50,845,2,27],[26,0,25,22,184,630,-123,0,1382,502,19,148],[43,2,25,8,40,137,318,0,603,432,129,23],[55,4,25,10,64,638,-148,0,3005,326,17,29],[56,0,17,18,88,804,-24,0,374,507,4,53],[58,7,10,18,40,405,-137,0,393,360,82,20],[68,8,25,23,40,587,-119,0,966,473,29,10],[73,2,10,15,40,586,-96,1,627,458,30,11],[74,0,25,7,40,467,-136,0,578,409,46,15],[80,9,25,4,40,409,9,0,896,522,80,19],[89,0,7,13,112,756,-112,1,347,662,10,97],[90,7,25,18,40,559,-110,0,2930,487,41,13],[92,2,25,18,40,404,-107,0,2930,487,83,21],[99,2,10,4,40,585,-133,0,117,457,31,12],[102,2,6,19,40,613,-133,1,190,456,21,9],[105,4,25,19,40,729,-86,0,122,503,12,5],[107,1,9,25,40,454,-22,1,15557,196,59,17],[110,0,25,4,184,612,-107,0,896,522,22,149],[117,1,25,9,40,655,-46,0,186,579,14,6],[132,0,25,22,40,455,-164,0,1382,502,58,16],[135,2,25,18,40,804,-176,0,2930,487,3,1],[140,2,25,21,64,945,-149,2,37045,339,1,26],[145,0,25,4,40,428,-98,0,896,522,70,18],[163,1,25,25,40,257,-24,0,11851,169,106,22],[164,0,25,25,40,69,83,0,11851,169,170,24],[166,5,25,18,40,801,-67,0,2930,487,6,3],[174,0,25,18,88,632,-42,0,2930,487,18,54],[186,5,17,13,64,780,-130,1,347,662,7,28],[189,0,25,4,40,758,-136,0,896,522,9,4],[190,1,18,5,184,610,-132,1,462,570,23,150],[198,5,25,22,40,617,-119,0,1382,502,20,8],[203,8,23,22,40,489,-15,0,102,358,45,14],[204,0,25,18,184,656,-61,0,2930,487,13,147],[206,0,25,18,112,780,-131,0,2930,487,8,96]],"results":[[225,-1,1,1],[171,269,1,0],[184,206,1,0],[268,-1,1,1],[-1,15,1,0],[-1,-1,0,0],[-1,-1,1,0],[76,106,1,0],[153,-1,1,1],[159,-1,1,0],[-1,111,1,0],[146,-1,1,0],[-1,6,1,0],[247,-1,1,1],[73,275,1,0],[181,-1,1,1],[145,-1,1,0],[-1,80,1,0],[78,-1,1,0],[151,-1,1,1],[75,245,1,0],[294,-1,1,0],[-1,56,1,0],[-1,10,1,0],[146,252,1,0],[177,-1,1,0],[176,281,1,0],[-1,149,1,0],[-1,-1,1,0],[-1,14,1,0],[103,-1,1,0],[151,-1,1,1],[195,276,1,0],[171,-1,1,0],[297,-1,1,0],[199,-1,1,0],[-1,62,1,0],[-1,-1,1,0],[212,-1,1,0]]},{"date":"2018-05-21","n":243,"cases":[[13,4,25,18,112,776,-121,0,2888,499,6,98],[15,3,22,7,40,450,-51,1,778,406,48,15],[17,2,25,25,40,310,-50,0,11919,168,96,20],[22,2,25,5,40,570,-146,0,371,575,29,10],[24,4,17,14,40,617,-116,1,194,533,22,7],[45,10,17,1,40,736,-98,1,156,599,10,6],[47,0,25,25,40,141,-25,0,11919,168,150,23],[68,1,25,25,40,331,-57,0,11919,168,85,19],[79,0,25,15,88,727,-98,0,452,477,12,63],[84,0,25,18,184,633,-63,0,2888,499,17,158],[92,4,25,15,88,663,-17,0,452,477,14,64],[95,1,25,13,40,922,-128,0,250,662,1,1],[108,5,25,5,40,756,-114,0,371,575,8,5],[110,2,25,19,40,823,-182,0,126,507,2,2],[121,0,25,5,88,597,-133,0,371,575,24,69],[134,0,25,13,64,736,1,0,250,662,11,32],[140,4,23,7,40,494,-72,1,778,406,44,13],[143,2,15,15,40,169,-36,1,624,459,138,21],[148,4,18,12,184,618,-164,1,355,478,21,159],[155,0,25,23,40,573,-154,0,956,474,27,9],[161,8,25,25,40,157,-7,0,11919,168,149,22],[164,0,25,18,40,500,-105,0,2888,499,34,11],[166,1,23,9,40,495,126,1,262,578,42,12],[168,4,25,4,88,619,-106,0,898,522,20,68],[171,10,25,1,88,632,-57,0,108,639,18,66],[172,0,25,18,40,455,-55,0,2888,499,45,14],[179,4,25,4,64,636,-128,0,898,522,15,33],[183,1,25,13,40,799,-67,0,250,662,5,3],[186,3,10,13,88,631,-178,1,345,674,19,67],[190,5,25,25,40,426,-135,0,11919,168,69,16],[193,0,17,15,112,617,-163,1,624,459,23,99],[195,1,9,4,40,594,-149,1,1228,502,25,8],[199,5,25,4,88,635,-123,0,898,522,16,65],[212,0,25,25,40,136,-23,0,11919,168,162,24],[215,8,25,18,40,758,-125,0,2888,499,7,4],[217,0,25,5,64,752,-124,0,371,575,9,31],[228,2,25,25,40,426,-124,0,11919,168,70,17],[231,4,25,1,184,669,-69,0,108,639,13,157],[234,0,25,18,64,802,-129,0,2888,499,4,30],[241,0,18,18,40,425,-162,0,344,96,73,18],[243,0,25,13,88,809,-36,0,250,662,3,62]],"results":[[-1,-1,1,0],[115,130,1,0],[-1,369,1,0],[-1,60,1,0],[76,293,1,0],[75,274,1,0],[76,170,1,0],[-1,57,1,0],[-1,-1,1,1],[268,-1,1,1],[144,421,1,0],[99,-1,1,0],[-1,345,0,0],[117,360,1,0],[257,-1,1,0],[94,274,1,0],[-1,179,0,0],[-1,61,0,0],[247,-1,1,0],[76,369,1,0],[-1,54,0,0],[-1,56,1,0],[-1,182,1,0],[-1,8,1,0],[-1,177,1,0],[-1,365,1,0],[-1,11,1,0],[80,-1,1,1],[194,-1,1,0],[95,-1,1,0],[220,-1,1,1],[-1,16,1,0],[137,409,1,0],[-1,-1,1,0],[88,-1,1,0],[173,-1,1,1],[-1,-1,1,0],[251,395,1,0],[128,-1,1,1],[-1,55,1,0],[315,-1,1,1]]},{"date":"2018-05-28","n":297,"cases":[[2,0,25,7,40,663,-219,0,561,431,14,5],[3,4,25,24,112,673,-85,0,71,543,10,113],[6,0,17,18,112,784,-28,0,381,509,7,112],[7,0,25,13,184,617,-112,0,256,671,19,205],[14,1,18,18,40,473,-134,0,353,97,45,16],[17,2,25,17,40,334,-37,0,1230,342,81,23],[18,4,25,13,112,787,-51,0,256,671,6,111],[19,2,25,4,40,663,-93,0,889,522,15,6],[27,4,25,15,112,673,-65,0,450,478,11,114],[32,2,25,13,40,762,-6,0,256,671,9,4],[50,0,25,4,40,497,-73,0,889,522,32,11],[56,7,25,4,64,570,-139,0,889,522,24,55],[69,1,25,4,40,601,-112,0,889,522,21,8],[74,1,9,4,40,332,108,1,1205,503,82,24],[84,0,17,23,40,400,-61,0,184,330,76,20],[95,9,25,13,184,800,-135,0,256,671,5,203],[125,1,9,13,112,838,-53,1,350,676,4,110],[128,0,25,10,40,400,-108,0,2988,330,77,21],[132,3,17,18,112,918,-72,0,381,509,2,109],[137,3,17,13,40,949,-121,1,350,676,1,1],[146,2,17,4,40,569,-60,0,58,527,26,9],[169,0,25,24,112,663,-238,0,71,543,16,116],[170,1,9,8,40,449,2,1,784,413,55,17],[202,1,18,13,40,764,-142,1,350,676,8,3],[208,8,25,4,40,551,-111,0,889,522,28,10],[213,0,22,4,40,475,-54,1,1205,503,40,14],[217,1,25,13,40,901,-233,0,256,671,3,2],[230,1,25,18,64,595,-125,0,2879,501,22,54],[242,2,25,4,40,497,-61,0,889,522,33,12],[247,0,25,15,112,671,-226,0,450,478,12,115],[251,0,25,13,112,620,-115,0,256,671,17,117],[255,0,25,12,40,617,-109,0,253,476,18,7],[259,0,25,4,40,475,-78,0,889,522,41,15],[268,1,25,14,184,667,-87,0,127,527,13,204],[271,4,18,13,184,571,-131,1,350,676,23,206],[273,0,25,6,40,496,-61,0,581,380,35,13],[279,0,25,4,40,431,-105,0,889,522,61,18],[280,1,25,9,40,426,7,0,184,587,66,19],[290,2,25,14,64,616,-53,0,127,527,20,53],[291,1,25,9,40,335,-28,0,184,587,80,22]],"results":[[-1,-1,1,1],[189,281,1,0],[-1,16,1,0],[361,388,1,0],[-1,-1,0,0],[67,105,1,0],[-1,200,1,0],[-1,-1,0,0],[163,-1,1,0],[125,272,1,0],[-1,252,0,0],[171,364,1,0],[102,226,1,0],[-1,37,1,0],[101,228,1,0],[-1,105,1,0],[146,228,1,0],[-1,103,1,0],[155,-1,1,0],[-1,-1,1,1],[106,206,1,0],[296,350,1,0],[-1,37,1,0],[103,-1,1,1],[-1,102,1,0],[-1,246,1,0],[-1,33,1,0],[139,-1,1,1],[-1,9,1,0],[-1,107,1,0],[-1,184,1,0],[-1,10,1,0],[171,272,1,0],[245,337,1,0],[-1,107,1,0],[91,-1,1,0],[108,-1,1,0],[-1,11,1,0],[98,184,1,0],[68,107,1,0]]},{"date":"2018-06-04","n":585,"cases":[[15,0,25,19,40,621,-131,0,121,522,17,5],[20,3,17,4,40,595,-129,0,59,527,25,7],[33,0,25,13,184,620,-53,0,257,671,19,483],[45,4,25,18,88,664,-48,0,2912,501,14,217],[56,1,25,4,40,503,-33,0,902,526,40,12],[62,2,15,25,40,450,-38,0,51,331,107,24],[79,4,10,4,64,599,-132,0,114,475,23,103],[96,1,18,4,40,478,-50,1,1220,505,58,14],[99,2,15,13,88,762,-126,1,350,685,4,216],[134,0,17,25,40,569,-77,0,1300,265,33,10],[139,2,18,15,40,569,-81,1,623,474,34,11],[163,2,25,5,40,472,-53,0,370,593,79,20],[171,3,25,13,64,620,-151,0,257,671,18,101],[178,3,25,17,40,473,-38,0,1259,340,70,17],[181,4,25,12,40,594,-32,0,262,475,26,8],[186,0,25,19,64,761,-107,0,121,522,6,98],[187,2,25,15,64,737,-127,0,450,479,9,99],[211,1,25,4,40,761,-134,0,902,526,5,1],[213,4,25,4,64,617,-128,0,902,526,21,102],[219,0,25,4,64,597,-128,0,902,526,24,104],[246,0,25,15,40,476,-31,0,450,479,63,16],[251,0,25,18,112,666,-67,0,2912,501,12,356],[306,4,25,18,40,455,-36,0,2912,501,94,21],[318,8,25,15,40,739,-128,0,450,479,8,3],[341,8,25,4,40,743,-97,0,902,526,7,2],[358,1,17,19,184,640,-171,1,189,478,16,482],[372,4,25,17,40,473,-67,0,1259,340,71,18],[375,4,25,10,40,451,-47,0,3028,330,102,23],[376,4,23,14,112,619,-128,1,194,544,20,358],[379,0,25,4,88,640,-49,0,902,526,15,218],[398,2,17,23,40,473,-38,0,182,330,72,19],[436,3,17,18,88,832,-84,0,383,524,1,214],[456,0,25,4,112,665,-62,0,902,526,13,357],[470,10,25,15,40,498,-22,0,450,479,46,13],[483,9,25,18,88,784,-124,0,2912,501,3,215],[489,1,18,5,64,670,-73,1,465,593,11,100],[498,4,25,15,40,477,-36,0,450,479,59,15],[532,2,25,4,40,593,-95,0,902,526,28,9],[533,1,17,13,64,789,-118,1,350,685,2,97],[569,0,25,23,40,454,-55,0,983,465,96,22],[575,4,25,4,40,616,-28,0,902,526,22,6],[583,1,25,4,40,719,-113,0,902,526,10,4]],"results":[[-1,31,1,0],[-1,177,1,0],[-1,85,1,0],[171,-1,1,0],[-1,107,1,0],[-1,7,1,0],[96,200,1,0],[-1,104,1,0],[-1,33,1,0],[140,-1,1,0],[-1,8,1,0],[-1,79,1,0],[91,207,1,0],[-1,11,1,0],[-1,35,1,0],[-1,36,1,0],[170,-1,1,0],[250,274,1,0],[-1,106,0,0],[-1,28,0,0],[174,-1,1,0],[174,-1,1,0],[84,108,1,0],[-1,-1,1,0],[-1,52,0,0],[-1,83,1,0],[-1,36,1,0],[-1,26,1,0],[-1,15,1,0],[-1,49,0,0],[-1,5,1,0],[330,-1,1,0],[-1,228,0,0],[110,-1,1,0],[-1,106,1,0],[99,-1,1,1],[-1,40,1,0],[-1,78,1,0],[-1,62,1,0],[-1,54,1,0],[-1,108,1,0],[-1,15,1,0]]},{"date":"2018-06-11","n":25,"cases":[[1,0,25,25,64,89,43,0,13111,165,20,14],[2,1,25,7,88,283,-55,0,598,426,15,18],[3,4,25,5,40,666,-25,0,375,593,7,4],[4,9,25,18,64,835,-63,0,2998,500,3,6],[5,4,25,18,40,835,73,0,2998,500,2,2],[6,0,10,18,88,667,-29,0,392,377,6,15],[7,2,17,1,64,617,-31,1,147,691,10,9],[8,0,25,25,184,89,-3,0,13111,165,21,21],[9,0,25,6,64,167,78,0,613,364,17,13],[10,4,17,4,88,473,41,0,59,527,13,17],[11,1,25,25,184,65,-122,0,13111,165,22,22],[12,5,10,5,64,665,-69,1,474,599,8,8],[13,1,25,25,184,65,-130,0,13111,165,23,23],[14,2,10,25,64,426,-182,0,922,273,14,11],[15,9,25,13,64,596,-5,0,256,672,11,10],[16,2,25,19,40,619,-54,0,125,527,9,5],[17,1,25,18,64,719,-129,0,2998,500,5,7],[18,0,25,25,64,233,11,0,13111,165,16,12],[19,2,25,18,88,475,88,0,2998,500,12,16],[20,8,25,13,40,764,-122,0,256,672,4,3],[21,0,25,13,40,886,-127,0,256,672,1,1],[22,0,25,25,184,136,93,0,13111,165,19,20],[24,1,25,25,184,64,-122,0,13111,165,24,24],[25,4,25,7,184,159,88,0,598,426,18,19]],"results":[[-1,7,1,0],[-1,35,1,0],[-1,177,1,0],[117,-1,1,1],[-1,61,1,0],[-1,299,1,0],[-1,62,1,0],[-1,9,1,0],[-1,113,1,0],[-1,179,1,0],[-1,28,1,0],[-1,341,1,0],[-1,40,1,0],[-1,59,1,0],[100,204,1,0],[-1,13,1,0],[-1,-1,0,0],[-1,28,1,0],[124,-1,1,0],[-1,204,0,0],[-1,219,0,0],[-1,-1,1,1],[-1,85,1,0],[-1,247,0,0]]},{"date":"2018-06-18","n":31,"cases":[[1,0,25,16,112,264,54,0,133,556,7,17],[2,0,25,16,184,281,-5,0,133,556,5,22],[3,1,25,25,40,162,-30,0,13211,164,11,2],[4,4,18,18,184,307,-16,0,380,101,4,21],[5,1,25,25,64,139,-71,0,13211,164,13,6],[6,2,4,4,184,235,-173,1,1289,519,10,23],[7,0,25,25,88,64,-60,0,13211,164,28,16],[8,3,25,25,64,113,-111,0,13211,164,19,8],[9,2,25,25,64,69,9,0,13211,164,25,10],[10,1,25,25,184,89,-87,0,13211,164,23,27],[11,0,25,25,88,91,-5,0,13211,164,22,14],[12,0,25,25,184,396,-141,0,13211,164,2,20],[13,6,25,25,40,45,56,0,13211,164,31,3],[14,1,25,25,64,109,8,0,13211,164,21,9],[15,6,25,25,184,113,-52,0,13211,164,20,26],[16,4,25,23,40,327,81,0,1024,455,3,1],[18,2,25,25,88,137,-49,0,13211,164,15,12],[19,5,25,25,184,162,-94,0,13211,164,12,24],[20,1,25,25,184,132,-32,0,13211,164,17,25],[21,0,25,25,64,115,27,0,13211,164,18,7],[22,0,25,12,112,264,78,0,275,475,8,18],[23,0,25,25,64,258,-26,0,13211,164,9,5],[25,1,25,25,88,137,4,0,13211,164,16,13],[27,0,25,25,64,264,39,0,13211,164,6,4],[28,1,25,25,88,139,-26,0,13211,164,14,11],[29,5,25,25,88,87,-4,0,13211,164,24,15],[30,2,15,18,184,741,-3,1,4556,472,1,19]],"results":[[271,421,1,0],[244,-1,1,0],[-1,-1,1,0],[-1,102,1,0],[-1,37,1,0],[-1,86,1,0],[-1,7,1,0],[216,252,1,0],[-1,11,1,0],[-1,58,1,0],[-1,95,1,0],[343,-1,1,0],[198,202,1,0],[-1,87,1,0],[-1,14,1,0],[-1,30,1,0],[-1,14,1,0],[-1,30,1,0],[-1,199,1,0],[-1,-1,1,1],[243,278,1,0],[-1,-1,1,0],[142,202,1,0],[-1,13,1,0],[-1,34,1,0],[-1,85,1,0],[-1,-1,0,0]]},{"date":"2018-06-25","n":29,"cases":[[4,8,25,7,112,285,-2,0,631,432,14,18],[5,5,10,25,112,331,-24,0,944,281,8,16],[6,4,25,25,40,161,-7,0,13112,165,19,5],[7,5,25,18,88,333,-29,0,3059,501,7,9],[8,2,25,25,112,90,-88,0,13112,165,25,24],[9,2,25,15,184,506,67,0,480,491,3,29],[10,5,25,25,112,136,-27,0,13112,165,22,21],[11,4,10,7,64,570,-114,0,57,363,2,6],[12,0,25,7,88,281,-6,0,631,432,17,12],[13,1,25,7,112,329,-30,0,631,432,10,17],[14,3,25,25,88,305,-63,0,13112,165,13,11],[16,1,25,25,88,136,-33,0,13112,165,21,15],[17,0,25,25,40,306,-136,0,13112,165,12,4],[18,7,25,25,88,307,-76,0,13112,165,11,10],[19,2,25,25,88,451,-109,0,13112,165,5,8],[20,3,25,25,88,240,-99,0,13112,165,18,13],[21,1,25,25,112,113,-4,0,13112,165,24,23],[22,0,25,7,112,282,-8,0,631,432,16,20],[23,5,25,18,40,643,-199,0,3059,501,1,1],[24,0,25,25,112,115,-1,0,13112,165,23,22],[25,0,25,16,40,425,30,0,135,529,6,2],[26,1,25,25,88,473,-182,0,13112,165,4,7],[27,1,25,25,40,330,-104,0,13112,165,9,3],[28,8,25,7,112,283,-124,0,631,432,15,19],[29,0,25,25,88,160,-43,0,13112,165,20,14]],"results":[[-1,58,1,0],[-1,13,1,0],[127,269,1,0],[-1,25,1,0],[-1,7,1,0],[-1,391,0,0],[172,-1,1,0],[-1,-1,1,1],[-1,12,1,0],[-1,10,1,0],[243,-1,1,0],[-1,54,1,0],[173,356,1,0],[-1,11,1,0],[-1,37,1,0],[241,-1,1,0],[-1,10,1,0],[-1,247,1,0],[125,-1,1,0],[-1,100,1,0],[-1,205,1,0],[396,-1,1,0],[-1,-1,0,0],[-1,204,1,0],[-1,4,1,0]]},{"date":"2018-07-02","n":40,"cases":[[1,3,10,10,40,737,-150,0,563,190,3,1],[2,2,25,25,40,425,-81,0,12603,164,23,8],[3,1,25,6,40,497,-45,0,635,363,12,4],[4,0,25,9,40,498,-24,0,188,548,8,3],[5,0,25,4,88,814,-154,0,977,540,1,25],[6,0,25,25,40,259,-1,0,12603,164,30,11],[8,5,18,25,40,164,-174,0,567,335,34,12],[9,9,25,18,40,400,21,0,3032,498,27,10],[11,0,10,25,64,493,-75,0,918,283,15,17],[13,2,25,25,40,449,-47,0,12603,164,20,7],[15,8,25,4,88,503,-41,0,977,540,7,27],[16,2,25,18,64,498,-31,0,3032,498,9,15],[17,4,25,25,64,234,-82,0,12603,164,31,23],[19,2,10,4,64,470,-39,0,122,479,19,20],[20,1,18,4,64,498,-21,1,1310,526,10,16],[23,3,25,11,88,737,-147,0,214,429,4,26],[25,1,25,4,64,479,-45,0,977,540,16,18],[26,0,25,16,64,425,-14,0,132,510,24,22],[27,2,10,18,40,403,-111,0,376,385,26,9],[28,1,25,25,64,229,-69,0,12603,164,32,24],[29,8,25,9,88,498,-66,0,188,548,11,28],[30,0,25,18,40,497,-31,0,3032,498,13,5],[31,2,25,4,64,474,-35,0,977,540,18,19],[32,8,17,9,88,496,-90,1,269,548,14,29],[33,1,25,9,40,474,-44,0,188,548,17,6],[34,1,25,16,40,568,-139,0,132,510,6,2],[36,0,17,18,64,784,-11,0,412,501,2,13],[37,1,18,25,88,427,-9,0,567,335,22,30],[39,8,18,25,64,427,-123,0,567,335,21,21],[40,6,25,7,64,619,-140,0,611,433,5,14]],"results":[[-1,-1,1,0],[172,-1,1,0],[75,344,1,0],[72,221,1,0],[124,207,1,0],[122,-1,1,0],[98,182,1,0],[-1,129,1,0],[124,177,1,0],[72,-1,1,0],[232,-1,1,1],[99,-1,1,0],[-1,33,1,0],[-1,35,1,0],[-1,32,1,0],[-1,33,1,0],[-1,231,0,0],[-1,103,1,0],[-1,32,1,0],[-1,36,1,0],[-1,128,1,0],[-1,8,1,0],[-1,60,1,0],[-1,6,1,0],[101,296,1,0],[73,-1,1,1],[-1,58,1,0],[131,-1,1,0],[122,-1,1,0],[-1,103,1,0]]},{"date":"2018-07-09","n":41,"cases":[[1,0,25,18,112,497,-43,0,2947,484,19,22],[3,2,25,4,88,643,-57,0,937,542,9,10],[5,3,18,4,112,473,-43,1,1256,526,23,25],[7,2,25,25,64,71,367,0,12452,163,40,8],[8,0,25,18,112,787,-175,0,2947,484,5,17],[9,1,18,15,64,503,-15,1,630,486,17,4],[10,2,25,7,64,500,-22,0,569,423,18,5],[12,0,25,18,64,904,-225,0,2947,484,1,1],[13,2,25,16,88,138,324,0,126,506,37,14],[15,7,25,12,112,641,-72,0,278,473,11,19],[16,0,25,4,112,618,-15,0,937,542,12,20],[17,2,10,4,64,642,-46,0,115,485,10,2],[18,0,25,7,112,834,-174,0,569,423,2,15],[19,0,25,18,64,449,-29,0,2947,484,28,7],[20,2,18,25,112,742,-122,0,530,334,6,18],[21,1,25,25,88,400,-126,0,12452,163,31,12],[22,4,18,18,88,596,23,0,355,105,13,11],[23,3,10,11,64,568,-74,1,294,402,16,3],[25,3,17,25,184,664,-55,0,1325,264,8,31],[26,1,18,12,184,665,-78,1,376,479,7,30],[28,1,25,5,184,569,-67,0,371,593,15,32],[29,2,10,25,112,495,-73,0,874,280,22,24],[30,4,18,5,184,496,-7,1,463,599,21,33],[33,0,25,7,88,809,-183,0,569,423,4,9],[34,8,25,16,112,472,-46,0,126,506,24,26],[36,3,18,25,112,593,-164,0,530,334,14,21],[37,2,25,25,88,140,15,0,12452,163,36,13],[38,8,25,4,112,833,-174,0,937,542,3,16],[40,0,25,4,112,496,-8,0,937,542,20,23],[41,2,25,4,64,451,147,0,937,542,26,6]],"results":[[-1,-1,0,0],[134,-1,1,0],[-1,11,1,0],[-1,55,1,0],[157,-1,1,1],[110,-1,1,1],[-1,58,1,0],[98,111,1,0],[140,-1,1,1],[-1,-1,1,1],[-1,103,1,0],[106,345,1,0],[-1,-1,1,1],[-1,34,1,0],[-1,30,1,0],[122,-1,1,0],[148,274,1,0],[-1,84,1,0],[293,369,1,0],[-1,63,1,0],[-1,37,1,0],[158,-1,1,0],[367,-1,1,0],[194,-1,1,0],[-1,49,1,0],[174,-1,1,0],[-1,33,1,0],[-1,183,1,0],[-1,35,1,0],[170,206,1,0]]},{"date":"2018-07-16","n":41,"cases":[[1,8,25,25,88,93,-28,0,12716,159,35,18],[2,12,25,25,88,64,-121,0,12716,159,40,19],[3,0,25,25,88,238,1,0,12716,159,30,16],[5,1,17,15,88,952,-166,1,610,483,4,10],[6,4,23,4,88,930,-103,1,1216,527,6,11],[8,2,25,4,40,1001,-172,0,906,545,2,1],[9,0,25,18,40,615,-27,0,2883,480,12,5],[10,2,25,16,112,425,-83,0,125,504,23,24],[11,5,25,4,112,473,116,0,906,545,20,23],[12,0,25,15,112,1002,-180,0,428,487,1,20],[13,8,25,24,88,617,-127,0,57,648,11,14],[14,0,25,22,184,478,-44,0,1351,485,18,33],[18,0,25,25,64,137,-77,0,12716,159,33,9],[19,1,10,25,64,402,-86,0,848,268,24,7],[20,3,10,18,40,640,-45,0,354,377,9,4],[21,1,25,16,88,929,-177,0,125,504,7,12],[22,9,25,25,64,398,-151,0,12716,159,25,8],[24,4,25,9,184,473,19,0,172,528,21,35],[26,0,25,18,40,570,-84,0,2883,480,16,6],[27,2,25,18,184,1001,-165,0,2883,480,3,30],[29,1,17,24,112,615,-28,1,87,644,13,21],[30,0,25,4,184,593,-140,0,906,545,15,31],[31,3,25,25,88,115,-37,0,12716,159,34,17],[32,2,10,9,184,498,-97,1,250,532,17,32],[33,4,25,15,40,645,-42,0,428,487,8,3],[34,4,25,14,184,477,-35,0,123,574,19,34],[35,2,23,16,112,596,-16,1,185,498,14,22],[37,4,25,4,40,934,-181,0,906,545,5,2],[40,0,25,9,88,433,-6,0,172,528,22,15],[41,2,25,4,88,623,-35,0,906,545,10,13]],"results":[[-1,-1,1,1],[-1,7,1,0],[-1,-1,1,0],[204,-1,1,0],[229,-1,1,0],[276,-1,1,1],[-1,369,1,0],[197,226,1,0],[-1,-1,1,0],[-1,-1,0,0],[340,-1,1,0],[-1,-1,1,1],[-1,6,1,0],[219,-1,1,0],[-1,231,1,0],[272,296,1,0],[-1,6,1,0],[-1,198,1,0],[196,-1,1,0],[366,-1,1,0],[196,-1,1,0],[-1,175,1,0],[-1,-1,0,0],[-1,180,1,0],[302,-1,1,1],[317,323,1,0],[-1,179,1,0],[249,-1,1,1],[221,391,1,0],[-1,372,1,0]]},{"date":"2018-07-23","n":148,"cases":[[2,0,25,4,88,624,-58,0,895,535,8,35],[7,0,25,18,184,568,3,0,2819,475,15,87],[11,2,10,4,40,761,-141,0,111,491,5,4],[15,1,25,22,40,641,-55,0,1328,482,7,6],[17,2,25,15,40,928,-28,0,412,489,1,1],[18,2,25,24,40,450,145,0,55,648,20,11],[20,0,25,18,40,814,-32,0,2819,475,4,3],[25,8,25,22,40,664,-44,0,1328,482,6,5],[27,0,25,18,112,594,11,0,2819,475,10,49],[29,0,25,25,40,161,-50,0,12908,153,62,15],[31,2,25,18,64,449,20,0,2819,475,21,23],[37,0,25,4,40,496,93,0,895,535,17,10],[38,0,10,18,184,568,-132,0,343,368,16,88],[48,1,17,17,40,64,43,0,298,164,136,20],[57,5,4,9,184,474,-7,1,252,528,19,89],[58,1,25,6,88,424,22,0,584,358,22,37],[59,0,25,25,40,139,-36,0,12908,153,79,17],[73,5,25,18,112,408,-116,0,2819,475,23,50],[84,0,25,25,64,305,-5,0,12908,153,33,24],[88,8,25,5,40,620,-29,0,346,577,9,7],[89,0,25,25,40,138,-40,0,12908,153,82,18],[90,0,18,18,40,239,-65,0,336,112,44,12],[95,3,25,18,40,835,-25,0,2819,475,2,2],[96,10,5,14,88,474,-57,1,182,574,18,36],[100,2,25,6,40,569,-128,0,584,358,13,9],[106,0,25,18,112,833,-78,0,2819,475,3,48],[107,4,25,25,40,162,-28,0,12908,153,59,14],[110,2,25,25,40,111,-34,0,12908,153,104,19],[111,0,25,22,64,593,-84,0,1328,482,12,21],[115,0,6,16,64,569,-117,1,184,482,14,22],[124,5,18,4,184,406,-129,1,1197,525,24,90],[127,4,23,23,40,160,-80,0,89,169,65,16],[138,7,25,25,40,234,5,0,12908,153,48,13],[143,2,15,16,40,593,-94,1,184,482,11,8]],"results":[[-1,10,1,0],[-1,8,1,0],[-1,180,1,0],[-1,277,1,0],[-1,-1,1,0],[73,-1,1,0],[73,-1,1,0],[86,-1,1,1],[-1,131,1,0],[-1,36,1,0],[106,-1,1,0],[153,-1,1,1],[249,-1,1,1],[-1,10,1,0],[-1,34,1,0],[127,-1,1,0],[-1,39,1,0],[158,279,1,0],[-1,-1,1,0],[370,-1,1,0],[104,178,1,0],[83,347,1,0],[181,-1,1,1],[170,-1,1,0],[-1,-1,1,0],[187,-1,1,0],[-1,-1,1,1],[-1,83,1,0],[101,-1,1,1],[-1,80,1,0],[-1,-1,1,1],[182,-1,1,1],[-1,205,1,0],[-1,54,1,0]]},{"date":"2018-07-30","n":160,"cases":[[1,3,25,5,112,474,5,0,343,575,13,70],[5,4,25,5,112,477,-37,0,343,575,11,69],[10,1,9,15,40,426,30,1,589,480,19,6],[17,0,23,4,184,453,-58,1,1207,524,16,112],[21,0,25,18,112,665,-26,0,2793,460,4,65],[26,0,25,22,112,424,30,0,1293,481,23,71],[27,9,25,25,40,67,-87,0,12993,150,134,16],[28,0,25,18,112,669,-35,0,2793,460,3,64],[29,0,18,1,184,479,-8,1,135,691,10,109],[31,0,25,13,184,457,12,0,225,717,15,111],[41,4,25,18,112,616,3,0,2793,460,6,67],[50,5,25,7,40,334,-6,0,561,407,30,7],[53,1,9,15,64,330,-5,1,589,480,32,20],[56,0,25,4,88,424,-92,0,896,531,22,33],[58,6,10,18,88,737,-91,0,338,368,2,31],[63,1,10,18,88,452,-4,0,338,368,17,32],[64,1,25,4,40,448,-43,0,896,531,18,5],[68,1,25,25,64,307,-60,0,12993,150,41,23],[69,3,25,25,40,91,-105,0,12993,150,114,15],[75,1,25,12,64,328,-24,0,252,456,39,22],[77,1,18,18,112,479,-77,0,342,118,9,68],[83,1,25,25,40,299,-296,0,12993,150,48,8],[86,1,25,25,40,137,-19,0,12993,150,96,13],[87,0,23,25,40,496,-54,0,447,335,8,3],[94,1,25,25,40,139,-142,0,12993,150,89,11],[96,5,8,5,112,665,-68,1,428,575,5,66],[100,9,25,23,40,473,-62,0,946,445,14,4],[102,4,25,9,64,401,-6,0,174,524,26,19],[107,2,25,25,40,114,-134,0,12993,150,104,14],[111,0,25,25,40,160,-50,0,12993,150,81,10],[113,4,25,18,40,809,-22,0,2793,460,1,1],[119,4,25,25,40,138,-27,0,12993,150,91,12],[122,9,25,5,88,403,-96,0,343,575,24,34],[123,5,25,15,184,477,-2,0,409,485,12,110],[136,5,25,16,64,330,-82,0,124,503,33,21],[144,0,25,15,40,575,-88,0,409,485,7,2],[147,2,18,17,64,426,-121,0,86,340,20,17],[152,5,10,18,64,425,-22,0,338,368,21,18],[157,0,25,25,64,137,-57,0,12993,150,97,24],[159,4,25,25,40,168,-37,0,12993,150,72,9]],"results":[[-1,26,1,0],[-1,27,1,0],[76,-1,1,0],[249,-1,1,1],[227,-1,1,0],[-1,175,1,0],[-1,11,1,0],[-1,60,1,0],[-1,9,1,0],[-1,55,1,0],[149,-1,1,0],[-1,64,1,0],[-1,13,1,0],[-1,53,1,0],[-1,8,1,0],[-1,12,0,0],[-1,252,1,0],[-1,8,1,0],[-1,51,1,0],[-1,10,1,0],[-1,-1,0,0],[104,-1,1,0],[76,81,1,0],[178,-1,1,0],[-1,16,1,0],[-1,31,1,0],[203,-1,1,0],[116,246,1,0],[-1,98,1,0],[-1,28,1,0],[70,-1,1,0],[-1,82,1,0],[-1,82,1,0],[-1,231,1,0],[-1,31,1,0],[-1,15,1,0],[-1,8,1,0],[99,107,1,0],[-1,6,0,0],[73,-1,1,0]]},{"date":"2018-08-06","n":340,"cases":[[1,4,25,25,40,161,-27,0,13211,148,94,12],[7,6,25,25,40,138,-26,0,13211,148,112,15],[10,1,25,6,40,165,114,0,606,345,86,11],[13,2,25,5,40,594,-94,0,353,569,3,2],[43,0,25,1,40,473,-23,0,92,694,8,4],[47,1,25,15,40,139,187,0,427,480,105,14],[49,3,25,18,88,332,-70,0,2836,452,19,94],[50,0,25,17,40,95,181,0,1279,318,196,24],[71,5,25,25,40,288,-125,0,13211,148,42,7],[75,0,25,17,40,622,-162,0,1279,318,2,1],[77,2,25,8,64,406,-99,0,575,384,15,46],[83,0,18,25,40,161,2,0,555,290,95,13],[88,1,9,8,40,235,94,1,759,381,69,9],[92,0,25,25,40,309,-57,0,13211,148,30,6],[94,1,25,13,184,741,-123,0,227,709,1,244],[95,1,9,8,40,169,156,1,759,381,80,10],[98,5,25,6,88,428,-178,0,606,345,9,92],[106,10,25,9,112,592,-103,0,173,524,5,157],[110,4,25,22,88,428,-85,0,1343,459,10,93],[112,2,25,25,40,118,-37,0,13211,148,139,20],[115,1,9,15,40,236,107,1,599,468,67,8],[135,0,25,23,64,425,-79,0,961,434,11,45],[143,4,25,10,64,332,-29,0,2992,307,18,47],[148,0,25,18,112,403,-151,0,2836,452,16,161],[158,3,17,7,112,424,-79,1,762,388,12,159],[197,3,25,4,40,497,-9,0,924,531,6,3],[206,0,17,25,184,330,-31,0,1314,257,23,247],[210,0,25,4,112,331,-101,0,924,531,21,163],[221,7,10,25,40,111,-3,0,903,242,184,23],[227,0,25,10,40,406,-106,0,2992,307,14,5],[234,0,25,4,112,407,-106,0,924,531,13,160],[237,1,18,4,112,329,-25,1,1240,524,24,164],[240,2,25,10,40,137,180,0,2992,307,122,17],[241,0,25,18,40,137,-7,0,2836,452,123,18],[281,0,18,18,184,402,-59,0,357,112,17,245],[291,3,25,25,40,112,-7,0,13211,148,173,22],[294,1,9,18,40,116,283,1,4234,412,148,21],[297,1,8,25,184,331,-94,1,17058,174,22,246],[304,4,25,8,112,332,-7,0,575,384,20,162],[312,4,25,4,112,497,-99,0,924,531,7,158],[315,2,25,18,88,594,-91,0,2836,452,4,91],[320,5,25,17,40,138,-3,0,1279,318,113,16],[338,7,10,25,40,136,-20,0,903,242,129,19]],"results":[[-1,29,1,0],[115,176,1,0],[-1,6,1,0],[174,-1,1,0],[83,107,1,0],[-1,74,1,0],[-1,79,1,0],[-1,8,1,0],[-1,-1,0,0],[115,-1,1,0],[-1,-1,1,0],[-1,37,1,0],[-1,104,1,0],[-1,4,1,0],[247,367,1,0],[67,105,1,0],[125,-1,1,1],[183,-1,1,0],[-1,27,1,0],[-1,7,1,0],[233,-1,1,1],[-1,13,1,0],[-1,30,1,0],[-1,32,1,0],[-1,228,1,0],[67,342,1,0],[223,226,1,0],[144,-1,1,1],[-1,11,1,0],[-1,-1,1,0],[-1,83,1,0],[-1,191,1,0],[-1,14,1,0],[67,-1,1,0],[355,-1,1,0],[-1,9,1,0],[129,267,1,0],[-1,14,1,0],[-1,11,1,0],[283,-1,1,0],[172,-1,1,0],[-1,39,1,0],[-1,4,1,0]]},{"date":"2018-08-13","n":494,"cases":[[8,0,25,1,40,571,-154,0,97,694,3,1],[18,2,25,4,40,305,126,0,942,531,34,9],[25,0,25,18,40,330,-20,0,2951,433,27,7],[39,4,18,15,40,304,-45,1,613,462,37,11],[67,10,22,18,88,568,-108,0,68,353,5,157],[70,0,25,18,184,478,-31,0,2951,433,7,374],[74,0,25,25,40,238,-125,0,13148,148,57,17],[89,6,25,22,88,401,-84,0,1378,454,22,162],[113,9,25,4,40,426,-96,0,942,531,20,5],[121,0,17,25,184,450,-46,0,1346,254,15,375],[140,1,25,9,64,428,-15,0,174,532,18,74],[167,3,22,25,40,163,-27,0,223,220,83,23],[172,2,25,11,40,257,-28,0,226,387,50,13],[176,0,25,4,64,474,-24,0,942,531,8,71],[217,1,18,25,40,167,-31,0,573,286,71,21],[222,1,22,1,40,570,-101,1,149,680,4,2],[228,0,25,11,40,234,5,0,226,387,61,19],[240,5,25,18,88,595,-81,0,2951,433,2,156],[246,2,17,25,88,450,-144,0,1346,254,13,158],[273,0,25,10,40,263,-32,0,3011,306,45,12],[275,5,22,25,40,163,-16,0,223,220,84,24],[277,4,25,22,40,452,-34,0,1378,454,10,3],[287,4,25,11,40,256,-121,0,226,387,52,14],[293,0,23,10,184,430,-139,0,159,390,17,376],[298,0,25,15,112,497,-67,0,438,474,6,267],[305,1,9,1,40,305,261,1,149,680,35,10],[309,4,10,15,88,449,-47,1,613,462,16,160],[314,5,25,25,40,235,-77,0,13148,148,58,18],[321,1,25,25,40,167,62,0,13148,148,72,22],[323,0,25,25,40,240,-9,0,13148,148,56,16],[328,1,25,23,88,428,-141,0,996,429,19,161],[334,0,17,10,40,307,-21,0,361,349,33,8],[336,0,25,25,40,241,-82,0,13148,148,55,15],[383,3,23,25,40,234,-82,0,487,330,62,20],[407,0,18,24,40,450,-3,1,98,522,12,4],[418,2,25,4,64,451,-1,0,942,531,11,73],[427,0,25,4,88,401,-127,0,942,531,23,163],[434,4,25,4,64,471,-26,0,942,531,9,72],[446,4,25,4,40,404,-89,0,942,531,21,6],[457,8,25,4,88,450,-15,0,942,531,14,159],[461,0,25,8,184,333,-56,0,590,382,24,377],[478,0,17,18,112,640,-5,0,389,476,1,266]],"results":[[-1,9,1,0],[-1,55,1,0],[112,-1,1,0],[67,346,1,0],[218,-1,1,0],[-1,13,1,0],[-1,11,1,0],[-1,11,1,0],[-1,12,1,0],[-1,-1,1,0],[-1,82,0,0],[-1,9,1,0],[79,110,1,0],[-1,15,1,0],[70,106,1,0],[-1,7,1,0],[-1,81,1,0],[-1,204,1,0],[-1,-1,0,1],[-1,38,0,0],[-1,34,1,0],[82,-1,1,0],[-1,37,1,0],[-1,-1,1,1],[146,-1,1,1],[74,180,1,0],[-1,11,1,0],[-1,55,1,0],[-1,58,1,0],[-1,81,1,0],[-1,54,1,0],[-1,-1,1,1],[76,80,1,0],[-1,65,1,0],[-1,222,1,0],[-1,220,1,0],[-1,-1,0,0],[-1,14,1,0],[-1,84,1,0],[-1,31,1,0],[-1,30,1,0],[174,-1,1,0]]},{"date":"2018-08-20","n":417,"cases":[[5,2,25,25,40,89,-83,0,13150,146,289,22],[17,0,25,25,40,88,-96,0,13150,146,306,23],[37,0,10,25,40,330,-28,0,895,237,24,8],[38,0,25,18,40,254,-15,0,2979,427,61,11],[58,0,25,18,40,407,-84,0,2979,427,13,5],[62,9,25,18,40,641,-26,0,2979,427,1,1],[75,5,25,17,40,233,-75,0,1276,315,76,14],[77,2,6,14,88,500,-12,1,193,533,8,122],[85,0,25,10,40,234,-76,0,2993,303,72,13],[100,0,25,25,40,165,-18,0,13150,146,90,15],[104,1,25,7,40,502,-173,0,589,388,7,3],[109,4,25,15,64,405,-75,0,444,468,15,43],[122,2,25,26,88,334,-30,0,81,514,21,125],[134,0,22,25,184,473,-170,0,226,219,11,306],[153,2,17,10,40,616,-132,0,362,341,5,2],[197,0,25,25,40,88,-23,0,13150,146,307,24],[199,3,25,10,40,161,-1,0,2993,303,106,17],[210,2,25,17,40,307,-27,0,1276,315,29,9],[242,5,17,22,40,161,-26,0,259,342,107,18],[250,0,10,18,40,160,12,0,364,349,117,19],[251,0,25,14,112,402,-77,0,130,559,18,204],[271,8,25,25,40,163,-30,0,13150,146,95,16],[278,0,17,22,40,136,-37,0,259,342,178,21],[300,1,25,13,64,617,-142,0,238,697,3,41],[305,1,25,15,64,403,-96,0,444,468,17,44],[309,0,25,18,88,425,-24,0,2979,427,12,123],[312,0,25,15,40,497,-91,0,444,468,9,4],[315,2,18,10,40,403,-149,0,234,270,16,6],[327,2,25,22,40,144,-19,0,1392,452,140,20],[341,8,25,5,64,398,-70,0,356,561,19,45],[342,4,25,18,88,617,-46,0,2979,427,4,120],[361,1,25,15,88,407,-126,0,444,468,14,124],[364,0,25,25,40,257,-13,0,13150,146,54,10],[383,3,25,18,64,618,-48,0,2979,427,2,40],[384,0,25,16,112,332,-25,0,131,504,22,205],[397,4,25,5,184,331,67,0,356,561,23,307],[400,2,17,10,64,496,-37,0,362,341,10,42],[406,0,17,10,88,568,-125,0,362,341,6,121],[409,2,10,18,40,235,-74,0,364,349,71,12],[412,8,25,10,40,334,-34,0,2993,303,20,7]],"results":[[-1,13,1,0],[-1,36,1,0],[124,-1,1,0],[76,87,1,0],[73,-1,1,0],[-1,87,1,0],[-1,15,1,0],[125,178,1,0],[-1,15,1,0],[-1,4,1,0],[76,-1,1,0],[-1,180,1,0],[-1,104,1,0],[216,-1,1,0],[253,-1,1,1],[-1,14,1,0],[-1,83,1,0],[-1,351,1,0],[179,180,1,0],[-1,-1,1,0],[-1,18,1,0],[67,108,1,0],[-1,14,1,0],[171,281,1,0],[-1,-1,1,0],[-1,11,1,0],[99,-1,1,1],[-1,-1,0,1],[-1,112,1,0],[-1,10,1,0],[125,-1,1,0],[170,-1,1,1],[-1,56,1,0],[-1,351,1,0],[139,-1,1,0],[-1,15,1,0],[159,-1,1,0],[-1,89,1,0],[-1,16,1,0],[74,124,1,0]]},{"date":"2018-08-27","n":341,"cases":[[4,0,25,4,112,400,-71,0,938,527,11,167],[6,5,25,18,40,163,-39,0,2875,420,83,15],[11,0,25,4,88,428,-88,0,938,527,4,91],[15,6,25,25,40,234,-86,0,13310,144,61,11],[20,5,25,25,40,165,8,0,13310,144,78,14],[28,2,25,25,40,138,-54,0,13310,144,132,23],[31,2,25,7,40,329,-29,0,583,387,14,5],[37,4,25,25,40,163,-17,0,13310,144,84,16],[60,9,25,19,40,403,14,0,126,499,8,2],[72,0,25,18,40,233,-3,0,2875,420,70,12],[74,1,25,10,40,137,-27,0,2930,302,139,24],[89,0,25,22,40,167,-43,0,1381,445,76,13],[93,4,25,25,40,258,-110,0,13310,144,41,8],[103,0,25,10,40,143,-33,0,2930,302,115,22],[110,1,25,8,40,428,-99,0,568,368,3,1],[113,0,25,18,40,309,-41,0,2875,420,15,6],[127,2,25,5,184,405,-95,0,357,560,7,263],[133,4,25,25,40,160,-72,0,13310,144,100,20],[134,2,18,11,112,427,-120,1,307,365,5,166],[152,0,17,25,64,303,-46,0,1328,240,22,44],[157,0,25,18,40,258,-3,0,2875,420,42,9],[158,4,10,25,40,161,-9,0,902,221,92,19],[161,2,25,19,112,400,-65,0,126,499,12,168],[170,0,25,24,112,288,13,0,67,533,24,171],[178,0,25,25,40,162,-25,0,13310,144,88,18],[188,0,25,10,40,283,-26,0,2930,302,26,7],[189,0,25,17,88,290,-48,0,1265,311,23,94],[191,2,4,14,184,306,-7,1,192,527,20,264],[202,9,10,14,112,447,-25,1,192,527,2,165],[233,9,25,7,64,304,-45,0,583,387,21,43],[236,9,25,2,64,790,-24,1,51,819,1,40],[243,3,25,10,40,400,-55,0,2930,302,10,3],[247,0,25,10,88,306,-38,0,2930,302,18,93],[248,0,25,17,40,163,-15,0,1265,311,85,17],[259,1,25,13,112,306,-45,0,239,697,19,170],[279,1,25,6,40,160,12,0,618,343,101,21],[284,2,25,18,40,331,-9,0,2875,420,13,4],[289,0,23,25,40,235,-71,0,478,307,56,10],[291,5,5,17,88,307,-38,1,2024,285,17,92],[308,2,25,5,64,403,25,0,357,560,9,42],[322,3,25,14,112,309,-37,0,129,546,16,169],[326,1,6,12,64,408,-65,1,361,442,6,41]],"results":[[-1,61,1,0],[-1,33,1,0],[-1,64,1,0],[-1,36,1,0],[-1,-1,1,0],[81,-1,1,0],[-1,34,1,0],[-1,-1,1,1],[-1,36,1,0],[68,-1,1,1],[-1,7,1,0],[-1,10,1,0],[-1,34,1,0],[-1,15,1,0],[-1,80,0,0],[-1,169,1,0],[-1,5,1,0],[-1,12,1,0],[-1,10,1,0],[-1,-1,1,0],[113,230,1,0],[71,-1,1,0],[-1,15,0,0],[-1,4,1,0],[-1,9,1,0],[-1,40,1,0],[-1,37,0,0],[-1,31,1,0],[-1,34,1,0],[-1,10,1,0],[-1,58,1,0],[75,-1,1,0],[-1,58,1,0],[-1,37,1,0],[-1,34,1,0],[-1,14,1,0],[99,112,1,0],[-1,14,1,0],[-1,11,1,0],[-1,11,1,0],[-1,73,1,0],[-1,29,1,0]]}],"categories":["家居百货","美妆个护","数码家电","运动文娱","服饰鞋包","母婴玩具","食品饮料","宠物用品","汽车用品","图书文具","工业商用","其他服务","未分类"],"states":["AC","AL","AM","AP","BA","CE","DF","ES","GO","MA","MG","MS","MT","PA","PB","PE","PI","PR","RJ","RN","RO","RR","RS","SC","SE","SP","TO"],"source":99441,"onTime":4655,"comparable":6458,"low":3983,"before":3612});
 })();</script>
