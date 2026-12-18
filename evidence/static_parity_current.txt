@@ -1,8 +1,0 @@
-{
-  "passed": true,
-  "checks": 1550,
-  "apiCases": 63,
-  "asOfBoundaryCases": 490,
-  "orders": 99441,
-  "items": 112650
-}

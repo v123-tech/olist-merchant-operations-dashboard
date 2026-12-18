@@ -1,5 +1,0 @@
-{
-  "passed": true,
-  "checks": 34,
-  "compressedBytes": 15176828
-}

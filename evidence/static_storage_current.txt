@@ -1,5 +1,0 @@
-{
-  "passed": true,
-  "checks": 18,
-  "scope": "localStorage adapter contract; no real-browser claim"
-}
