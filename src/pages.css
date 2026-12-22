@@ -1,0 +1,72 @@
+#orders,#findings{padding:35px 0 46px}
+#orders h1,#findings h1{font-size:32px}
+.heading-row,.toolstrip,.pagination,.list-note,.try-time,.links{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.dates{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:15px;white-space:nowrap}
+.dates select{color:var(--ink)}
+.desk-lead{margin:8px 0 24px;font-size:16px}
+.toolstrip{margin-bottom:20px}
+.switch{display:flex;align-items:stretch;border-bottom:1px solid var(--line);gap:28px}
+.switch button{white-space:nowrap;color:var(--text);position:relative;padding:9px 1px 11px}
+.switch button[aria-pressed=true]{color:var(--blue);font-weight:650}
+.switch button[aria-pressed=true]::after{content:"";height:3px;bottom:-1px;background:var(--blue);left:0;right:0;position:absolute}
+.switch button:hover{color:var(--blue)}
+.list-layout{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);align-items:start;gap:34px}
+.orderline{width:100%;display:grid;align-items:center;grid-template-columns:1.12fr 1fr 1fr .95fr;min-height:55px;padding:10px 13px;text-align:left;font-size:15px}
+.orderline span:last-child{text-align:right}
+.orderline.heading{background:#f3f5f8;color:var(--muted);min-height:42px;font-size:14px}
+.order-list ol{padding:0;list-style:none}
+.order-list li{border-bottom:1px solid var(--line)}
+button.orderline{position:relative}
+.orderline span:first-child{font-weight:550}
+.orderline.selected{background:#eaf2ff;color:var(--blue-dark)}
+.orderline.selected::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue)}
+.orderline.selected span:first-child{font-weight:680}
+@media (hover:hover){button.orderline:hover{background:#f0f5fc}button.orderline.selected:hover{background:#e5eefc}}
+.orderline .risk{color:#a14314;font-weight:600}
+.handled{color:var(--blue)}
+.quiet,.pagination>span,.list-note>span{color:var(--muted)}
+.pagination{font-size:14px;flex-wrap:wrap;gap:0 8px;margin-top:10px}
+.pagination button{min-height:40px;padding:0 6px}
+.pagination button+button{margin-left:8px}
+.export{line-height:2.4;font-size:14px}
+.detail{padding:1px 0 4px 30px;border-left:1px solid var(--line);outline:none}
+.detail h2{font-size:22px;letter-spacing:0}
+.detail p{font-size:15px;line-height:1.75}
+.detail .route{color:var(--muted);margin:3px 0 15px;font-size:14px}
+.facts{display:flex;gap:15%;margin-bottom:12px;font-size:14px;color:var(--muted)}
+.facts b{display:block;font-size:21px;color:var(--ink)}
+.detail .ranks{margin:6px 0 16px}
+.detail h3{font-size:17px;padding-top:16px;border-top:1px solid var(--line);margin-bottom:5px}
+.assign,.assigned{display:flex;align-items:center;gap:12px;margin-top:16px;min-height:42px}
+.assign select{font-size:15px;min-height:42px}
+.assigned{font-size:15px}
+.see{font-size:15px;min-height:40px;margin-top:10px}
+.after .quiet{margin-top:8px}
+.list-note{border-top:1px solid var(--line);margin-top:22px;padding-top:16px;font-size:14px}
+.list-note a{white-space:nowrap}
+#findings{width:min(100%,770px);margin:auto;padding-top:42px;padding-bottom:62px}
+#findings p{margin:12px 0;font-size:17px}
+#findings h2{font-size:25px}
+#findings p a,#findings td a,#findings th a{text-decoration:underline;text-underline-offset:4px}
+#findings section{padding-top:30px;border-top:1px solid var(--line);margin-top:30px}
+#findings table{border-collapse:collapse;width:100%}
+#findings th,#findings td{padding:10px 15px;text-align:right;border-bottom:1px solid var(--line)}
+#findings thead{background:var(--tint)}
+#findings tbody th{font-weight:500}
+#findings th:first-child{text-align:left}
+#findings tbody td:last-child{font-weight:650}
+#findings .weekly{font-size:15px}
+.weekly a{display:inline-block;min-height:28px}
+tfoot{color:var(--ink);font-weight:600}
+table caption{text-align:left;font-size:14px;color:var(--muted);padding:12px 0}
+.try-time{justify-content:flex-start;flex-wrap:wrap;gap:10px 16px;margin:22px 0 16px}
+.try-time label{font-weight:600}
+.try-time select{font-size:15px;cursor:pointer;color:var(--blue-dark)}
+#findings .takeaway{color:var(--blue);font-size:20px;font-weight:650;margin:16px 0 0}
+#findings details p{font-size:16px;margin-top:6px}
+details{margin-top:8px}
+details[open]{padding-bottom:6px}
+summary{width:fit-content;color:var(--blue);padding:7px 0}
+summary:hover{text-decoration:underline;text-underline-offset:4px}
+#method{scroll-margin-top:16px;outline:none}
+.links{margin-top:18px;flex-wrap:wrap;font-weight:550}

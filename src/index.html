@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-__HASH__'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="电商订单太多，先查快到期的，还是运输最久的？用 99,441 笔历史订单比较两种顺序，也可以导入自己的订单，按可用时间排好清单、记录跟进。">
+  <title>瞄店｜电商订单排查</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,__ICON__">
+  <style>/* STYLE */</style>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<header>
+  <div class="frame mast">
+    <a href="#home" class="wordmark" aria-label="瞄店首页">__MARK__<strong>瞄店</strong><span>电商订单排查</span></a>
+    <nav aria-label="主要页面">
+      <a href="#home" aria-current="page">首页</a>
+      <a href="#orders">历史订单</a>
+      <a href="#mine">我的清单</a>
+      <a href="#findings">更多发现</a>
+    </nav>
+    <a class="pdf-link" href="miaodian.pdf" target="_blank" rel="noopener" aria-label="查看一页项目介绍 PDF（新窗口）">项目介绍 <span>PDF</span><svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5"/></svg></a>
+  </div>
+</header>
+<main id="content" class="frame" tabindex="-1">
+  <article id="home">
+    <div class="intro">
+      <div>
+        <h1>订单太多，先查哪一单？</h1>
+        <p>周一有 <b>__FIRST__ 单</b>在路上，哪些可能收到差评？</p>
+        <div class="budget-line"><label for="budget">每周有</label><select id="budget" aria-label="每周可用时间" disabled><option>2 小时</option></select><span>每单查 5 分钟，能查 <b id="can-check">24 单</b></span></div>
+        <div class="home-actions" hidden>
+          <a class="primary" href="#orders" id="try">试着查一单 <span aria-hidden="true">→</span></a>
+          <a class="secondary" href="#mine" id="use-own">导入自己的订单</a>
+        </div>
+      </div>
+      <section class="preview" hidden aria-label="第一周的订单">
+        <div class="preview-sort" role="group" aria-label="切换排查顺序">
+          <button data-preview="age" aria-pressed="true">先查运输最久的</button>
+          <button data-preview="due" aria-pressed="false">先查快到期的</button>
+        </div>
+        <div class="preview-row" aria-hidden="true"><span>订单号</span><span>已运输</span><span>离到期</span></div>
+        <div id="sample-rows"></div>
+      </section>
+      <noscript>__DRAWING__</noscript>
+    </div>
+    <section class="comparison" aria-labelledby="answer">
+      <h2 id="answer">先查运输最久的，<em>多找到 <span id="more">__GAP__</span> 笔</em>风险订单</h2>
+      <p>我用 __SOURCE__ 笔历史订单模拟了 24 周。每周按两种顺序各选 <b id="per-week">24</b> 单，再看买家后来的评价。<br>买家给 <span class="keep">1–2 星</span> 时还没有签收记录，就算风险订单。</p>
+      <figure>
+        <figcaption>两种方法各查 <span id="all-count">__CHECKED__</span> 单，找到了多少笔风险订单？</figcaption>
+        <div class="comparison-row">
+          <div><b>先查快到期的</b><small>离承诺送达日最近</small></div>
+          <div class="bar"><i style="width:__DUE_WIDTH__%" aria-hidden="true"></i><strong><span id="due-count">__DUE__</span> <small>单</small></strong></div>
+        </div>
+        <div class="comparison-row longest">
+          <div><b>先查运输最久的</b><small>交给物流后，在路上最久</small></div>
+          <div class="bar"><i style="width:__AGE_WIDTH__%" aria-hidden="true"></i><strong><span id="age-count">__AGE__</span> <small>单</small></strong></div>
+        </div>
+      </figure>
+      <div class="conclusion">
+        <p>这是历史模拟，无法判断实际能减少多少差评。</p>
+        <a href="#findings">如果还要联系物流，结果会变吗？<span aria-hidden="true"> →</span></a>
+      </div>
+    </section>
+    <noscript>请在浏览器中允许 JavaScript，才能查单、调整时间和导入表格。</noscript>
+  </article>
+  <article hidden id="orders"></article>
+  <article hidden id="mine"></article>
+  <article hidden id="findings"></article>
+</main>
+<footer>
+  <div class="frame foot">
+    <div>个人项目 · 人工与 AI 协作</div>
+    <div>历史数据经整理和改编，来自 <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" rel="noopener noreferrer" target="_blank">Olist / Kaggle</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-NC-SA 4.0</a></div>
+    <div><a href="#method">数据说明</a><a href="https://github.com/v123-tech/olist-merchant-operations-dashboard" rel="noopener noreferrer" target="_blank">GitHub</a></div>
+  </div>
+</footer>
+<p role="status" class="sr-only" id="status"></p>
+<template id="van">__DRAWING__</template>
+<script>/* APP */</script>
+</body>
+</html>
