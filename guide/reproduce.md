@@ -22,16 +22,21 @@
 ```sh
 node scripts/build.mjs
 node scripts/verify.mjs --release
-node --test tests/core.test.mjs
+node --test tests/core.test.mjs tests/plan.test.mjs
 python -B -m unittest discover -s tests -p "test_*.py"
 python -B scripts/replay_sql.py
 python -B scripts/replay_sql.py --extra 3 0 0 0
+python -B scripts/replay_sql.py --minutes 30 --weeks
 ```
 
 - 构建会校验候选数据的摘要，再将 JavaScript 算出的 24 周 × 4 种完整排序逐个与 Python 结果比较。页面只需要两种排序各自的前 24 单，合起来是 883 笔不同的订单。重新构建不会覆盖 PDF。
 - 第一个 SQL 命令把候选放进内存里的 SQLite，重新排序。默认应看到 `pickedHits=262`、`baseHits=227` 和 `gap=35`。加 `--weeks` 可逐周查。
 - 第二个 SQL 命令依次设置物流、商家、客服和观察的追加分钟数。物流加 3 分钟时，运输最久共查 394 单、找到 173 单，快到期共查 407 单、找到 178 单。
-- `verify.mjs` 比较源码重建的文件、网页内容、脚本校验值、说明文件和数据证据。加 `--release` 还会核对 4 份浏览器记录对应当前网页与 PDF。它读取已有记录，不会启动浏览器。修改后在刷新记录前可先不加 `--release`。
+- `verify.mjs` 比较源码重建的文件、网页内容、脚本校验值、说明文件和数据证据。加 `--release` 还会核对本机和公网各 4 份浏览器记录是否对应当前网页与 PDF，并比对 3 张截图。它读取已有记录，不会启动浏览器。修改后在刷新记录前可先不加 `--release`。
+
+- 第三个 SQL 命令复查每周半小时的情况。两种方法各选 144 单，先查快到期的找到 71 单，先查运输最久的找到 73 单。
+- `src/plan.mjs` 负责本地订单的导入、时间检查、排序、名单比较和导出。`src/work.js` 负责界面。两者与历史试算分开，输入只留在本页内存。导出的 CSV 包含订单代号和跟进记录，和其他本地文件一样需要自行保管。
+- 这次本地运行通过了 31 项 Python 检查和 19 项 JavaScript 检查。后者包括 5,000 单的保存与重读、重复行和日期报错、同分排序、人工调整、导出文字保护，以及 24 种时间组合与 SQL 的比对。
 
 ## 从原始文件开始核对
 
@@ -75,9 +80,9 @@ node scripts/portfolio.mjs
 node tests/browser.mjs --pdf --axe --record
 ```
 
-- 浏览器测试从首页开始，核对查单、分派和撤销、切换顺序、复制清单链接、单笔及整周结果、两种 CSV、24 周汇总、6 档工时、旧网址、离线文件、控制台和意外请求。分别使用桌面与触控模拟，另检查 320 至 1920 像素的 24 个宽度。
-- `--axe` 在桌面和手机模拟下各检查六种页面状态。`--record` 写入本机运行结果。再将环境变量 `BROWSER_NAME` 分别设为 `msedge`、`firefox`、`webkit`，运行 `node tests/browser.mjs --pdf --record`。后两者可先用 `npx playwright install firefox webkit` 安装。手机宽度与触控模拟不能替代真机，也不能证明用户理解所需时间。
-- `portfolio.mjs` 使用 1152 像素宽的 Chrome 实际打开页面、点击进入首单，截取按钮栏和清单，保存主页与订单截图，再用 `portfolio/case.html` 生成 `docs/miaodian.pdf`。建议使用带微软雅黑或同类中文字体的环境。PDF 字节会受浏览器、字体和生成时间影响。二维码为内嵌矢量文件，网址不变时无需重做。换网址才需用安装了 ReportLab 的 Python 运行 `scripts/qr.py`。
+- 浏览器测试从首页开始，核对历史订单、4 档排查时间与 6 档联系用时、分派和撤销、结果与导出。再用示例和临时测试数据检查导入、手动换单、跟进和撤销、换表失败后返回、下载、重新导入、清空、旧入口、离线文件、控制台和意外请求。分别使用桌面与触控模拟，另检查 320 至 1920 像素的 24 个宽度。
+- `--axe` 在桌面和手机模拟下各检查十种页面状态。`--record` 写入本机运行结果。再将环境变量 `BROWSER_NAME` 分别设为 `msedge`、`firefox`、`webkit`，运行 `node tests/browser.mjs --pdf --record`。后两者可先用 `npx playwright install firefox webkit` 安装。手机宽度与触控模拟不能替代真机，也不能证明用户理解所需时间。
+- `portfolio.mjs` 使用 1152 像素宽的 Chrome 实际打开页面、点击进入首单，截取按钮栏和清单，保存主页和订单截图，再用「我的清单」示例截取 30 分钟的排查清单。最后用 `portfolio/case.html` 生成 `docs/miaodian.pdf`。建议使用带微软雅黑或同类中文字体的环境。PDF 字节会受浏览器、字体和生成时间影响。二维码为内嵌矢量文件，网址不变时无需重做。换网址才需用安装了 ReportLab 的 Python 运行 `scripts/qr.py`。
 - 可选的 PDF 检查需要 Poppler、pypdf、Pillow 和 zxing-cpp。先运行 `pdftoppm -png -scale-to 1250 -singlefile docs/miaodian.pdf output/pdf/check`，再运行 `python scripts/check_pdf.py output/pdf/check.png` 检查页数、文字、链接和解码结果。同时人工查看渲染图。
 
 ## 发布后另做一次公网验收
@@ -85,10 +90,17 @@ node tests/browser.mjs --pdf --axe --record
 发布目录是 `docs/`，入口是 `index.html`。保留 `case.html` 以及 `app/`、`dist/` 等历史链接的跳转。使用同一个 GitHub Pages 项目地址，不需要服务器。
 
 ```sh
-node tests/browser.mjs --online --record
+node tests/browser.mjs --online --record --axe
 node scripts/portfolio.mjs --online --compare
 ```
 
-第一条访问实际公网地址，检查返回的 HTML 和 PDF 是否与当前文件一致，再测试桌面和触控操作、旧入口、错误和页面宽度。第二条从公网重新截图，与 PDF 和仓库使用的截图逐字节比对。比较截图需要相同的浏览器版本与字体环境。公网记录保存在本地 `output/`，不会拿本机测试代替上线结果。
+第一条访问实际公网地址，检查返回的 HTML 和 PDF 是否与当前文件一致，再测试桌面和触控操作、旧入口、错误和页面宽度。第二条从公网重新截图，与 PDF 和仓库使用的截图逐字节比对。比较截图需要相同的浏览器版本与字体环境。上线的截图和 PDF 是先发布网页，再用 `node scripts/portfolio.mjs --online` 在原网址实拍并制作，最后上传和复查的。
+
+每次正式验收先在 Chrome 上运行上面两条命令。将环境变量 `BROWSER_NAME` 分别设为 `msedge`、`firefox`、`webkit`，运行 `node tests/browser.mjs --online --record`。这些命令把原始运行记录放在本地 `output/`。确认无误后，在相同的源码和发布文件下执行下面两条命令。第一条会将结果与本地验收和截图比对，通过后才写入[公网记录](../evidence/public-check.json)。第二条可以离线检查保留下来的证据。
+
+```sh
+node scripts/verify.mjs --collect-public
+node scripts/verify.mjs --release
+```
 
 [返回项目介绍](../README.md)
