@@ -1,0 +1,606 @@
+{
+  "weekly": [
+    {
+      "date": "2018-03-19",
+      "eligible": 817,
+      "events": 327,
+      "verified": 615,
+      "seats": 24,
+      "pressure": 17,
+      "due": 12,
+      "age": 12,
+      "ratio": 11
+    },
+    {
+      "date": "2018-03-26",
+      "eligible": 525,
+      "events": 217,
+      "verified": 413,
+      "seats": 24,
+      "pressure": 8,
+      "due": 9,
+      "age": 9,
+      "ratio": 8
+    },
+    {
+      "date": "2018-04-02",
+      "eligible": 600,
+      "events": 212,
+      "verified": 516,
+      "seats": 24,
+      "pressure": 13,
+      "due": 10,
+      "age": 14,
+      "ratio": 10
+    },
+    {
+      "date": "2018-04-09",
+      "eligible": 502,
+      "events": 168,
+      "verified": 430,
+      "seats": 24,
+      "pressure": 18,
+      "due": 16,
+      "age": 13,
+      "ratio": 15
+    },
+    {
+      "date": "2018-04-16",
+      "eligible": 381,
+      "events": 133,
+      "verified": 301,
+      "seats": 24,
+      "pressure": 14,
+      "due": 14,
+      "age": 15,
+      "ratio": 14
+    },
+    {
+      "date": "2018-04-23",
+      "eligible": 225,
+      "events": 73,
+      "verified": 180,
+      "seats": 24,
+      "pressure": 11,
+      "due": 7,
+      "age": 15,
+      "ratio": 12
+    },
+    {
+      "date": "2018-04-30",
+      "eligible": 131,
+      "events": 35,
+      "verified": 98,
+      "seats": 24,
+      "pressure": 13,
+      "due": 10,
+      "age": 14,
+      "ratio": 12
+    },
+    {
+      "date": "2018-05-07",
+      "eligible": 158,
+      "events": 27,
+      "verified": 134,
+      "seats": 24,
+      "pressure": 6,
+      "due": 5,
+      "age": 8,
+      "ratio": 5
+    },
+    {
+      "date": "2018-05-14",
+      "eligible": 210,
+      "events": 50,
+      "verified": 170,
+      "seats": 24,
+      "pressure": 13,
+      "due": 16,
+      "age": 18,
+      "ratio": 19
+    },
+    {
+      "date": "2018-05-21",
+      "eligible": 243,
+      "events": 55,
+      "verified": 195,
+      "seats": 24,
+      "pressure": 12,
+      "due": 10,
+      "age": 18,
+      "ratio": 13
+    },
+    {
+      "date": "2018-05-28",
+      "eligible": 297,
+      "events": 81,
+      "verified": 270,
+      "seats": 24,
+      "pressure": 10,
+      "due": 10,
+      "age": 13,
+      "ratio": 12
+    },
+    {
+      "date": "2018-06-04",
+      "eligible": 585,
+      "events": 84,
+      "verified": 561,
+      "seats": 24,
+      "pressure": 4,
+      "due": 5,
+      "age": 8,
+      "ratio": 6
+    },
+    {
+      "date": "2018-06-11",
+      "eligible": 25,
+      "events": 3,
+      "verified": 21,
+      "seats": 24,
+      "pressure": 3,
+      "due": 3,
+      "age": 3,
+      "ratio": 3
+    },
+    {
+      "date": "2018-06-18",
+      "eligible": 31,
+      "events": 7,
+      "verified": 25,
+      "seats": 24,
+      "pressure": 7,
+      "due": 7,
+      "age": 6,
+      "ratio": 7
+    },
+    {
+      "date": "2018-06-25",
+      "eligible": 29,
+      "events": 7,
+      "verified": 22,
+      "seats": 24,
+      "pressure": 7,
+      "due": 7,
+      "age": 7,
+      "ratio": 7
+    },
+    {
+      "date": "2018-07-02",
+      "eligible": 40,
+      "events": 16,
+      "verified": 29,
+      "seats": 24,
+      "pressure": 11,
+      "due": 11,
+      "age": 12,
+      "ratio": 11
+    },
+    {
+      "date": "2018-07-09",
+      "eligible": 41,
+      "events": 15,
+      "verified": 27,
+      "seats": 24,
+      "pressure": 10,
+      "due": 12,
+      "age": 11,
+      "ratio": 11
+    },
+    {
+      "date": "2018-07-16",
+      "eligible": 41,
+      "events": 15,
+      "verified": 20,
+      "seats": 24,
+      "pressure": 14,
+      "due": 12,
+      "age": 14,
+      "ratio": 14
+    },
+    {
+      "date": "2018-07-23",
+      "eligible": 148,
+      "events": 23,
+      "verified": 122,
+      "seats": 24,
+      "pressure": 13,
+      "due": 11,
+      "age": 13,
+      "ratio": 14
+    },
+    {
+      "date": "2018-07-30",
+      "eligible": 160,
+      "events": 20,
+      "verified": 143,
+      "seats": 24,
+      "pressure": 7,
+      "due": 9,
+      "age": 8,
+      "ratio": 9
+    },
+    {
+      "date": "2018-08-06",
+      "eligible": 340,
+      "events": 29,
+      "verified": 314,
+      "seats": 24,
+      "pressure": 7,
+      "due": 9,
+      "age": 12,
+      "ratio": 10
+    },
+    {
+      "date": "2018-08-13",
+      "eligible": 494,
+      "events": 38,
+      "verified": 474,
+      "seats": 24,
+      "pressure": 3,
+      "due": 7,
+      "age": 4,
+      "ratio": 7
+    },
+    {
+      "date": "2018-08-20",
+      "eligible": 417,
+      "events": 40,
+      "verified": 390,
+      "seats": 24,
+      "pressure": 8,
+      "due": 9,
+      "age": 13,
+      "ratio": 11
+    },
+    {
+      "date": "2018-08-27",
+      "eligible": 341,
+      "events": 9,
+      "verified": 329,
+      "seats": 24,
+      "pressure": 3,
+      "due": 6,
+      "age": 2,
+      "ratio": 5
+    }
+  ],
+  "flow": {
+    "eligible": 6781,
+    "received": 29925,
+    "noHandoff": 1318,
+    "answered": 37,
+    "notSingle": 664,
+    "notApproved": 673,
+    "invalid": 79
+  },
+  "pool": {
+    "reviewed": 6568,
+    "signed": 5799,
+    "signedHits": 1002,
+    "validFinal": 6359,
+    "validFinalHits": 1401,
+    "cancelled": 0,
+    "hits": 1684,
+    "seats": 6781,
+    "lead48": 1684,
+    "overLimit": 914,
+    "due40": 953,
+    "outsideState": 4761
+  },
+  "primaryK": 24,
+  "totals": {
+    "pressure": {
+      "reviewed": 542,
+      "signed": 419,
+      "signedHits": 119,
+      "validFinal": 492,
+      "validFinalHits": 171,
+      "cancelled": 0,
+      "hits": 232,
+      "seats": 576,
+      "lead48": 232,
+      "overLimit": 148,
+      "due40": 265,
+      "outsideState": 522
+    },
+    "due": {
+      "reviewed": 544,
+      "signed": 406,
+      "signedHits": 113,
+      "validFinal": 468,
+      "validFinalHits": 152,
+      "cancelled": 0,
+      "hits": 227,
+      "seats": 576,
+      "lead48": 227,
+      "overLimit": 66,
+      "due40": 424,
+      "outsideState": 453
+    },
+    "age": {
+      "reviewed": 544,
+      "signed": 373,
+      "signedHits": 108,
+      "validFinal": 449,
+      "validFinalHits": 166,
+      "cancelled": 0,
+      "hits": 262,
+      "seats": 576,
+      "lead48": 262,
+      "overLimit": 44,
+      "due40": 156,
+      "outsideState": 531
+    },
+    "ratio": {
+      "reviewed": 538,
+      "signed": 385,
+      "signedHits": 110,
+      "validFinal": 450,
+      "validFinalHits": 154,
+      "cancelled": 0,
+      "hits": 246,
+      "seats": 576,
+      "lead48": 246,
+      "overLimit": 51,
+      "due40": 321,
+      "outsideState": 514
+    }
+  },
+  "pairs": {
+    "due": {
+      "shared": 308,
+      "sharedHits": 138,
+      "extra": 94,
+      "missed": 89,
+      "gap": 5,
+      "wins": 9,
+      "ties": 6,
+      "losses": 9,
+      "pairedFourWeekRange": [
+        -20,
+        29
+      ],
+      "pairedOneWeekRange": [
+        -16,
+        26
+      ]
+    },
+    "age": {
+      "shared": 271,
+      "sharedHits": 130,
+      "extra": 102,
+      "missed": 132,
+      "gap": -30,
+      "wins": 4,
+      "ties": 4,
+      "losses": 16,
+      "pairedFourWeekRange": [
+        -63,
+        0
+      ],
+      "pairedOneWeekRange": [
+        -56,
+        -4
+      ]
+    },
+    "ratio": {
+      "shared": 325,
+      "sharedHits": 146,
+      "extra": 86,
+      "missed": 100,
+      "gap": -14,
+      "wins": 5,
+      "ties": 7,
+      "losses": 12,
+      "pairedFourWeekRange": [
+        -42,
+        16
+      ],
+      "pairedOneWeekRange": [
+        -37,
+        9
+      ]
+    }
+  },
+  "curve": [
+    {
+      "k": 6,
+      "seats": 144,
+      "pressure": 64,
+      "due": 71,
+      "age": 73,
+      "ratio": 73
+    },
+    {
+      "k": 12,
+      "seats": 288,
+      "pressure": 124,
+      "due": 133,
+      "age": 140,
+      "ratio": 140
+    },
+    {
+      "k": 18,
+      "seats": 432,
+      "pressure": 186,
+      "due": 188,
+      "age": 198,
+      "ratio": 198
+    },
+    {
+      "k": 24,
+      "seats": 576,
+      "pressure": 232,
+      "due": 227,
+      "age": 262,
+      "ratio": 246
+    },
+    {
+      "k": 30,
+      "seats": 714,
+      "pressure": 285,
+      "due": 263,
+      "age": 307,
+      "ratio": 285
+    },
+    {
+      "k": 36,
+      "seats": 841,
+      "pressure": 327,
+      "due": 301,
+      "age": 345,
+      "ratio": 325
+    },
+    {
+      "k": 48,
+      "seats": 1071,
+      "pressure": 411,
+      "due": 370,
+      "age": 412,
+      "ratio": 402
+    },
+    {
+      "k": 60,
+      "seats": 1287,
+      "pressure": 485,
+      "due": 433,
+      "age": 467,
+      "ratio": 469
+    },
+    {
+      "k": 72,
+      "seats": 1503,
+      "pressure": 554,
+      "due": 492,
+      "age": 526,
+      "ratio": 537
+    },
+    {
+      "k": 84,
+      "seats": 1719,
+      "pressure": 625,
+      "due": 547,
+      "age": 578,
+      "ratio": 598
+    },
+    {
+      "k": 96,
+      "seats": 1935,
+      "pressure": 678,
+      "due": 598,
+      "age": 639,
+      "ratio": 651
+    }
+  ],
+  "segments": {
+    "同州": {
+      "pool": 2020,
+      "events": 195,
+      "selected": 54,
+      "hits": 13,
+      "dueSelected": 123,
+      "dueHits": 28
+    },
+    "跨州": {
+      "pool": 4761,
+      "events": 1489,
+      "selected": 522,
+      "hits": 219,
+      "dueSelected": 453,
+      "dueHits": 199
+    },
+    "交运按期": {
+      "pool": 5867,
+      "events": 1455,
+      "selected": 428,
+      "hits": 181,
+      "dueSelected": 510,
+      "dueHits": 206
+    },
+    "交运超时": {
+      "pool": 914,
+      "events": 229,
+      "selected": 148,
+      "hits": 51,
+      "dueSelected": 66,
+      "dueHits": 21
+    },
+    "线路回退": {
+      "pool": 517,
+      "events": 147,
+      "selected": 86,
+      "hits": 32,
+      "dueSelected": 54,
+      "dueHits": 22
+    },
+    "线路可用": {
+      "pool": 6264,
+      "events": 1537,
+      "selected": 490,
+      "hits": 200,
+      "dueSelected": 522,
+      "dueHits": 205
+    }
+  },
+  "medianHoursToObservedEvent": 124.0,
+  "brier": 0.166532,
+  "model": {
+    "name": "pressure",
+    "intercept": -1.1234051627,
+    "weights": [
+      0.2340214088,
+      0.5798706,
+      0.0757963357,
+      0.0633942445,
+      0.0751821587,
+      0.0169364599,
+      -0.1319473368,
+      0.2328340856,
+      0.0713068191,
+      0.2600804161
+    ],
+    "means": [
+      0.6207901031,
+      2.6231634664,
+      0.5068667806,
+      0.6987806772,
+      1.411498313,
+      0.288443616,
+      2.4306143457,
+      0.0759262193,
+      0.0262938431,
+      0.0814032308
+    ],
+    "scales": [
+      0.497032596,
+      0.5767171004,
+      0.6832750683,
+      2.0113503768,
+      0.674894947,
+      0.4530385154,
+      0.3493334442,
+      0.1148424207,
+      0.1472849299,
+      0.0742102766
+    ],
+    "steps": 6,
+    "columns": [
+      "urgency",
+      "days",
+      "long",
+      "over",
+      "preparation",
+      "same",
+      "typical",
+      "beyond",
+      "short",
+      "pressure"
+    ],
+    "ridge": 20.0,
+    "fitN": 6438,
+    "fitEvents": 1724,
+    "fitShifts": 55,
+    "overlap": 0
+  }
+}

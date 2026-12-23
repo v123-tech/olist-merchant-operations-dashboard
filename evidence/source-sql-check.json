@@ -1,0 +1,22 @@
+{
+  "verified": true,
+  "sourceSha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+  "inMemory": true,
+  "snapshotSha256": "2774d0a58bb732397184dcf856d04b24355fb800909359b4f5b04915978ce666",
+  "populationTotals": [
+    99441,
+    96470,
+    6534,
+    98612,
+    1359164370,
+    6381,
+    3983,
+    3612
+  ],
+  "reviewBands": 6,
+  "candidateRowsCompared": 6781,
+  "fieldsPerRow": 20,
+  "sellersCompared": 604,
+  "receiptsAfterWindow": 560,
+  "includesLeaveSellerOutComparison": true
+}

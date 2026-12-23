@@ -1,0 +1,368 @@
+{
+  "sourceSHA256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784",
+  "snapshotSHA256": "2774d0a58bb732397184dcf856d04b24355fb800909359b4f5b04915978ce666",
+  "asOfHour": "08:00",
+  "developmentReproducedAtTestStart": true,
+  "frozenFitReproducedAtTestStart": true,
+  "visibleFields": [
+    "seller",
+    "category",
+    "origin",
+    "dest",
+    "due",
+    "age",
+    "prep",
+    "delay",
+    "scope",
+    "peers",
+    "p75",
+    "longShare",
+    "sellerN",
+    "sellerOver",
+    "pressure",
+    "pressureN",
+    "missed"
+  ],
+  "rowsCompared": 6781,
+  "fieldValuesCompared": 115277,
+  "rankingsCompared": 96,
+  "caveat": "Assumes promise, shipping limit, seller, order contents and state fields were unchanged. Event timestamps are not ingestion timestamps.",
+  "weeks": [
+    {
+      "date": "2018-03-19",
+      "masked": {
+        "answers": 4657,
+        "futurePurchases": 35766,
+        "receipts": 4111,
+        "handoffs": 961,
+        "approvals": 88,
+        "removedStatuses": 63675
+      },
+      "candidates": 817,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-03-26",
+      "masked": {
+        "answers": 4457,
+        "futurePurchases": 34049,
+        "receipts": 4139,
+        "handoffs": 896,
+        "approvals": 100,
+        "removedStatuses": 65392
+      },
+      "candidates": 525,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-04-02",
+      "masked": {
+        "answers": 4194,
+        "futurePurchases": 32584,
+        "receipts": 4061,
+        "approvals": 124,
+        "handoffs": 966,
+        "removedStatuses": 66857
+      },
+      "candidates": 600,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-04-09",
+      "masked": {
+        "answers": 3848,
+        "futurePurchases": 31002,
+        "receipts": 3613,
+        "handoffs": 789,
+        "approvals": 103,
+        "removedStatuses": 68439
+      },
+      "candidates": 502,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-04-16",
+      "masked": {
+        "answers": 3458,
+        "futurePurchases": 29437,
+        "receipts": 3183,
+        "handoffs": 848,
+        "approvals": 104,
+        "removedStatuses": 70004
+      },
+      "candidates": 381,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-04-23",
+      "masked": {
+        "answers": 3504,
+        "futurePurchases": 27764,
+        "receipts": 3112,
+        "approvals": 556,
+        "handoffs": 858,
+        "removedStatuses": 71677
+      },
+      "candidates": 225,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-04-30",
+      "masked": {
+        "answers": 3382,
+        "futurePurchases": 26085,
+        "receipts": 2970,
+        "handoffs": 760,
+        "approvals": 96,
+        "removedStatuses": 73356
+      },
+      "candidates": 131,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-05-07",
+      "masked": {
+        "answers": 3555,
+        "futurePurchases": 24320,
+        "handoffs": 956,
+        "receipts": 2987,
+        "approvals": 222,
+        "removedStatuses": 75121
+      },
+      "candidates": 158,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-05-14",
+      "masked": {
+        "answers": 3675,
+        "futurePurchases": 22331,
+        "receipts": 3010,
+        "handoffs": 883,
+        "approvals": 98,
+        "removedStatuses": 77110
+      },
+      "candidates": 210,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-05-21",
+      "masked": {
+        "answers": 3688,
+        "futurePurchases": 20499,
+        "receipts": 2737,
+        "handoffs": 754,
+        "approvals": 78,
+        "removedStatuses": 78942
+      },
+      "candidates": 243,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-05-28",
+      "masked": {
+        "answers": 2671,
+        "futurePurchases": 19549,
+        "handoffs": 512,
+        "receipts": 2180,
+        "approvals": 47,
+        "removedStatuses": 79892
+      },
+      "candidates": 297,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-06-04",
+      "masked": {
+        "answers": 2988,
+        "futurePurchases": 18460,
+        "approvals": 96,
+        "handoffs": 776,
+        "receipts": 2627,
+        "removedStatuses": 80981
+      },
+      "candidates": 585,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-06-11",
+      "masked": {
+        "answers": 2721,
+        "futurePurchases": 17018,
+        "handoffs": 782,
+        "receipts": 2279,
+        "approvals": 101,
+        "removedStatuses": 82423
+      },
+      "candidates": 25,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-06-18",
+      "masked": {
+        "answers": 2761,
+        "futurePurchases": 15513,
+        "receipts": 2254,
+        "approvals": 96,
+        "handoffs": 703,
+        "removedStatuses": 83928
+      },
+      "candidates": 31,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-06-25",
+      "masked": {
+        "answers": 2583,
+        "futurePurchases": 14050,
+        "handoffs": 758,
+        "receipts": 2023,
+        "approvals": 97,
+        "removedStatuses": 85391
+      },
+      "candidates": 29,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-07-02",
+      "masked": {
+        "answers": 2463,
+        "futurePurchases": 12656,
+        "receipts": 1859,
+        "handoffs": 659,
+        "approvals": 80,
+        "removedStatuses": 86785
+      },
+      "candidates": 40,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-07-09",
+      "masked": {
+        "answers": 2149,
+        "futurePurchases": 11460,
+        "handoffs": 490,
+        "receipts": 1623,
+        "approvals": 56,
+        "removedStatuses": 87981
+      },
+      "candidates": 41,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-07-16",
+      "masked": {
+        "answers": 1672,
+        "futurePurchases": 10459,
+        "approvals": 95,
+        "handoffs": 675,
+        "receipts": 1113,
+        "removedStatuses": 88982
+      },
+      "candidates": 41,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-07-23",
+      "masked": {
+        "answers": 2943,
+        "futurePurchases": 8774,
+        "receipts": 2401,
+        "approvals": 287,
+        "handoffs": 965,
+        "removedStatuses": 90667
+      },
+      "candidates": 148,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-07-30",
+      "masked": {
+        "answers": 2856,
+        "receipts": 2172,
+        "futurePurchases": 7127,
+        "handoffs": 833,
+        "approvals": 179,
+        "removedStatuses": 92314
+      },
+      "candidates": 160,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-08-06",
+      "masked": {
+        "answers": 3059,
+        "receipts": 2486,
+        "futurePurchases": 5061,
+        "handoffs": 1145,
+        "approvals": 141,
+        "removedStatuses": 94380
+      },
+      "candidates": 340,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-08-13",
+      "masked": {
+        "answers": 3212,
+        "receipts": 2634,
+        "futurePurchases": 3078,
+        "handoffs": 1022,
+        "approvals": 109,
+        "removedStatuses": 96363
+      },
+      "candidates": 494,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-08-20",
+      "masked": {
+        "answers": 3005,
+        "futurePurchases": 1211,
+        "receipts": 2444,
+        "handoffs": 910,
+        "approvals": 305,
+        "removedStatuses": 98230
+      },
+      "candidates": 417,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    },
+    {
+      "date": "2018-08-27",
+      "masked": {
+        "answers": 2098,
+        "approvals": 19,
+        "handoffs": 329,
+        "receipts": 1545,
+        "futurePurchases": 148,
+        "removedStatuses": 99293
+      },
+      "candidates": 341,
+      "allFutureLabelsAbsent": true,
+      "matchedRankings": 4
+    }
+  ]
+}

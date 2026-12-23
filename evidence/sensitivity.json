@@ -1,0 +1,287 @@
+{
+  "scope": {
+    "eligible": {
+      "n": 6781,
+      "events": 1684
+    },
+    "received": {
+      "n": 29925,
+      "events": 0
+    },
+    "notSingle": {
+      "n": 664,
+      "events": 65
+    },
+    "noHandoff": {
+      "n": 1318,
+      "events": 371
+    },
+    "notApproved": {
+      "n": 673,
+      "events": 49
+    },
+    "answered": {
+      "n": 37,
+      "events": 0
+    },
+    "invalid": {
+      "n": 79,
+      "events": 17
+    }
+  },
+  "followUp": {
+    "pool": {
+      "insideCount": 5799,
+      "insideHits": 1002,
+      "laterCount": 560,
+      "laterHits": 399,
+      "absentCount": 422,
+      "absentHits": 283
+    },
+    "pressure": {
+      "hours48Left": 311,
+      "hitsHours48Left": 104,
+      "insideCount": 419,
+      "insideHits": 119,
+      "laterCount": 73,
+      "laterHits": 52,
+      "absentCount": 84,
+      "absentHits": 61
+    },
+    "due": {
+      "insideCount": 406,
+      "insideHits": 113,
+      "laterCount": 62,
+      "laterHits": 39,
+      "absentCount": 108,
+      "absentHits": 75,
+      "hours48Left": 152,
+      "hitsHours48Left": 53
+    },
+    "age": {
+      "hours48Left": 420,
+      "hitsHours48Left": 178,
+      "insideCount": 373,
+      "insideHits": 108,
+      "laterCount": 76,
+      "laterHits": 58,
+      "absentCount": 127,
+      "absentHits": 96
+    },
+    "ratio": {
+      "hours48Left": 255,
+      "hitsHours48Left": 100,
+      "insideCount": 385,
+      "insideHits": 110,
+      "laterCount": 65,
+      "laterHits": 44,
+      "absentCount": 126,
+      "absentHits": 92
+    }
+  },
+  "ageMinusDue": {
+    "fixedEvent": {
+      "gap": 35,
+      "weekly": [
+        0,
+        0,
+        4,
+        -3,
+        1,
+        8,
+        4,
+        3,
+        2,
+        8,
+        3,
+        3,
+        0,
+        -1,
+        0,
+        1,
+        -1,
+        2,
+        2,
+        -1,
+        3,
+        -3,
+        4,
+        -4
+      ],
+      "block4": [
+        6,
+        69
+      ],
+      "block1": [
+        7,
+        64
+      ],
+      "omitOneWeek": [
+        27,
+        39
+      ],
+      "first12": 33,
+      "last12": 2
+    },
+    "inWindowReceipt": {
+      "gap": -5,
+      "weekly": [
+        1,
+        -2,
+        0,
+        -2,
+        -1,
+        2,
+        3,
+        2,
+        -1,
+        1,
+        2,
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        1,
+        -1,
+        -2,
+        -1,
+        -5,
+        -1,
+        -1
+      ],
+      "block4": [
+        -27,
+        15
+      ],
+      "block1": [
+        -22,
+        11
+      ],
+      "omitOneWeek": [
+        -8,
+        0
+      ],
+      "first12": 6,
+      "last12": -11
+    },
+    "receiptAnywhere": {
+      "gap": 14,
+      "weekly": [
+        0,
+        0,
+        3,
+        -3,
+        -1,
+        3,
+        3,
+        3,
+        3,
+        6,
+        3,
+        2,
+        0,
+        -1,
+        0,
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        0,
+        -4,
+        0,
+        -2
+      ],
+      "block4": [
+        -15,
+        47
+      ],
+      "block1": [
+        -7,
+        35
+      ],
+      "omitOneWeek": [
+        8,
+        18
+      ],
+      "first12": 22,
+      "last12": -8
+    }
+  },
+  "byMonth": {
+    "2018-03": {
+      "weeks": 2,
+      "orders": 1342,
+      "pool": 544,
+      "pressure": 25,
+      "due": 21,
+      "age": 21,
+      "ratio": 19,
+      "meanModelProbability": 0.350871,
+      "observedRate": 0.405365
+    },
+    "2018-04": {
+      "weeks": 5,
+      "orders": 1839,
+      "pool": 621,
+      "pressure": 69,
+      "due": 57,
+      "age": 71,
+      "ratio": 63,
+      "meanModelProbability": 0.422412,
+      "observedRate": 0.337684
+    },
+    "2018-05": {
+      "weeks": 4,
+      "orders": 908,
+      "pool": 213,
+      "pressure": 41,
+      "due": 41,
+      "age": 57,
+      "ratio": 49,
+      "meanModelProbability": 0.254629,
+      "observedRate": 0.234581
+    },
+    "2018-06": {
+      "weeks": 4,
+      "orders": 670,
+      "pool": 101,
+      "pressure": 21,
+      "due": 22,
+      "age": 24,
+      "ratio": 23,
+      "meanModelProbability": 0.285656,
+      "observedRate": 0.150746
+    },
+    "2018-07": {
+      "weeks": 5,
+      "orders": 430,
+      "pool": 89,
+      "pressure": 55,
+      "due": 55,
+      "age": 58,
+      "ratio": 59,
+      "meanModelProbability": 0.208981,
+      "observedRate": 0.206977
+    },
+    "2018-08": {
+      "weeks": 4,
+      "orders": 1592,
+      "pool": 116,
+      "pressure": 21,
+      "due": 31,
+      "age": 31,
+      "ratio": 33,
+      "meanModelProbability": 0.204213,
+      "observedRate": 0.072864
+    }
+  },
+  "hoursFromPromiseEndToFirstEvent": {
+    "minimum": 12,
+    "median": 62.0,
+    "maximum": 330,
+    "beforePromiseEnd": 0
+  }
+}

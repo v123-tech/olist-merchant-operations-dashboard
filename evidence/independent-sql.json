@@ -1,0 +1,161 @@
+{
+  "snapshotSha256": "2774d0a58bb732397184dcf856d04b24355fb800909359b4f5b04915978ce666",
+  "checkedListHashes": 96,
+  "scenarios": [
+    {
+      "config": {
+        "pick": "age",
+        "base": "due",
+        "k": 24,
+        "cut": "all",
+        "minutes": 120,
+        "cost": 5
+      },
+      "totals": {
+        "pool": 6781,
+        "events": 1684,
+        "seats": 576,
+        "baseSeats": 576,
+        "pickedHits": 262,
+        "baseHits": 227,
+        "gap": 35,
+        "shared": 269,
+        "common": 129,
+        "gained": 133,
+        "lost": 98,
+        "insideGap": -5,
+        "laterGap": 19,
+        "absentGap": 21,
+        "wins": 14,
+        "ties": 4,
+        "losses": 6,
+        "first12": 33,
+        "last12": 2
+      }
+    },
+    {
+      "config": {
+        "pick": "age",
+        "base": "due",
+        "k": 24,
+        "cut": "signed",
+        "minutes": 120,
+        "cost": 5
+      },
+      "totals": {
+        "pool": 6781,
+        "events": 1002,
+        "seats": 576,
+        "baseSeats": 576,
+        "pickedHits": 108,
+        "baseHits": 113,
+        "gap": -5,
+        "shared": 269,
+        "common": 54,
+        "gained": 54,
+        "lost": 59,
+        "insideGap": -5,
+        "laterGap": 0,
+        "absentGap": 0,
+        "wins": 8,
+        "ties": 5,
+        "losses": 11,
+        "first12": 6,
+        "last12": -11
+      }
+    },
+    {
+      "config": {
+        "pick": "age",
+        "base": "due",
+        "k": 24,
+        "cut": "open",
+        "minutes": 120,
+        "cost": 5
+      },
+      "totals": {
+        "pool": 6781,
+        "events": 682,
+        "seats": 576,
+        "baseSeats": 576,
+        "pickedHits": 154,
+        "baseHits": 114,
+        "gap": 40,
+        "shared": 269,
+        "common": 75,
+        "gained": 79,
+        "lost": 39,
+        "insideGap": 0,
+        "laterGap": 19,
+        "absentGap": 21,
+        "wins": 17,
+        "ties": 3,
+        "losses": 4,
+        "first12": 27,
+        "last12": 13
+      }
+    },
+    {
+      "config": {
+        "pick": "pressure",
+        "base": "age",
+        "k": 24,
+        "cut": "all",
+        "minutes": 120,
+        "cost": 5
+      },
+      "totals": {
+        "pool": 6781,
+        "events": 1684,
+        "seats": 576,
+        "baseSeats": 576,
+        "pickedHits": 232,
+        "baseHits": 262,
+        "gap": -30,
+        "shared": 271,
+        "common": 130,
+        "gained": 102,
+        "lost": 132,
+        "insideGap": 11,
+        "laterGap": -6,
+        "absentGap": -35,
+        "wins": 4,
+        "ties": 4,
+        "losses": 16,
+        "first12": -18,
+        "last12": -12
+      }
+    },
+    {
+      "config": {
+        "pick": "pressure",
+        "base": "age",
+        "k": 60,
+        "cut": "all",
+        "minutes": 300,
+        "cost": 5
+      },
+      "totals": {
+        "pool": 6781,
+        "events": 1684,
+        "seats": 1287,
+        "baseSeats": 1287,
+        "pickedHits": 485,
+        "baseHits": 467,
+        "gap": 18,
+        "shared": 764,
+        "common": 297,
+        "gained": 188,
+        "lost": 170,
+        "insideGap": 13,
+        "laterGap": 18,
+        "absentGap": -13,
+        "wins": 9,
+        "ties": 7,
+        "losses": 8,
+        "first12": 26,
+        "last12": -8
+      }
+    }
+  ]
+}

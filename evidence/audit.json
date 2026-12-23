@@ -1,0 +1,66 @@
+{
+  "input": {
+    "bytes": 44717580,
+    "sha256": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784"
+  },
+  "counts": {
+    "sourceOrders": 99441,
+    "sourceItems": 112650,
+    "sellers": 3095,
+    "reviewRows": 99224,
+    "validReviewRows": 99160,
+    "ratedOrders": 98612,
+    "singleSeller": 97388,
+    "multipleSellers": 1278,
+    "noItems": 775,
+    "itemCents": 1359164370
+  },
+  "validDelivery": 96470,
+  "late": 6534,
+  "orderedStages": {
+    "on": [
+      85129,
+      4655,
+      2833,
+      2593
+    ],
+    "over": [
+      8628,
+      1803,
+      1105,
+      985
+    ],
+    "invalid": [
+      1438,
+      63,
+      36,
+      31
+    ],
+    "multiple": [
+      1275,
+      13,
+      9,
+      3
+    ]
+  },
+  "sellerAuditN": 604,
+  "merchantOrders": 77781,
+  "referenceLevels": [
+    71195,
+    6063,
+    523,
+    0
+  ],
+  "evaluationWeeks": 24,
+  "distinctCases": 6781,
+  "distinctSellers": 1247,
+  "scopeCounts": {
+    "0": 6264,
+    "1": 506,
+    "2": 11
+  },
+  "snapshot": {
+    "bytes": 491170,
+    "sha256": "2774d0a58bb732397184dcf856d04b24355fb800909359b4f5b04915978ce666"
+  }
+}

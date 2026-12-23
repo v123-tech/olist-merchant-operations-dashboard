@@ -1,0 +1,535 @@
+{
+  "snapshotSha256": "2774d0a58bb732397184dcf856d04b24355fb800909359b4f5b04915978ce666",
+  "checkedListHashes": 96,
+  "exploratory": true,
+  "scenarios": [
+    {
+      "config": {
+        "pick": "age",
+        "percent": 0,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 0,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 0,
+        "nearBefore": 156,
+        "nearAfter": 156,
+        "nearHits": 84,
+        "afterNearHits": 84,
+        "beforeHits": 262,
+        "afterHits": 262,
+        "gained": 0,
+        "lost": 0
+      },
+      "changedWeeks": 0
+    },
+    {
+      "config": {
+        "pick": "age",
+        "percent": 25,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 6,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 5,
+        "nearBefore": 156,
+        "nearAfter": 161,
+        "nearHits": 84,
+        "afterNearHits": 85,
+        "beforeHits": 262,
+        "afterHits": 263,
+        "gained": 1,
+        "lost": 0
+      },
+      "changedWeeks": 3
+    },
+    {
+      "config": {
+        "pick": "age",
+        "percent": 50,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 12,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 80,
+        "nearBefore": 156,
+        "nearAfter": 236,
+        "nearHits": 84,
+        "afterNearHits": 110,
+        "beforeHits": 262,
+        "afterHits": 259,
+        "gained": 26,
+        "lost": 29
+      },
+      "changedWeeks": 18
+    },
+    {
+      "config": {
+        "pick": "age",
+        "percent": 75,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 18,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 179,
+        "nearBefore": 156,
+        "nearAfter": 335,
+        "nearHits": 84,
+        "afterNearHits": 149,
+        "beforeHits": 262,
+        "afterHits": 250,
+        "gained": 65,
+        "lost": 77
+      },
+      "changedWeeks": 19
+    },
+    {
+      "config": {
+        "pick": "age",
+        "percent": 100,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 24,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 268,
+        "nearBefore": 156,
+        "nearAfter": 424,
+        "nearHits": 84,
+        "afterNearHits": 174,
+        "beforeHits": 262,
+        "afterHits": 232,
+        "gained": 90,
+        "lost": 120
+      },
+      "changedWeeks": 19
+    },
+    {
+      "config": {
+        "pick": "due",
+        "percent": 0,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 0,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 0,
+        "nearBefore": 424,
+        "nearAfter": 424,
+        "nearHits": 174,
+        "afterNearHits": 174,
+        "beforeHits": 227,
+        "afterHits": 227,
+        "gained": 0,
+        "lost": 0
+      },
+      "changedWeeks": 0
+    },
+    {
+      "config": {
+        "pick": "due",
+        "percent": 25,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 6,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 0,
+        "nearBefore": 424,
+        "nearAfter": 424,
+        "nearHits": 174,
+        "afterNearHits": 174,
+        "beforeHits": 227,
+        "afterHits": 227,
+        "gained": 0,
+        "lost": 0
+      },
+      "changedWeeks": 0
+    },
+    {
+      "config": {
+        "pick": "due",
+        "percent": 50,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 12,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 0,
+        "nearBefore": 424,
+        "nearAfter": 424,
+        "nearHits": 174,
+        "afterNearHits": 174,
+        "beforeHits": 227,
+        "afterHits": 227,
+        "gained": 0,
+        "lost": 0
+      },
+      "changedWeeks": 0
+    },
+    {
+      "config": {
+        "pick": "due",
+        "percent": 75,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 18,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 0,
+        "nearBefore": 424,
+        "nearAfter": 424,
+        "nearHits": 174,
+        "afterNearHits": 174,
+        "beforeHits": 227,
+        "afterHits": 227,
+        "gained": 0,
+        "lost": 0
+      },
+      "changedWeeks": 0
+    },
+    {
+      "config": {
+        "pick": "due",
+        "percent": 100,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 24,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 0,
+        "nearBefore": 424,
+        "nearAfter": 424,
+        "nearHits": 174,
+        "afterNearHits": 174,
+        "beforeHits": 227,
+        "afterHits": 227,
+        "gained": 0,
+        "lost": 0
+      },
+      "changedWeeks": 0
+    },
+    {
+      "config": {
+        "pick": "ratio",
+        "percent": 0,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 0,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 0,
+        "nearBefore": 321,
+        "nearAfter": 321,
+        "nearHits": 146,
+        "afterNearHits": 146,
+        "beforeHits": 246,
+        "afterHits": 246,
+        "gained": 0,
+        "lost": 0
+      },
+      "changedWeeks": 0
+    },
+    {
+      "config": {
+        "pick": "ratio",
+        "percent": 25,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 6,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 0,
+        "nearBefore": 321,
+        "nearAfter": 321,
+        "nearHits": 146,
+        "afterNearHits": 146,
+        "beforeHits": 246,
+        "afterHits": 246,
+        "gained": 0,
+        "lost": 0
+      },
+      "changedWeeks": 0
+    },
+    {
+      "config": {
+        "pick": "ratio",
+        "percent": 50,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 12,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 9,
+        "nearBefore": 321,
+        "nearAfter": 330,
+        "nearHits": 146,
+        "afterNearHits": 150,
+        "beforeHits": 246,
+        "afterHits": 248,
+        "gained": 4,
+        "lost": 2
+      },
+      "changedWeeks": 3
+    },
+    {
+      "config": {
+        "pick": "ratio",
+        "percent": 75,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 18,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 42,
+        "nearBefore": 321,
+        "nearAfter": 363,
+        "nearHits": 146,
+        "afterNearHits": 159,
+        "beforeHits": 246,
+        "afterHits": 248,
+        "gained": 13,
+        "lost": 11
+      },
+      "changedWeeks": 8
+    },
+    {
+      "config": {
+        "pick": "ratio",
+        "percent": 100,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 24,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 103,
+        "nearBefore": 321,
+        "nearAfter": 424,
+        "nearHits": 146,
+        "afterNearHits": 174,
+        "beforeHits": 246,
+        "afterHits": 232,
+        "gained": 28,
+        "lost": 42
+      },
+      "changedWeeks": 17
+    },
+    {
+      "config": {
+        "pick": "pressure",
+        "percent": 0,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 0,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 0,
+        "nearBefore": 265,
+        "nearAfter": 265,
+        "nearHits": 128,
+        "afterNearHits": 128,
+        "beforeHits": 232,
+        "afterHits": 232,
+        "gained": 0,
+        "lost": 0
+      },
+      "changedWeeks": 0
+    },
+    {
+      "config": {
+        "pick": "pressure",
+        "percent": 25,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 6,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 0,
+        "nearBefore": 265,
+        "nearAfter": 265,
+        "nearHits": 128,
+        "afterNearHits": 128,
+        "beforeHits": 232,
+        "afterHits": 232,
+        "gained": 0,
+        "lost": 0
+      },
+      "changedWeeks": 0
+    },
+    {
+      "config": {
+        "pick": "pressure",
+        "percent": 50,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 12,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 17,
+        "nearBefore": 265,
+        "nearAfter": 282,
+        "nearHits": 128,
+        "afterNearHits": 135,
+        "beforeHits": 232,
+        "afterHits": 237,
+        "gained": 7,
+        "lost": 2
+      },
+      "changedWeeks": 6
+    },
+    {
+      "config": {
+        "pick": "pressure",
+        "percent": 75,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 18,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 74,
+        "nearBefore": 265,
+        "nearAfter": 339,
+        "nearHits": 128,
+        "afterNearHits": 155,
+        "beforeHits": 232,
+        "afterHits": 236,
+        "gained": 27,
+        "lost": 23
+      },
+      "changedWeeks": 15
+    },
+    {
+      "config": {
+        "pick": "pressure",
+        "percent": 100,
+        "minutes": 120,
+        "cost": 5,
+        "cut": "all"
+      },
+      "target": 24,
+      "totals": {
+        "size": 576,
+        "nearPool": 953,
+        "changed": 159,
+        "nearBefore": 265,
+        "nearAfter": 424,
+        "nearHits": 128,
+        "afterNearHits": 189,
+        "beforeHits": 232,
+        "afterHits": 243,
+        "gained": 61,
+        "lost": 50
+      },
+      "changedWeeks": 18
+    },
+    {
+      "config": {
+        "pick": "pressure",
+        "percent": 75,
+        "minutes": 30,
+        "cost": 10,
+        "cut": "signed"
+      },
+      "target": 3,
+      "totals": {
+        "size": 72,
+        "nearPool": 953,
+        "changed": 29,
+        "nearBefore": 37,
+        "nearAfter": 66,
+        "nearHits": 10,
+        "afterNearHits": 16,
+        "beforeHits": 18,
+        "afterHits": 19,
+        "gained": 6,
+        "lost": 5
+      },
+      "changedWeeks": 17
+    },
+    {
+      "config": {
+        "pick": "ratio",
+        "percent": 25,
+        "minutes": 480,
+        "cost": 3,
+        "cut": "open"
+      },
+      "target": 40,
+      "totals": {
+        "size": 3044,
+        "nearPool": 953,
+        "changed": 8,
+        "nearBefore": 878,
+        "nearAfter": 886,
+        "nearHits": 143,
+        "afterNearHits": 143,
+        "beforeHits": 408,
+        "afterHits": 408,
+        "gained": 0,
+        "lost": 0
+      },
+      "changedWeeks": 2
+    }
+  ]
+}
