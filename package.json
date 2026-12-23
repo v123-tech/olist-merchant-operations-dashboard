@@ -12,7 +12,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/verify.mjs",
-    "test": "node --test tests/core.test.mjs",
+    "test": "node --test tests/core.test.mjs tests/plan.test.mjs",
     "preview": "node scripts/preview.mjs",
     "test:browser": "node tests/browser.mjs",
     "pdf": "node scripts/portfolio.mjs",
