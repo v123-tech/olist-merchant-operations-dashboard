@@ -21,7 +21,7 @@ header p { margin-top:2.2mm; font-size:11pt }
 .site { display:flex; align-items:center; text-align:right; line-height:1.5; font-size:9pt }
 .site strong { font-size:10pt; display:block }
 .site img { display:block; width:24mm; height:24mm; margin:-1mm -2mm -1mm 1mm }
-h2 { font-size:13.5pt; margin:5.7mm 0 2.1mm; line-height:1.4; font-weight:700 }
+h2 { font-size:13.5pt; margin:4.6mm 0 1.8mm; line-height:1.4; font-weight:700 }
 .main-copy { text-wrap:pretty }
 figcaption { font-size:9.3pt; color:var(--muted); margin:1.7mm 0 1.5mm }
 .row { display:grid; align-items:center; grid-template-columns:56mm 1fr 20mm; gap:2.5mm }
@@ -48,7 +48,7 @@ footer .goto { white-space:nowrap; font-weight:600; color:var(--blue) }
   <header>
     <div>
       <h1><img alt="" src="../src/mark.svg">瞄店<span>电商订单排查</span></h1>
-      <p>给电商运营做的查单工具，帮忙找出可能收到差评的订单。</p>
+      <p>帮电商运营在有限的时间里，排好今天要查的订单。</p>
     </div>
     <a class="site" href="https://v123-tech.github.io/olist-merchant-operations-dashboard/">
       <span><strong>打开瞄店 ↗</strong>点击或扫码</span><img alt="网站二维码" src="qr.svg">
@@ -60,7 +60,7 @@ footer .goto { white-space:nowrap; font-weight:600; color:var(--blue) }
   </section>
   <section>
     <h2>哪种方法能找到更多风险订单？</h2>
-    <p>我用 99,441 笔历史订单模拟了 24 周。每周按两种顺序各选 24 单，再看买家后来的评价。<br>买家在签收前给过 <b>1–2 星</b>，就算一笔风险订单。</p>
+    <p>我用 99,441 笔历史订单模拟了 24 周。每周按两种顺序各选 24 单，再看买家后来的评价。<br>买家给 <b>1–2 星</b> 时还没有签收记录，就算一笔风险订单。</p>
     <figure>
       <figcaption>两种方法各查 576 单，下面是找到的风险订单数。</figcaption>
       <div class="row">
@@ -77,9 +77,9 @@ footer .goto { white-space:nowrap; font-weight:600; color:var(--blue) }
   </section>
   <section>
     <h2>选出订单后，先找商家还是物流？</h2>
-    <p>点「试着查一单」，看发货和运输情况，模拟分派给跟进人，再看结果。也可以导出清单。</p>
+    <p>点「试着查一单」，对照发货和运输时间，选跟进人，再看后来怎么样了。<br>也可以在<a href="https://v123-tech.github.io/olist-merchant-operations-dashboard/#mine">「我的清单」</a>导入自己的订单，调整顺序、记下进度，导出交接表。</p>
     <a class="screen" href="https://v123-tech.github.io/olist-merchant-operations-dashboard/#orders/1"><img alt="3 月 19 日的排查清单和订单 0319-330 的跟进建议" src="orders.png"></a>
-    <p class="example"><b>订单 0319-330</b>　商家按时发了货。同一路线过去约四分之三的订单在 23 天内送到。<br>这单已经运了 37.5 天，我会先问物流，包裹到哪儿了？</p>
+    <p class="example"><b>订单 0319-330</b>　商家按时发了货。同一路线过去约四分之三的订单在 23 天内送到。<br>这单已经运了 37.5 天，我会先问物流包裹到哪儿了。</p>
   </section>
   <footer>
     <div>数据来自 <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist / Kaggle</a>，经整理和改编，沿用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>。个人项目，人工与 AI 协作完成。</div>
