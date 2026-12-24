@@ -1,8 +1,8 @@
 {
   "target": "local",
   "browser": "msedge",
-  "version": "159.0.4402.55",
-  "at": "2026-12-18T15:44:33.428Z",
+  "version": "159.0.4402.78",
+  "at": "2026-12-24T10:13:57.244Z",
   "interactions": [
     {
       "label": "desktop",
@@ -12,7 +12,8 @@
       "weeklyResultsCompared": 24,
       "costCases": 24,
       "historyCSV": 3,
-      "workCSV": 3,
+      "workCSV": 5,
+      "reopenAfterChange": true,
       "importAndRestore": true,
       "privateFieldsExcluded": true,
       "swapAndPin": true
@@ -25,7 +26,8 @@
       "weeklyResultsCompared": 24,
       "costCases": 24,
       "historyCSV": 3,
-      "workCSV": 3,
+      "workCSV": 5,
+      "reopenAfterChange": true,
       "importAndRestore": true,
       "privateFieldsExcluded": true,
       "swapAndPin": true
@@ -86,7 +88,7 @@
     "index.html"
   ],
   "violations": [],
-  "htmlSHA256": "71bd38dcf05efcfc195167848668889f00a54304a5bfe2dc902eb05ee8b2f376",
+  "htmlSHA256": "253b0749a2cdb65c494a4b336ce09e41051455ead4383b5490bf4207c559d16f",
   "fileWithoutNetwork": true,
   "pdfSHA256": "42b65a9d3d4c9f4f75df419058a46c62602c03f30370cf49f8cfe8160498fea6"
 }

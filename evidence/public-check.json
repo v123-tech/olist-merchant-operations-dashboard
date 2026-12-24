@@ -1,7 +1,7 @@
 {
   "captures": {
     "target": "https://v123-tech.github.io/olist-merchant-operations-dashboard/",
-    "browser": "159.0.8154.112",
+    "browser": "159.0.8154.113",
     "width": 1152,
     "height": 900,
     "images": {
@@ -18,14 +18,14 @@
         "bytes": 249478
       }
     },
-    "htmlSHA256": "71bd38dcf05efcfc195167848668889f00a54304a5bfe2dc902eb05ee8b2f376"
+    "htmlSHA256": "253b0749a2cdb65c494a4b336ce09e41051455ead4383b5490bf4207c559d16f"
   },
   "runs": [
     {
       "target": "https://v123-tech.github.io/olist-merchant-operations-dashboard/",
       "browser": "chrome",
-      "version": "159.0.8154.112",
-      "at": "2026-12-22T15:57:22.410Z",
+      "version": "159.0.8154.113",
+      "at": "2026-12-24T10:34:14.421Z",
       "interactions": [
         {
           "label": "desktop",
@@ -35,7 +35,8 @@
           "weeklyResultsCompared": 24,
           "costCases": 24,
           "historyCSV": 3,
-          "workCSV": 3,
+          "workCSV": 5,
+          "reopenAfterChange": true,
           "importAndRestore": true,
           "privateFieldsExcluded": true,
           "swapAndPin": true
@@ -48,7 +49,8 @@
           "weeklyResultsCompared": 24,
           "costCases": 24,
           "historyCSV": 3,
-          "workCSV": 3,
+          "workCSV": 5,
+          "reopenAfterChange": true,
           "importAndRestore": true,
           "privateFieldsExcluded": true,
           "swapAndPin": true
@@ -109,14 +111,14 @@
         "index.html"
       ],
       "violations": [],
-      "htmlSHA256": "71bd38dcf05efcfc195167848668889f00a54304a5bfe2dc902eb05ee8b2f376",
+      "htmlSHA256": "253b0749a2cdb65c494a4b336ce09e41051455ead4383b5490bf4207c559d16f",
       "pdfSHA256": "42b65a9d3d4c9f4f75df419058a46c62602c03f30370cf49f8cfe8160498fea6"
     },
     {
       "target": "https://v123-tech.github.io/olist-merchant-operations-dashboard/",
       "browser": "msedge",
-      "version": "159.0.4402.55",
-      "at": "2026-12-22T15:57:20.476Z",
+      "version": "159.0.4402.78",
+      "at": "2026-12-24T10:33:12.745Z",
       "interactions": [
         {
           "label": "desktop",
@@ -126,7 +128,8 @@
           "weeklyResultsCompared": 24,
           "costCases": 24,
           "historyCSV": 3,
-          "workCSV": 3,
+          "workCSV": 5,
+          "reopenAfterChange": true,
           "importAndRestore": true,
           "privateFieldsExcluded": true,
           "swapAndPin": true
@@ -139,7 +142,8 @@
           "weeklyResultsCompared": 24,
           "costCases": 24,
           "historyCSV": 3,
-          "workCSV": 3,
+          "workCSV": 5,
+          "reopenAfterChange": true,
           "importAndRestore": true,
           "privateFieldsExcluded": true,
           "swapAndPin": true
@@ -200,14 +204,14 @@
         "index.html"
       ],
       "violations": [],
-      "htmlSHA256": "71bd38dcf05efcfc195167848668889f00a54304a5bfe2dc902eb05ee8b2f376",
+      "htmlSHA256": "253b0749a2cdb65c494a4b336ce09e41051455ead4383b5490bf4207c559d16f",
       "pdfSHA256": "42b65a9d3d4c9f4f75df419058a46c62602c03f30370cf49f8cfe8160498fea6"
     },
     {
       "target": "https://v123-tech.github.io/olist-merchant-operations-dashboard/",
       "browser": "firefox",
       "version": "153.0",
-      "at": "2026-12-22T15:57:25.805Z",
+      "at": "2026-12-24T10:33:13.248Z",
       "interactions": [
         {
           "label": "desktop",
@@ -217,7 +221,8 @@
           "weeklyResultsCompared": 24,
           "costCases": 24,
           "historyCSV": 3,
-          "workCSV": 3,
+          "workCSV": 5,
+          "reopenAfterChange": true,
           "importAndRestore": true,
           "privateFieldsExcluded": true,
           "swapAndPin": true
@@ -230,7 +235,8 @@
           "weeklyResultsCompared": 24,
           "costCases": 24,
           "historyCSV": 3,
-          "workCSV": 3,
+          "workCSV": 5,
+          "reopenAfterChange": true,
           "importAndRestore": true,
           "privateFieldsExcluded": true,
           "swapAndPin": true
@@ -291,14 +297,14 @@
         "index.html"
       ],
       "violations": [],
-      "htmlSHA256": "71bd38dcf05efcfc195167848668889f00a54304a5bfe2dc902eb05ee8b2f376",
+      "htmlSHA256": "253b0749a2cdb65c494a4b336ce09e41051455ead4383b5490bf4207c559d16f",
       "pdfSHA256": "42b65a9d3d4c9f4f75df419058a46c62602c03f30370cf49f8cfe8160498fea6"
     },
     {
       "target": "https://v123-tech.github.io/olist-merchant-operations-dashboard/",
       "browser": "webkit",
       "version": "26.5",
-      "at": "2026-12-22T15:57:21.226Z",
+      "at": "2026-12-24T10:33:12.397Z",
       "interactions": [
         {
           "label": "desktop",
@@ -308,7 +314,8 @@
           "weeklyResultsCompared": 24,
           "costCases": 24,
           "historyCSV": 3,
-          "workCSV": 3,
+          "workCSV": 5,
+          "reopenAfterChange": true,
           "importAndRestore": true,
           "privateFieldsExcluded": true,
           "swapAndPin": true
@@ -321,7 +328,8 @@
           "weeklyResultsCompared": 24,
           "costCases": 24,
           "historyCSV": 3,
-          "workCSV": 3,
+          "workCSV": 5,
+          "reopenAfterChange": true,
           "importAndRestore": true,
           "privateFieldsExcluded": true,
           "swapAndPin": true
@@ -382,7 +390,7 @@
         "index.html"
       ],
       "violations": [],
-      "htmlSHA256": "71bd38dcf05efcfc195167848668889f00a54304a5bfe2dc902eb05ee8b2f376",
+      "htmlSHA256": "253b0749a2cdb65c494a4b336ce09e41051455ead4383b5490bf4207c559d16f",
       "pdfSHA256": "42b65a9d3d4c9f4f75df419058a46c62602c03f30370cf49f8cfe8160498fea6"
     }
   ]
