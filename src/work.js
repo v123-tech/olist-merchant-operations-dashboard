@@ -147,7 +147,7 @@ function drawWork(){
     <div class="work-note">
       <p>进度文件里有全部在途订单，下次导入可以接着查。交接表只包含本次选中的订单。</p>
       <details><summary>怎么排的？</summary>
-        <p>已查和手动优先的订单都占用时间。剩下的名额先给已过期的订单，再给其他订单。各组按你选的顺序排。运输时长相同，先查更早到期的。到期时间相同，先查运输更久的。两项都一样，按原表顺序排。</p>
+        <p>已查和标为优先的订单都占用时间。退回待查时，如果按现在的顺序会落到未选，就自动标为优先，保留原来的名额。剩下的名额先给已过期的订单，再给其他订单。各组按你选的顺序排。运输时长相同，先查更早到期的。到期时间相同，先查运输更久的。两项都一样，按原表顺序排。</p>
         <p>超过发货期限才交运，建议先问商家。其他订单如果已过期，或超过你填的通常运输天数，建议先问物流。剩下的订单，两天内到期的先请客服核实，其他先观察。这里只给出核查方向，不判定谁负责，也不会自动联系任何人。</p>
         <p>这张表只用你提供的信息。排查时间固定，表里没填的进展需要自己核实。${plan.example?'练习示例只含第一周两份清单里的订单，没有后来的评价。':''}</p>
       </details>
@@ -182,7 +182,7 @@ function workDetail(x){
         <button class="subtle" data-work="undo">退回待查</button>
       </div>`;
   const waiting=other?`<p>名额已满。优先查这一单，会把 <b>${safeHtml(other.code)}</b> 移到未选。</p>${pin}`:
-    '<p>名额已被已查或手动优先的订单占满。请增加可用时间，或先取消其他订单的优先。</p>';
+    '<p>名额已被已查或优先的订单占满。请增加可用时间，或先取消其他订单的优先。</p>';
   return `<section class="work-detail" aria-label="这单怎么跟进">
       <h2 tabindex="-1">${safeHtml(x.code)}</h2>
       <dl><dt>交给物流</dt><dd>${clockText(x.sent)}</dd>
@@ -261,7 +261,7 @@ function orderDiff(){
     </section>`;
   return `<details>
     <summary>改成先查${other}的，会换掉哪 ${leaving.length} 单？</summary>
-    <p>两份清单都选中 ${common} 单。已查和手动优先的保留。</p>
+    <p>两份清单都选中 ${common} 单。保留已查和标为优先的订单。</p>
     <div class="diff-grid">${rows('会移出',leaving)}${rows('会加入',joining)}</div>
     ${leaving.length>3?`<div class="pagination">
       <span>各看第 ${range+1}–${Math.min(range+3,leaving.length)} 单，共 ${leaving.length} 单</span>
@@ -276,7 +276,7 @@ function renderBoard(){
   const {active,pending,rest,done,late,missed,slots}=result;
   $('#work-size').textContent='已查 '+done.length+' / '+active.length+' 单'+(slots>active.length?'，还剩 '+(plan.minutes-active.length*plan.cost)+' 分钟':'');
   $('#late-count').innerHTML=late?
-    `已过期 ${late} 单，除手动优先外先查这些。${missed?`<button class="subtle danger" data-work="tab" data-tab="rest">其中 ${missed} 单还没排进来 →</button>`:''}`:
+    `已过期 ${late} 单，除优先订单外先查这些。${missed?`<button class="subtle danger" data-work="tab" data-tab="rest">其中 ${missed} 单还没排进来 →</button>`:''}`:
     '';
   $('#late-count').hidden=!late;
   work.diffPage=0;
@@ -433,11 +433,15 @@ function workAction(el){
     announce(x.code+' 已记录为'+x.team+'，还剩 '+work.result.pending.length+' 单。');
   }
   if(op==='undo'){
+    // The completed order already occupied a slot. Keep it there even if
+    // the operator changed the ranking or reduced the budget in the meantime.
     x.handled=false;
+    const retain=!makePlan(work.plan).pending.includes(x);
+    if(retain)x.priority=true;
     work.query='';
     work.tab='pending';
     refreshWork();
-    announce(x.code+' 已退回待查，保留原有备注。');
+    announce(x.code+(retain?' 已退回待查并标为优先，保留原有备注。':' 已退回待查，保留原有备注。'));
   }
 }
 function bindWork(){
