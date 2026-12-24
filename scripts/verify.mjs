@@ -85,7 +85,7 @@ if (releasing||collecting){
     assert.deepEqual(r.violations,[]);
     assert(r.oldLinks.length>=12 && r.widths.length>=24);
     if(name==='chrome')assert.equal(r.accessibilityScans,20);
-    assert(r.interactions.length===2 && r.interactions.every(i=>i.weeklyResultsCompared===24&&i.costCases===24&&i.historyCSV===3&&i.workCSV===3&&i.importAndRestore&&i.privateFieldsExcluded&&i.swapAndPin));
+    assert(r.interactions.length===2 && r.interactions.every(i=>i.weeklyResultsCompared===24&&i.costCases===24&&i.historyCSV===3&&i.workCSV===5&&i.reopenAfterChange&&i.importAndRestore&&i.privateFieldsExcluded&&i.swapAndPin));
     report.browsers.push(name);
   }
 }
