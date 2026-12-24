@@ -145,6 +145,50 @@ async function changeBudget(p){
   await tap(p,'nav [href="#home"]');
   await changed(p,'home');
 }
+async function reopenAfterChange(p) {
+  // An already completed order continues to use one of the six slots. After
+  // switching sort orders it would no longer be chosen without that slot.
+  await tap(p,workButton('sample'));
+  await p.fill('#minutes','30');
+  const note='下午三点再问一次物流';
+  const code='0319-330';
+  assert.match(await txt(p,myRow),/0319-330/);
+  await choose(p,'#team','客服');
+  await p.fill('#remark',note);
+  await tap(p,workButton('record'));
+  await tap(p,workTab('done'));
+  await tap(p,workButton('undo'));
+  assert.match(await txt(p,myRow),/0319-330/);
+  assert.doesNotMatch(await txt(p,myRow),/优先/);
+  await tap(p,workButton('record'));
+  await choose(p,'#work-sort','快到期');
+  await tap(p,workTab('done'));
+  assert.equal(await txt(p,'.saved-note'),note);
+  await tap(p,workButton('undo'));
+  assert.match(await txt(p,myRow),/0319-330\s*优先/);
+  assert.equal(await txt(p,'#work-size'),'已查 0 / 6 单');
+  assert.equal(await p.locator('#team').inputValue(),'客服');
+  assert.equal(await p.locator('#remark').inputValue(),note);
+  const hand=readSheet((await getFile(p,'hand')).text,'');
+  assert.equal(hand.orders.length,6);
+  const first=hand.orders[0];
+  assert.deepEqual([first.code,first.handled,first.priority,first.team,first.note],[code,false,true,'客服',note]);
+  const progress=await getFile(p,'save');
+  await tap(p,workButton('replace'));
+  await uploadSheet(p,progress.text);
+  await shown(p,'#minutes');
+  assert.match(await txt(p,myRow),/0319-330\s*优先/);
+  assert.equal(await p.locator('#remark').inputValue(),note);
+  await tap(p,workButton('pin'));
+  assert.match(await txt(p,myRow),/0319-330/);
+  assert.match(await txt(p,'.exchange'),/名额已满/);
+  await tap(p,workTab('pending'));
+  assert.equal(await p.locator('.work-line[data-work=row]').filter({hasText:code}).count(),0);
+  assert.match(await txt(p,myRow),/0319-147/);
+  await tap(p,workButton('clear'));
+  await tap(p,workButton('confirmed'));
+}
+
 async function workJourney(p,label){
   await tap(p,'#use-own');
   await changed(p,'mine');
@@ -389,8 +433,9 @@ async function journey(width,height,mobile) {
   await changed(p,'home');
   await changeBudget(p);
   await workJourney(p,label);
+  await reopenAfterChange(p);
   await p.context().close();
-  report.interactions.push({label,width,height,touch:mobile,weeklyResultsCompared:rows.length,costCases:24,historyCSV:3,workCSV:3,
+  report.interactions.push({label,width,height,touch:mobile,weeklyResultsCompared:rows.length,costCases:24,historyCSV:3,workCSV:5,reopenAfterChange:true,
     importAndRestore:true,privateFieldsExcluded:true,swapAndPin:true});
 }
 
